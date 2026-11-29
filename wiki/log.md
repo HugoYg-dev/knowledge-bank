@@ -1,3 +1,52 @@
+## [2026-11-29] ingest | Clippings/emails/dailydoseofds/2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132.md & 2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md -> raw/articles/ -> wiki/sources/ (+ concepts/概念_激活值重计算, concepts/概念_神经网络训练优化综述, concepts/概念_LLM文本生成解码策略, wiki/index.md)
+- **Batch 4 邮件订阅文献归档与来源摘要创建**：
+  - 录入 Daily Dose of DS《A memory-efficient technique to train large models》（`email_fallback`），物理归档至 `raw/articles/2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132.md`，创建 `wiki/sources/2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132.md`（`tags: ["LLM/training", "Infra/gpu", "DeepLearning"]`），拆解激活值重计算分段丢弃与反向重计算三步机制、$\sqrt{M}$ 显存节省与 15%–25% 运行时间开销权衡及 `checkpoint_sequential` 实现，保留原文 7 幅原理与代码外链图示；
+  - 录入 Daily Dose of DS《7 LLM generation parameters》（`web_canonical`，官网 URL slug `what-is-temperature-in-llms`），物理归档至 `raw/articles/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md`，创建 `wiki/sources/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md`（`tags: ["LLM/inference", "LLM/arch", "DeepLearning"]`），解析传统分类确定性 $\arg\max$ 与 LLM 全词表 Softmax 概率采样（0.86 概率示例）的本质差异、Temperature 对 Softmax 分布的重塑（低温近似 `max` vs 高温近似均匀分布）及 `temperature=0` 多线程竞态非确定性边界，保留原文 5 幅核心原理外链图示；
+  - 执行 `uv run scripts/mail_pipeline.py reconcile` 完成最后 2 篇邮件文章对账回写（全量待审邮件文章 `review=0, ingested=100`），并清空 `tmp/sanitized/` 临时视图；
+- **联动深化既有概念（0 新建，全量复用既有核心概念并补齐 aliases）**：
+  - `concepts/概念_激活值重计算`：Frontmatter 补齐完备 `aliases`（`Activation Checkpointing`、`Gradient Checkpointing`、`梯度检查点` 等）并追加 `LLM/training` 标签与新来源，正文新增“核心工作机制与实现”章节（两大理论前提、分段保存与按需重计算三步流程、`checkpoint_sequential` 实现）及 15%–25% 运行时间开销与增大 Batch Size 对冲机制；
+  - `concepts/概念_神经网络训练优化综述`：Frontmatter 补齐 `aliases` 并追加新来源，正文“激活值重计算”条目增补分段重计算机制、15%–25% 耗时增加与增大 Batch Size 对冲细节；
+  - `concepts/概念_LLM文本生成解码策略`：Frontmatter `aliases` 增补 `Temperature`、`LLM Generation Parameters` 并追加新来源，正文增补传统分类确定性预测与 LLM 词表概率采样（0.86 示例）对比、低温近似 `max` 与高温近似均匀分布（极高温退化为乱码）机理、`temperature=0` 下多线程竞态条件导致的工程非确定性边界，以及七大核心生成控制参数全景汇总；
+- **总索引挂载**：`wiki/index.md` 同步挂载 2 篇新增 Source 摘要页。
+
+## [2026-11-29] ingest | Clippings/emails/dailydoseofds/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md & 2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132.md -> raw/articles/ -> wiki/sources/ (+ concepts/概念_PPO_近端策略优化, concepts/概念_GRPO_群组相对策略优化, concepts/概念_Verifiable_Reward_可验证奖励机制, concepts/概念_Agent完整轨迹评估, concepts/概念_LLM应用评估体系, wiki/index.md)
+- **Batch 3 邮件订阅文献归档与来源摘要创建**：
+  - 录入 Daily Dose of DS《16 policy optimization methods for LLM training》（`email_fallback`），物理归档至 `raw/articles/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md`，创建 `wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md`（`tags: ["LLM/training/RL", "LLM/training/post-train"]`），完整结构化拆解 16 种策略优化方法（REINFORCE、PPO、RLOO、REINFORCE++、GRPO、Dr. GRPO、DAPO、GSPO、CISPO、SAPO、ReMax、OPO、GMPO、LitePPO、VAPO、VinePPO）并保留原文 18 幅原理图示；
+  - 录入 Daily Dose of DS《How to test Agents using Agents》（`email_fallback`），物理归档至 `raw/articles/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132.md`，创建 `wiki/sources/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132.md`（`tags: ["AI-Agent/coding", "AI-Agent/multi-agent", "Skill/python"]`），梳理 CrewAI + LangWatch Scenario + PyTest 三角色仿真评估管线并保留原文 5 幅流程与代码图示；
+  - 执行 `uv run scripts/mail_pipeline.py reconcile` 完成 2 篇邮件文章对账回写（状态更新为 `ingested`），并清空 `tmp/sanitized/` 临时视图；
+- **联动深化既有概念（0 新建，全量复用既有核心概念并补齐 aliases）**：
+  - `concepts/概念_PPO_近端策略优化`：Frontmatter `aliases` 增补 `VAPO`、`VinePPO`、`LitePPO`，正文增补 Critic 基线数值示例（预测 0.4、实得 1，优势 +0.6）以及 LitePPO（组均值对比+全局 Batch 标准差缩放）、VAPO（长推理 Critic 增强）、VinePPO（中间推理状态多分支续写采样）三大衍生变体对比；
+  - `concepts/概念_GRPO_群组相对策略优化`：Frontmatter `aliases` 增补 `Dr. GRPO`、`DAPO`、`GSPO`、`CISPO`、`SAPO`、`GMPO`、`RLOO`、`REINFORCE++`、`ReMax`，正文增补组相对数值示例（`[1,0,0,0]` 减均值 `0.25` 得 `+0.75/-0.25`）及免 Critic 策略优化与重要性采样比率控制 10 大演进方法对比矩阵；
+  - `concepts/概念_Verifiable_Reward_可验证奖励机制`：增补终局通过测试（奖励 1）无法证明中间步骤有效性的信用分配盲区，以及防止模型钻弱验证器/不完备测试漏洞的未见问题检验准则；
+  - `concepts/概念_Agent完整轨迹评估` & `concepts/概念_LLM应用评估体系`：Frontmatter `aliases` 增补 `LangWatch Scenario` / `Agent Simulation Testing`，正文增补基于 CrewAI + LangWatch Scenario（`AgentAdapter` / `scenario.run`）+ PyTest 的三角色（被测 Agent / User Simulator Agent / Judge Agent）多轮交互仿真测试与隐式约束澄清盲区（`<4 hrs away`）发现机制；
+- **总索引挂载**：`wiki/index.md` 同步挂载 2 篇新增 Source 摘要页。
+
+## [2026-11-29] ingest | Clippings/emails/dailydoseofds/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md & 2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md -> raw/articles/ -> wiki/sources/ (+ concepts/概念_Loop_Engineering循环工程, concepts/概念_Harness_Engineering_宿主编排工程, concepts/概念_Context_Rot_上下文衰退, concepts/概念_KV_Cache_键值缓存, concepts/概念_PagedAttention_分页注意力, entities/实体_SGLang, entities/实体_NVIDIA, entities/实体_AutoResearch, wiki/index.md)
+- **Batch 2 邮件订阅文献归档与来源摘要创建**：
+  - 录入 Daily Dose of DS《The four types of agent loops》（`web_canonical`，官网对应 `loop-engineering-clearly-explained`），物理归档至 `raw/articles/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md`，创建 `wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md`（`tags: ["AI-Agent/coding", "AI-Agent/context-engineering", "AI-Agent/tool-calling"]`），保留原文 8 幅架构与闭环外链图示；
+  - 录入 Daily Dose of DS《KV cache-aware load balancing, clearly explained》（`email_fallback`），物理归档至 `raw/articles/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md`，创建 `wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md`（`tags: ["Infra/serving", "LLM/inference"]`），保留原文 7 幅架构与评分对比外链图示；
+  - 执行 `uv run scripts/mail_pipeline.py reconcile` 完成 2 篇邮件文章对账回写（状态更新为 `ingested`），并清空 `tmp/sanitized/` 临时视图；
+- **联动深化既有概念与实体（0 新建，全量复用既有页面并补齐 aliases）**：
+  - `concepts/概念_Loop_Engineering循环工程`：增补 LangChain Doom Loop 检测中间件、Anthropic 工具选型确定性法则与 Vercel 精简工具提效实证、工程师三大核心交付物（Goal/Loop with Brakes/Verifier）及五步渐进落地路径；
+  - `concepts/概念_Context_Rot_上下文衰退`：Frontmatter `aliases` 增补 `Doom Loop` / `末日死循环`，正文增补多轮循环中 Context Rot 诱发错误决策并产生更多噪音的 Doom Loop 负反馈螺旋；
+  - `concepts/概念_KV_Cache_键值缓存`：Frontmatter `aliases` 增补 `KV Cache-Aware Load Balancing` / `KV感知负载均衡`，正文新增“多副本集群中的 KV Cache 感知负载均衡”小节，详述块级前置上下文哈希链失效机理、Prefill 节省与排队拥塞综合代价评分（Replica 1 得分 7 vs Replica 2 得分 8 vs Replica 3 得分 15）、SGLang v0.4 近似缓存视图（命中率 20%→75%，吞吐 82,665→158,596 tok/s，1.9x）及路由与张量传输边界；
+  - `concepts/概念_PagedAttention_分页注意力`：增补前置上下文链式块哈希失配机理（`A->B->C` 改 `X->B->C` 导致 B/C 失配）与跨副本 KV 感知路由延伸；
+  - `concepts/概念_Harness_Engineering_宿主编排工程`、`entities/实体_SGLang`、`entities/实体_NVIDIA`（增补 NVIDIA Dynamo 缓存感知路由）、`entities/实体_AutoResearch`：同步追加新来源并增补对应实证要点；
+- **总索引挂载**：`wiki/index.md` 同步挂载 2 篇新增 Source 摘要页。
+
+## [2026-11-29] ingest | Clippings/emails/dailydoseofds/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md & 2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md -> raw/articles/ -> wiki/sources/ (+ concepts/概念_扩散模型, concepts/概念_AI硬件加速芯片架构, concepts/概念_Roofline模型与算力强度, concepts/概念_LLM推理两阶段, concepts/概念_KV_Cache_键值缓存, concepts/概念_连续批处理, concepts/概念_FlashAttention_快速注意力, concepts/概念_量化, concepts/概念_推测解码, concepts/概念_Transformer架构, entities/实体_NVIDIA, wiki/index.md)
+- **Batch 1 邮件订阅文献归档与来源摘要创建**：
+  - 录入 Daily Dose of DS《Autoregressive LLMs vs. diffusion LLMs, clearly explained》，探测官网无独立长文后保留 `email_fallback`，物理归档至 `raw/articles/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md`，创建 `wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md`（`tags: ["LLM/arch", "LLM/inference"]`），保留原文核心对比示意图；
+  - 录入 Daily Dose of DS《GPU architecture, clearly explained》（`web_canonical`），物理归档至 `raw/articles/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md`，创建 `wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md`（`tags: ["Infra/gpu", "Infra/serving", "LLM/inference"]`），保留原文 10 幅架构与推导外链图示；
+  - 执行 `uv run scripts/mail_pipeline.py reconcile` 完成 2 篇邮件文章对账回写（状态更新为 `ingested`），并清空 `tmp/sanitized/` 临时视图；
+- **联动深化既有概念与实体（0 新建，全量复用并补齐 aliases）**：
+  - `concepts/概念_扩散模型`：增补 Masked Diffusion 双向注意力多位置并行去噪、置信度采样渐进填充、Block Diffusion 跨已完成块 KV 缓存复用，以及“更少步数不自动等于更低延迟”的工程权衡；
+  - `concepts/概念_AI硬件加速芯片架构`：增补 GPU SM 线程块划分（256 线程=8 Warps，非 32 倍数通道空转，上限 1024 线程=32 Warps）、64 常驻 Warps 单周期（1 Tick）零成本切换、监控 100% 利用率误导性及散乱访存 8 倍带宽浪费；
+  - `concepts/概念_Roofline模型与算力强度`：增补算子融合削减 2/3 主存流量（6 次往返变 1 读 1 写）、合并访存防 8 倍冗余抓取及 Memory-bound / Compute-bound / Overhead-bound 三态性能瓶颈实测定界法；
+  - `concepts/概念_KV_Cache_键值缓存`：增补因果注意力早期 token 表征不变性与双向注意力（扩散 LLM）周围位置更新导致表征变化、依赖 Block Diffusion 块级缓存的机制对比；
+  - `concepts/概念_LLM推理两阶段`、`concepts/概念_连续批处理`、`concepts/概念_FlashAttention_快速注意力`、`concepts/概念_量化`、`concepts/概念_推测解码`、`concepts/概念_Transformer架构`、`entities/实体_NVIDIA`：同步追加新来源并增补对应实证要点；
+- **总索引挂载**：`wiki/index.md` 同步挂载 2 篇新增 Source 摘要页。
+
 ## [2026-11-24] ingest | Clippings/腾讯开源 LoopForge.md -> raw/articles/腾讯开源 LoopForge.md -> wiki/sources/腾讯开源 LoopForge.md (+ entities/实体_LoopForge, concepts/概念_RSI递归自我改进, concepts/概念_Super_Agent_超级智能体, wiki/index.md)
 - **原始文献归档与来源摘要创建**：
   - 录入腾讯技术工程《登上GitHub Trending｜腾讯开源 LoopForge》，将物理剪藏从 `Clippings/` 移动至 `raw/articles/腾讯开源 LoopForge.md` 归档；

@@ -7,7 +7,17 @@ tags:
 summary: "Roofline 模型是量化评估硬件算力峰值与内存带宽瓶颈的经典性能模型。通过算力强度（FLOPs/Byte）与芯片硬件平衡阈值的对比，划分计算密集与内存带宽受限区域，为大模型 Prefill 与 Decode 阶段的系统优化提供统一指导"
 sources:
   - wiki/sources/How_a_GPU_Actually_Works.md
-updated: "2026-09-15"
+  - wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+updated: "2026-11-29"
+aliases:
+  - Roofline Model
+  - Arithmetic Intensity
+  - Work per Byte
+  - Break-even Ratio
+  - Roofline模型
+  - 算力强度
+  - 算存比
+  - 概念_Roofline模型与算力强度
 ---
 
 # 概念：Roofline 模型与算力强度
@@ -85,16 +95,24 @@ P_peak |-------------------\========================= (算力峰值天花板 Com
    - **分块复用（SRAM Tiling）**：将矩阵分块载入片上 Shared Memory 进行高阶交叉运算。
 
 2. **垂直抬升 / 削减分母（直接减少从 HBM 传输的 Bytes）**：
-   - **低精度量化（Quantization）**：将模型权重从 FP16（2 字节）压缩为 INT8（1 字节）或 INT4（0.5 字节），直接将分母 Memory Traffic 削减 50%–75%，使单请求生成延迟理论下限直接压缩至 $21\text{ms}$（~48 tok/s）或更快；
-   - **算子融合（Operator Fusion）**：将连续 Element-wise 算子串联执行，中间变量驻留在片上寄存器，避免往返写入与读取全局显存；
+   - **低精度量化（[[concepts/概念_量化|Quantization]]）**：将模型权重从 FP16（2 字节）压缩为 INT8（1 字节）或 INT4（0.5 字节），直接将分母 Memory Traffic 削减 50%–75%（如 70B 模型权重从 140GB 降至 70GB），使单请求生成延迟理论下限直接从 $42\text{ms}$（~24 tok/s）压缩至 $21\text{ms}$（~48 tok/s）或更快；
+   - **算子融合（Operator Fusion）**：将连续 Element-wise 算子串联执行（例如 3 个独立逐元素操作需 3 读 3 写共 6 次主存往返，融合为单算子后中间值不出芯片，仅需 1 读 1 写，主存流量直接削减 **2/3**）；
    - **[[concepts/概念_FlashAttention_快速注意力|FlashAttention]]**：利用在线 Softmax 与 SRAM Tiling，避免在全局显存 HBM 中物化庞大的 $N \times N$ 注意力矩阵；
-   - **连续合并访存（Memory Coalescing）**：对齐 Warp 线程访问的物理地址，避免非对齐访存造成的有效带宽折损。
+   - **连续合并访存（Memory Coalescing）**：对齐 Warp 32 线程访问的相邻物理地址以落入相同内存块，避免散乱跨步访存引发高达 **8 倍** 的冗余数据抓取与带宽浪费。
+
+### 三态性能瓶颈实测定界法（Memory-bound vs Compute-bound vs Overhead-bound）
+
+除算力与带宽两大屋顶外，小规模作业还面临 CPU 准备并向 GPU 派发任务（Dispatch）的固定开销下限。通过测量运行期间的 **实际主存带宽速率（Bytes/s）** 与 **实际算术吞吐率（FLOP/s）** 并与硬件峰值对比，可将任意工作负载精确定位至三种状态：
+- **Memory-bound（内存带宽受限）**：带宽接近硬件峰值，算力远低于上限。对策：加大 Batch Size、量化、算子融合、修正内存布局（此时增加算力毫无作用）。
+- **Compute-bound（计算受限）**：算力接近硬件峰值，带宽远低于上限。对策：采用更低精度算术、更优算法或升级更高算力硬件。
+- **Overhead-bound（调度开销受限）**：带宽与算力均远低于硬件上限，表现为 **GPU 闲置而 CPU 满负荷运转**（因大量微小算子的 CPU Dispatch 耗时超过了 GPU 计算耗时）。对策：合并为更少且更大的算子，或捕获完整操作序列作为单一单元重放（如 CUDA Graph）。
 
 ---
 
 ## 关联页面
 
 - [[sources/How_a_GPU_Actually_Works|How_a_GPU_Actually_Works]]（来源）
+- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[concepts/概念_AI硬件加速芯片架构|概念_AI硬件加速芯片架构]]
 - [[concepts/概念_LLM推理两阶段|概念_LLM推理两阶段]]
 - [[concepts/概念_连续批处理|概念_连续批处理]]

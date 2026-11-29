@@ -17,7 +17,8 @@ sources:
 - wiki/sources/推测解码Speculative_Decoding综述.md
 - wiki/sources/2025-11-28_Two-techniques-to-extend-the-context-length-of-LLMs_19acc3.md
 - wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md
-updated: '2026-09-21'
+- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+updated: '2026-11-29'
 aliases:
 - FlashAttention
 - Flash Attention
@@ -56,6 +57,7 @@ FlashAttention（Tri Dao 等，2022）是一种 I/O 感知（I/O-aware）的精�
 
 - [[Attention复杂度解析与改进方向]]（来源）
 - [[wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md]]（来源）
+- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[概念_自注意力复杂度]]
 - [[concepts/概念_GQA_分组查询注意力]]
 - [[concepts/概念_MLA_多头潜在注意力]]

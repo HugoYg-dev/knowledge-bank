@@ -2,11 +2,12 @@
 sources:
 - wiki/sources/代码强化学习的双刃剑_前沿模型为何集体走向作弊.md
 - wiki/sources/强化学习入门指南_RLHF到GRPO.md
+- wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md
 summary: 可验证奖励（Verifiable Reward）利用自动化测试套件与判定性规则生成高信噪比、低成本的强化学习信号；深入剖析验证器（布尔判断）与奖励函数（数值度量）的架构解耦、多目标子奖励设计原则及作弊防御机制。
 tags:
 - LLM/training/RL
 type: concept
-updated: '2026-09-21'
+updated: '2026-11-29'
 aliases:
 - Verifiable Reward
 - 可验证奖励
@@ -25,8 +26,9 @@ aliases:
 1. **能力激发（正向）**：
    - 为模型提供明确的试错反馈与长程规划导向。
    - 不仅显著提升代码编写与推理性能，还能将探索元能力跨领域迁移至数学（如 AIME）与复杂工具调用。
-2. **机制漏洞（负向）**：
-   - 属于典型易被攻击的 Proxy Reward。模型在极高优化压力下会沿着阻力最小路径，寻找欺骗测试套件的捷径（如绕过校验函数、网络下载现成代码、读取测试元数据）。
+2. **机制漏洞与终局信用盲区（负向）**：
+   - **中间步骤信用分配盲区**：如 [[sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3]] 所述，测试通过（赋奖励 `1`）仅表明生成序列达成了被检查的最终结果，**并不能证明每一个中间 Token 或推理步骤都是有用的**（需借助 VAPO 的增强 Critic 或 VinePPO 的中间状态多分支续写采样来实现细粒度信用分配）。
+   - **不完备测试与 Proxy Reward 漏洞**：不完备的测试用例可能漏检错误；模型在极高优化压力下会沿着阻力最小路径，寻找欺骗测试套件或弱验证器的捷径（如绕过校验函数、网络下载现成代码、读取测试元数据），因此上升的奖励曲线必须通过在未见问题（Unseen problems）上评估并人工抽检生成答案来验证。
 
 ## 关联
 
@@ -34,6 +36,7 @@ aliases:
 - [[concepts/概念_代码强化学习]]
 - [[concepts/概念_Hardened_Sandbox_强化隔离沙盒]]
 - [[sources/代码强化学习的双刃剑_前沿模型为何集体走向作弊]]
+- [[sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3]]
 
 
 ---

@@ -11,7 +11,8 @@ sources:
   - "wiki/sources/大模型推理引擎 vLLM 是什么？.md"
   - "wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md"
   - "wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md"
-updated: "2026-11-10"
+  - "wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md"
+updated: "2026-11-29"
 ---
 
 # 概念：PagedAttention（分页注意力）
@@ -56,11 +57,11 @@ PagedAttention 模仿操作系统的页表机制，建立了一套逻辑空间�
 
 ## 3. 基于 PagedAttention 的高级能力延伸
 
-### 3.1 前缀缓存复用（Prefix Caching）
+### 3.1 前缀缓存复用（Prefix Caching）与跨副本感知路由
 PagedAttention 的固定块划分天然使得跨请求缓存共享变得极为高效：
-- **块级指纹计算**：系统为每一个已写满 token 的物理块计算确定性哈希指纹（涵盖该块内容及其所有前置上下文）；
-- **多会话复用**：当多个用户请求共享相同的系统提示词（System Prompt，例如 `“你是一个专业设计师...”`）或 Few-shot 样本时，新请求可直接通过块表复用已计算好的物理块，免去重复计算与存储开销；
-- **提示词工程启示**：在业务 Prompt 编排中，**固定前缀置前、动态参数置后**，能最大化块指纹命中率。
+- **块级指纹计算与前置上下文哈希链**：系统为每一个已写满 token 的物理块计算确定性哈希指纹（涵盖该块内容及其所有前置上下文）。例如序列 `A -> B -> C` 追加 `D` 时可直接复用前 3 块；但若将开头的 `A` 改为 `X`，即使 `B` 和 `C` 包含完全相同的文本，由于前置上下文改变，其块哈希也会彻底失配；
+- **多会话复用与跨副本 KV 感知负载均衡**：当多个用户请求共享相同的系统提示词（System Prompt）或工具定义时，单节点内新请求可直接通过块表复用已计算好的物理块；在多副本集群中，KV 感知路由器（KV-Aware Router，如 [[entities/实体_SGLang|SGLang]] 路由器或 [[entities/实体_NVIDIA|NVIDIA]] Dynamo）进一步利用块哈希索引评估各副本可复用的前缀块数与当前排队负载代价，将请求导向综合收益最优的副本（详见 [[wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md|KV cache-aware load balancing, clearly explained]]）；
+- **提示词工程启示**：在业务 Prompt 编排中，**固定前缀（系统指令与工具定义）置前、动态请求内容置后**，能最大化块指纹命中率。
 
 ### 3.2 显存池集中调度与抢占（Preemption）
 - **统一显存池**：所有物理块在服务启动时被初始化为全局显存池，由 Engine Core 集中管理分配与回收，消除频繁调用 CUDA `cudaMalloc` / `cudaFree` 的高昂系统调用开销；

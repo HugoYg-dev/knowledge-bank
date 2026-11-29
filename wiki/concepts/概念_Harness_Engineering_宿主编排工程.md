@@ -20,7 +20,8 @@ sources:
 - wiki/sources/Piccolo：递归自我进化的决策模型.md
 - wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md
 - wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md
-updated: '2026-11-09'
+- wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
+updated: '2026-11-29'
 aliases:
 - Harness Engineering
 - 宿主系统工程
@@ -179,3 +180,4 @@ Beren Millidge 将其进行了精确的硬件系统类比：
 - [[sources/2026-07-27_Agent-memory-and-state-are-not-the-same-thing!_19fa57|Agent memory and state are not the same thing!]]
 - [[wiki/sources/Brownfield_Agentic_Engineering.md|Brownfield Agentic Engineering]]
 - [[wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md]]
+- [[wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md|The four types of agent loops (Loop Engineering)]]

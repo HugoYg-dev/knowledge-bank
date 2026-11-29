@@ -28,12 +28,17 @@ sources:
 - wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md
 - wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md
 - wiki/sources/大模型推理引擎 vLLM 是什么？.md
-updated: '2026-11-10'
+- wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md
+- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+- wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
+updated: '2026-11-29'
 aliases:
 - KV Cache
 - KV-Cache
 - 键值缓存
 - 概念_KV_Cache
+- KV Cache-Aware Load Balancing
+- KV感知负载均衡
 ---
 
 # 概念：KV Cache
@@ -56,8 +61,8 @@ KV Cache 是 LLM 推理优化的核心机制。LLM 自回归生成时，每次�
 
 ## 适用条件
 
-- **仅适用于 Decoder 架构**（有 Causal Mask）
-- Encoder 的 K/V 不可缓存，因为输入会整体变化
+- **仅适用于自回归 Decoder 架构**（有 Causal Mask 因果注意力）：因果注意力阻止当前位置访问未来位置，因此当新 token 到来时，早期历史 token 的表征保持不变，允许其 K/V 缓存直接复用。
+- **Encoder / 双向注意力（如 [[concepts/概念_扩散模型|扩散 LLM / Masked Diffusion]]）的复用限制**：在双向注意力（Bidirectional attention）下，即便某个 token 自身保持固定，当其周围位置在后续去噪步中发生更新时，该 token 的表征也会随之改变，导致标准自回归 KV 缓存难以直接复用；此类架构需依赖特定的解码与分块策略（如 **Block Diffusion 块扩散**，支持在已完成的块 Completed blocks 之间进行 KV 缓存复用）。
 
 ## 显存代价与访存墙
 
@@ -106,6 +111,14 @@ $$\text{KV Cache 容量} = 2 \times \text{layers} \times \text{kv\_heads} \times
 - **同批次共享前缀注意力优化（Shared Prefix Attention in Batch）**：在搜广推等业务（如个性化推荐 `user_info + doc_N`）中，同一 Batch 内的大量请求携带完全一致的用户上下文公共前缀。传统 Prefix Cache 侧重跨请求/跨批次复用，而同批次共享前缀优化需在内核算子层与调度层协同：构造共享因果掩码（Causal Mask）、在同一显存块中共享只读 KV Cache，结合 [[concepts/概念_FlashAttention_快速注意力|FlashAttention]] / FlashInfer Kernel 接口与 GPU Thread Block 调度，彻底消除 Batch 内部冗余的前缀 Prefill 与 KV Cache 重复写显存。
 - **Beam Search 束搜索下的树状 KV Cache 复用**：在推荐大模型（如 OneRec）或受限生成中，Beam Search 维护 $B$ 条并行推导路径。各候选分支共享前置祖先节点的生成历史，需要推理引擎（如 [[entities/实体_SGLang|SGLang]]）在 KV Cache 管理中支持动态分支树（Tree-structured KV Cache）的高效共享与垃圾回收；并结合大 Beam 宽度大词表的高并发剪枝与业务 DocID 约束解码，避免分支膨胀打崩显存。
 
+### 多副本集群中的 KV Cache 感知负载均衡（KV Cache-Aware Load Balancing）
+
+在多副本（Multi-Replica）推理集群中，仅按并发请求数分发的传统负载均衡（选择 Least Busy 副本）往往并非最快选择——空闲副本若无缓存，必须对完整 Prompt 重新执行 Prefill；而略忙的副本可能已持有大部分前缀的 KV Cache：
+1. **块级链式哈希与前置上下文依赖**：路由器通过块哈希（Block Hashes）识别匹配前缀。由于因果注意力下每个块的 KV 状态依赖于前置所有 Token，块哈希必须包含前置上下文（如序列 `A -> B -> C` 追加 `D` 可复用前 3 块；但若将首块 `A` 改为 `X`，即使 `B`、`C` 字面文本不变，其块哈希与 KV 状态也会彻底失配）。这要求 Prompt 布局严格遵循**固定系统指令与工具定义置前、动态请求内容置后**。
+2. **缓存命中与排队拥塞的代价模型（Cost Model）**：单纯贪心选择最大缓存匹配会导致热门前缀打爆单一副本，排队等待时间反而超过在空闲副本上全量重算的时间。KV 感知路由器（KV-Aware Router，如 [[entities/实体_NVIDIA|NVIDIA]] Dynamo）综合对比“节省的 Prefill 计算量”与“现有队列负载代价”（例如：Replica 1 剩 1 块需计算+负载代价 6=总分 7，优于无缓存需算 4 块+负载代价 4=总分 8 的 Replica 2，也优于虽命中缓存但负载代价高达 14=总分 15 的过载 Replica 3）。
+3. **缓存视图维护与基准实证**：Worker 会随时间驱逐块、重启或接收新请求。路由器可通过事件驱动（Worker 上报新增与驱逐）或维护近似缓存视图（Approximate Cache View）更新索引。[[entities/实体_SGLang|SGLang]] v0.4 路由器采用近似缓存视图（无需 Worker 强状态同步），在均衡长共享前缀基准测试中将**缓存命中率从 20% 提升至 75%**，**总吞吐量从 82,665 跃升至 158,596 tokens/s（提升约 1.9 倍）**。
+4. **生产评估与传输边界**：压测路由策略时需在相同流量与硬件下同时观测 **TTFT（含长尾慢请求）**、吞吐量与节省的 Prefill 工作量（若命中率上升但排队变慢则非正向收益）；此外，路由器仅负责分发请求，跨节点迁移 KV 张量需额外部署独立传输机制（如 [[concepts/概念_LMCache_解耦式KV缓存|LMCache]] 或 PD 分离传输层）。
+
 ### 跨模型路由的缓存失效
 
 传统 KV Cache 由生成它的模型参数决定，模型路由切换后不能直接被另一模型读取。[[概念_KV_跨模型缓存转换]] 记录了一种针对同家族稠密全注意力模型的表示映射方案：先在去除 RoPE 位置旋转的空间中拟合跨层线性映射，再恢复目标模型旋转。[原文陈述] 该方案尚未验证跨家族或不匹配 KV 头配置，不能视为通用跨模型缓存互操作方案。
@@ -148,5 +161,8 @@ $$\text{KV Cache 容量} = 2 \times \text{layers} \times \text{kv\_heads} \times
 - [[wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md]]
 - [[wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md]]
 - [[wiki/sources/大模型推理引擎 vLLM 是什么？.md]]
+- [[wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md]]
+- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]
+- [[wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md]]
 - [[concepts/概念_PagedAttention_分页注意力]]
 - [[entities/实体_SGLang]]

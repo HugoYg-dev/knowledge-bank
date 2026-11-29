@@ -6,7 +6,8 @@ tags:
 summary: "SGLang 是由 LMSYS 团队开源的高性能大语言模型推理和服务引擎，以 RadixAttention 树状前缀缓存、高效的调度运行时与灵活的结构化生成见长。"
 sources:
   - wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md
-updated: "2026-10-15"
+  - wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
+updated: "2026-11-29"
 ---
 
 # 实体：SGLang
@@ -27,6 +28,7 @@ SGLang 是一个开源的高性能大语言模型（LLM）推理和服务框架�
 
 - [原文陈述] 在《[[wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择|腾讯15年资深后台工程师，转战大模型推理的抉择]]》中，作者吴银光（腾讯资深搜索后台工程师）在转战大模型推理工程时深入研读 SGLang 源码，并指出 `mini-sglang` 是深入理解大模型推理关键底层机制的优秀入门项目。
 - [原文陈述] 作者在 SGLang 框架上针对搜广推场景落地了高性能的 **Beam Search（束搜索）** 实现，突破了多路径 KV Cache 复用、大 Beam 宽度大词表的高并发剪枝、业务合规 DocID 约束解码等技术瓶颈，取得了业界 SOTA 性能；该分支经过 SGLang 官方开发者重构后，最终成功合入官方主分支并在 **SGLang v0.5.19** 版本中发布。
+- [原文陈述] 在《[[wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md|KV cache-aware load balancing, clearly explained]]》（2026-11-25）中，**SGLang v0.4** 路由器被作为 KV Cache 感知负载均衡的典型工业实现：其在路由器侧维护**近似缓存视图（Approximate Cache View）**而无需 Worker 节点进行重度强同步，在发布的均衡长共享前缀基准测试（Shared-prefix benchmark）中，将**缓存命中率从 20% 大幅提升至 75%**，**系统吞吐量从 82,665 tokens/s 提升至 158,596 tokens/s（约 1.9 倍加速）**。
 
 ## 关联概念
 

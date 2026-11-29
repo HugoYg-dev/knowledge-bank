@@ -6,7 +6,8 @@ tags:
 summary: "Andrej Karpathy 于 2025 年底开源的算法研究自进化实验原型系统，以 program.md + train.py + prepare.py 三文件和 keep/reset 棘轮机制为核心，后被美团等工业界团队演进为图探索自进化系统"
 sources:
   - "wiki/sources/从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路  美团 · 技术团队.md"
-updated: "2026-10-26"
+  - "wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md"
+updated: "2026-11-29"
 ---
 
 # 实体：AutoResearch

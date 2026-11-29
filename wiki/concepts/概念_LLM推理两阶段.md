@@ -14,7 +14,17 @@ sources:
 - wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md
 - wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md
 - wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md
-updated: '2026-11-20'
+- wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md
+- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+updated: '2026-11-29'
+aliases:
+- Prefill and Decode
+- LLM Inference Phases
+- Prefill
+- Decode
+- 预填充与解码
+- LLM推理两阶段
+- 概念_LLM推理两阶段
 ---
 # 概念：LLM 推理两阶段
 
@@ -79,6 +89,8 @@ updated: '2026-11-20'
 - [[sources/KV_Cache_Engineering_for_LLM_Serving]]（来源）
 - [[wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md]]（来源）
 - [[wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md]]（来源）
+- [[wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md]]（来源）
+- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[concepts/概念_PD_预填充解码分离|概念_PD_预填充解码分离]]
 - [[concepts/概念_Roofline模型与算力强度|概念_Roofline模型与算力强度]]
 - [[concepts/概念_AI硬件加速芯片架构|概念_AI硬件加速芯片架构]]

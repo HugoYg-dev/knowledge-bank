@@ -9,6 +9,7 @@ summary: LLM 文本生成解码策略定义了从模型预测的 Logits 概率�
 sources:
 - wiki/sources/2026-07-07_4-LLM-text-generation-strategies_19f3d7.md
 - wiki/sources/2026-06-14_7-LLM-generation-parameters_19ec7f.md
+- wiki/sources/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md
 - wiki/sources/大模型幻觉陷阱_AGI之路04期.md
 aliases:
 - 解码策略
@@ -16,8 +17,10 @@ aliases:
 - LLM解码策略
 - 文本生成解码策略
 - LLM文本生成解码参数
+- Temperature
+- LLM Generation Parameters
 - 概念_温度参数与幻觉创造力权衡
-updated: "2026-10-05"
+updated: "2026-11-29"
 ---
 
 # 概念：LLM 文本生成解码策略
@@ -85,11 +88,22 @@ LLM 的“温度”（Temperature，$T$）参数控制输出概率分布的平�
 $$P(x_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
 
 ### 2. 参数取值区间的工程表现
-- **高温（$T > 1$）**：分布更平坦，各 token 之间的概率差距被缩小，更多低概率词被选中。输出更加多样、富于创意，但逻辑发散和事实性**幻觉风险显著上升**。
-- **低温（$T < 1$）**：分布更陡峭尖锐，概率集中于少数最高概率词。输出更保守、严谨、准确，但行文多样性与创意受限。
-- **$T \to 0$**：Softmax 退化为 $\text{argmax}$（贪婪搜索），输出完全确定且可复现。
+- **与传统分类模型的采样差异**：传统分类模型在 Softmax 后直接取最高概率类别（确定性 $\arg\max$）；而 LLM 输出层覆盖整个词表并按 Softmax 概率分布执行**随机采样（Sampling）**（例如即便首选 Token 概率达 `0.86`，采样时仍可能选中其他 Token）。
+- **高温（$T > 1$）**：分布更平坦（极高温时逼近均匀分布 Uniform Distribution），各 token 之间的概率差距被缩小，更多低概率词被选中。输出更加多样、富于创意，但逻辑发散和事实性**幻觉风险显著上升**；当温度极高时，由于词表任意 Token 均可能被随机抽中，输出会退化为无意义的胡言乱语（Gibberish）。
+- **低温（$T < 1$）**：分布更陡峭尖锐（形态逼近 `max` 而非平滑的 `soft-max`），概率集中于少数最高概率词。采样几乎必然命中最高概率 Token，输出更保守、严谨、准确，但行文多样性与创意受限。
+- **$T \to 0$ 与工程非确定性边界**：理论上 $T \to 0$ 时 Softmax 退化为 $\text{argmax}$（贪婪搜索），输出趋于确定；但在实际生产系统中，**即便设置 `temperature = 0`，模型仍可能对同一输入产生不同输出**，原因在于底层执行环境中仍存在其他随机性来源（例如多线程代码中的竞态条件 Race conditions in multithreaded code）。
 
-### 3. 生产实践选型指引
+### 3. 七大核心生成控制参数全景
+除核心的 `Temperature` 外，生产级 LLM 推理 API 通常暴露 7 个关键生成参数协同塑造输出：
+1. **Max tokens**：单次响应生成的最大 Token 硬上限；过低导致截断，过高浪费算力。
+2. **Temperature**：控制 Softmax 概率分布平滑度与采样随机性（如上所述）。
+3. **Top-k**：将采样候选池硬性限制在概率最高的前 $k$ 个 Token（如 $k=5$），提升聚焦度但过小易导致重复。
+4. **Top-p（核采样 / Nucleus Sampling）**：动态选取累积概率质量达到阈值 $p$（如 `top_p=0.9` 覆盖 90% 概率质量）的最小 Token 集合，比 Top-k 更具分布自适应性。
+5. **Frequency Penalty（频率惩罚）**：按 Token 在已生成文本中出现的**绝对频次**施加累加惩罚，抑制高频词反复出现（正值抑制重复，负值放大重复）。
+6. **Presence Penalty（存在惩罚）**：只要 Token 在已生成文本中**出现过一次**即施加固定惩罚，鼓励模型引入新词汇与新话题（适合头脑风暴与探索性生成）。
+7. **Stop Sequences（停止序列）**：自定义终止字符串列表，一旦生成即刻停止输出，在 JSON 等结构化输出场景中对防止溢出文本至关重要。
+
+### 4. 生产实践选型指引
 - **事实性与逻辑确定任务（摘要、精准问答、代码编写、数据提取）**：使用较低温度（$T \in [0.0, 0.3]$），压缩幻觉空间，确保输出可靠性。
 - **创作性任务（文案写作、头脑风暴、角色扮演）**：适当提高温度（$T \in [0.7, 1.0]$），激活多样性与联想能力。
 - **长思维链推理模型特性**：推理模型（如 DeepSeek-R1、o1 等）在事实抽取任务中有时会因过度思考而出现“想象力发散”，本质机理与高温扰动相似，因此更需严格约束解码参数与温度边界。
@@ -110,4 +124,6 @@ $$P(x_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
 ## 关联参考
 
 - [[wiki/sources/2026-07-07_4-LLM-text-generation-strategies_19f3d7.md|4 LLM text generation strategies (Source 摘要)]]
+- [[wiki/sources/2026-06-14_7-LLM-generation-parameters_19ec7f.md|7 LLM generation parameters - 7大参数全景 (Source 摘要)]]
+- [[wiki/sources/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md|7 LLM generation parameters - Temperature 机制深度解析 (Source 摘要)]]
 - [[wiki/sources/大模型幻觉陷阱_AGI之路04期.md|大模型幻觉陷阱_AGI之路04期 (Source 摘要)]]

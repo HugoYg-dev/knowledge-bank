@@ -10,7 +10,13 @@ sources:
 - wiki/sources/向量数据库原理与应用全解析.md
 - wiki/sources/大模型幻觉陷阱_AGI之路04期.md
 - wiki/sources/大模型显存计算公式与优化.md
-updated: '2026-09-07'
+- wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md
+updated: '2026-11-29'
+aliases:
+- Transformer
+- Transformer Architecture
+- Transformer架构
+- 概念_Transformer架构
 ---
 
 # 概念：Transformer 架构
@@ -40,5 +46,8 @@ Google 2017 提出的深度学习模型，通过自注意力机制捕捉序列�
 
 - 输出是归一化概率分布词汇表 → 每次输出结果不同（概率采样）
 - 文字接龙：用分类策略解决生成式问题
+- **跨生成范式的通用组件底座**：自回归大语言模型（Autoregressive LLMs）与掩码扩散大语言模型（Masked Diffusion LLMs，参见 [[concepts/概念_扩散模型|扩散模型]]）均复用相同的 Transformer 核心组件（Embeddings、Attention、Feed-Forward 前馈层）；两者的根本差异在于注意力掩码模式（自回归采用单向因果注意力 Causal Attention，扩散 LLM 采用双向注意力 Bidirectional Attention）与训练目标。
 
 ## 来源
+
+- [[wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md]]

@@ -7,7 +7,13 @@ summary: Agent 完整轨迹评估（Full Trajectory Evaluation） 是一种面�
 sources:
 - wiki/sources/Dropbox基于DSPy优化Dash Chat评估与提示词.md
 - wiki/sources/如何系统评价一个_Agent_Skill.md
-updated: '2026-09-07'
+- wiki/sources/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132.md
+updated: '2026-11-29'
+aliases:
+- Agent 完整轨迹评估
+- Full Trajectory Evaluation
+- Agent Simulation Testing
+- LangWatch Scenario
 ---
 # 概念：Agent 完整轨迹评估
 
@@ -29,6 +35,9 @@ updated: '2026-09-07'
 - **细粒度人工监督与标注**：对抽样轨迹打分并标注**失败编码（Failure Codes）**与**推理理由（Reasoning Notes）**。
 - **校准 LLM-as-a-Judge**：利用人工标注数据与 [[实体_DSPy]] 等工具，优化裁判模型的提示词，使得自动化评分与专家认知高度吻合。
 - **反事实回放（Counterfactual Replay）**：在离线代表性数据集上对比测试 `With Skill` 与 `Without Skill`（或候选模版与 Baseline）的轨迹轨迹，定量评估边际增量。
+- **基于仿真的“以 Agent 测 Agent”管线（Simulation-Based Testing with User Simulator & Judge Agents）**：
+  - 如 [[sources/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132]] 所述，由于 Agent 使用自然语言交互且不存在唯一标准输出，可借助框架无关的仿真测试库 **LangWatch Scenario** 搭配 **PyTest**（`uv run pytest`）构建三角色评估管线：将被测 Agent（如基于 CrewAI 的 `Travel Agent`，通过继承 `AgentAdapter` 并实现 `call()` 方法接入）与模仿真实用户的 **User Simulator Agent** 投入 `scenario.run` 进行多轮对话交互，再由 **Judge Agent** 按自然语言定义的评判准则进行评估。
+  - **隐式交互盲区发现**：例如当裁判准则要求验证“推荐地点距离是否在 4 小时以内（<4 hrs away）”，而模拟用户未主动说明出发地、被测 Agent 也未追问时，Judge Agent 会判定测试失败，从而驱动开发者优化 Prompt 要求 Agent 在缺失关键参数时主动向用户追问澄清。
 
 ## 长期规划能力 Benchmark 与客观综合评测
 
@@ -46,4 +55,5 @@ updated: '2026-09-07'
 
 - [[sources/Dropbox基于DSPy优化Dash Chat评估与提示词]]
 - [[sources/如何系统评价一个_Agent_Skill]]
+- [[sources/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132]]
 - [[concepts/概念_LLM应用评估体系]]

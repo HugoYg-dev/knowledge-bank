@@ -9,12 +9,13 @@ sources:
 - wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md
 - wiki/sources/从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路  美团 · 技术团队.md
 - wiki/sources/yetone 的魔法：magpie 是怎么让 AI 自己维护项目的.md
+- wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
 summary: Loop Engineering（循环工程）是将大语言模型驱动的智能体系统从简单单次执行提升为自主闭环的核心方法论；涵盖单循环五大组件固化、自收敛两大杠杆，以及多 Agent 协同中的图工程（Graph Engineering）拓扑编排架构。
 tags:
 - AI-Agent/coding
 - AI-Agent/multi-agent
 type: concept
-updated: '2026-11-09'
+updated: '2026-11-29'
 aliases:
 - Loop Engineering
 - LoopEngineering
@@ -40,7 +41,7 @@ aliases:
   - **客观终局校验（Completion Check / Verifier）**：将判定权交由客观的外部信号（例如“测试用例全部通过”、“文件已被成功创建”），或使用一个独立的模型进行客观审查。
 
 ### 2. 上下文腐烂 (Context Rot) 与末日死循环 (Doom Loop)
-- **痛点**：随着智能体循环的不断迭代，上下文中堆积了大量历史 Tool Call 结果、废弃的思考路径与杂乱的报错信息。上下文窗口膨胀导致模型推理质量下降，即**上下文腐烂（Context Rot）**。而腐烂的上下文会诱导模型做出更愚蠢的决策，生成更多冗余内容，最终加速上下文恶化，形成不断向下的恶性螺旋——**末日死循环（Doom Loop）**。
+- **痛点**：随着智能体循环的不断迭代，上下文中堆积了大量历史 Tool Call 结果、废弃的思考路径与杂乱的报错信息。上下文窗口膨胀导致模型推理质量下降，即**上下文腐烂（Context Rot）**。而腐烂的上下文会诱导模型做出更愚蠢的决策，生成更多冗余内容，最终加速上下文恶化，形成不断向下的恶性螺旋——**末日死循环（Doom Loop）**（[[entities/实体_LangChain|LangChain]] 已专门在其 Harness 中内置了检测 Doom Loop 的中间件）。
 - **对策**：将上下文视为“预算”而非“无底桶”，采取以下治理手段：
   - **压缩（Compaction）**：当上下文达到一定长度时，对其进行归纳摘要，抛弃细节，只保留高价值的关键脉络。
   - **转存（Offloading）**：将巨大的工具输出（如大段日志、爬取的 HTML）转存至外部文件，仅在上下文中保留指向该文件的引用或简短切片。
@@ -49,15 +50,16 @@ aliases:
 ### 3. 循环场景下的工具设计特殊性
 - **痛点**：在单次调用中能良好工作的工具，在循环中可能会因为反复调用、错误传参等引发灾难。
 - **对策**：
-  - **少即是多（Keep it Simple & Focused）**：避免向智能体提供上百个功能重叠的工具。工具越精简、边界越清晰，智能体选择工具的准确率越高。
+  - **少即是多（Keep it Simple & Focused）**：避免向智能体提供上百个功能重叠的工具。[[entities/实体_Anthropic|Anthropic]] 的经验法则是“如果人类工程师都无法确切判断该用哪个工具，Agent 也同样做不到”；Vercel 的实证亦表明，削减可用工具数量反而显著提升了任务成功率。
   - **写操作幂等性（Idempotent Writes）**：智能体在循环中经常重试。因此，创建、修改等写操作工具必须设计为可安全重复执行（例如，“若已存在则直接返回”，而非重复创建导致脏数据或双重计费）。
   - **自诊断引导式报错（Actionable Errors）**：工具报错时不仅要说明“什么错了”，更要给出“怎么修复”的行动指引（例如，“文件不存在，请使用 find_by_name 工具定位”），因为这些报错会被作为下一轮循环的输入，引导模型自我纠错。
 
-### 4. 执行与校验解耦 (Maker-Checker Separator)
+### 4. 执行与校验解耦 (Maker-Checker Separator) 与三大工程交付物
 - **痛点**：生成内容的模型（Maker）在自我审计时通常会有盲区，习惯于“自我肯定”。
 - **对策**：
   - **Maker-Checker 分离**：执行任务的模型（Maker）与评估结果的信号（Checker）必须解耦。Checker 可以是确定性的逻辑（如编译器、单元测试、Linter），也可以是另一个扮演“批评者”的独立模型。
-  - **设定指标，放手自转**：正如 Andre Karpathy 在其 AutoResearch 项目中实践的理念：“不要告诉智能体一步步做什么，而是给它设定明确的成功指标（Success Criteria），然后观察它如何迭代。”系统通过外界 Checker 的真实反馈不断尝试新方案、抛弃失败路径，实现闭环自转。
+  - **设定指标，放手自转**：正如 [[entities/实体_Andrej_Karpathy|Andrej Karpathy]] 在其 [[entities/实体_AutoResearch|AutoResearch]] 项目中实践的理念：“不要告诉智能体一步步做什么，而是给它设定明确的成功指标（Success Criteria），然后观察它如何迭代。”系统通过外界 Checker 的真实反馈不断尝试新方案、抛弃失败路径，实现闭环自转。
+  - **工程师的三大核心交付物与五步演进法**：当底层模型与 `while` 循环趋于同质化后，人类工程师的职责从“逐轮写 Prompt 引导每一步”转向构建三大系统产物——**① 可自检的客观成功标准（The Goal）**、**② 配备四重刹车的循环（The Loop with Brakes）**、**③ 证明完成而非宣称完成的验证器（The Verifier）**。工程落地可遵循五步渐进路径：加硬上限刹车 $\to$ 事前定义自动化 Done 校验 $\to$ 压缩/卸载/子代理保护上下文预算 $\to$ 审计工具（精简/写幂等/可执行报错） $\to$ 置入可靠 Critic 后再完全放手。
 
 ---
 
@@ -141,6 +143,7 @@ Loop Engineering 的核心演进不仅是调度机制的自动化，更是**管�
 ## 关联来源
 - [[wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md|Loop engineering, clearly explained! (Source 摘要)]]
 - [[wiki/sources/2026-07-14_The-four-types-of-agent-loops_19f617.md|The four types of agent loops (Source 摘要)]]
+- [[wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md|The four types of agent loops / Loop engineering clearly explained (2026-11-19)]]
 - [[wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md|Loop Engineering 详解：从管理执行到设计自收敛的循环 (Source 摘要)]]
 - [[wiki/sources/yetone 的魔法：magpie 是怎么让 AI 自己维护项目的.md|yetone 的魔法：magpie 是怎么让 AI 自己维护项目的 (Source 摘要)]]
 

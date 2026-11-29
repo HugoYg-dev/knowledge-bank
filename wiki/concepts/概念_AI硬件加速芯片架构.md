@@ -6,7 +6,17 @@ summary: 本概念定义并横向对比了 CPU、GPU、TPU、NPU 与 LPU 五种�
 sources:
 - wiki/sources/2026-07-28_CPU-vs-GPU-vs-TPU-vs-NPU-vs-LPU_19faa9.md
 - wiki/sources/How_a_GPU_Actually_Works.md
-updated: '2026-09-15'
+- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+updated: '2026-11-29'
+aliases:
+- AI Hardware Architecture
+- GPU Architecture
+- SIMT
+- Streaming Multiprocessor
+- Warp
+- AI硬件加速芯片架构
+- GPU底层架构
+- 概念_AI硬件加速芯片架构
 ---
 
 # 概念：AI硬件加速芯片架构
@@ -23,14 +33,14 @@ AI硬件加速芯片架构是指针对人工智能（尤其是深度学习的矩
 - **权衡与适用**：具备极致的通用控制灵活性。但对于深度学习中简单且重复的矩阵乘法而言，其算力利用率和访存带宽完全不足，不适合直接用于大规模 AI 训练或高吞吐推理。
 
 ### 2. GPU (Graphics Processing Unit)
-- **物理特征**：极大弱化了复杂的控制逻辑与分支预测，将芯片面积主要置换为成千上万个轻量化的小计算核心（ALU）。采用 **SIMT（单指令多线程）** 架构，硬件调度以 32 个线程组成的 **Warp** 为最小执行单元，共享单一指令译码与发射。若 Warp 内部存在数据分支分歧（Warp Divergence），不同路径必须串行化执行并产生空等惩罚。
-- **存储层次（存储阶梯 Memory Ladder）**：由四级金字塔构成：
-  1. **线程私有寄存器（Register File）**：每个 SM 独占，全芯片总容量极大，用于停放数万常驻线程状态；
-  2. **片上暂存/共享内存（Shared Memory / L1 Cache）**：每个 SM 内部专用，纳秒级超低延迟，可由开发者在 CUDA 内核中显式控制生命周期；
-  3. **芯片级共享 L2 缓存**：位于所有 SM 与内存控制器之间，硬件自动管理；
-  4. **片外全局显存（HBM 或 GDDR）**：容量达数十至上百 GB，但距离最远、延迟最高，且受限于总线物理带宽，是典型的系统性能瓶颈。
-- **调度机制（访存延迟掩盖 Latency Hiding）**：**GPU 并不缩短访存等待，而是通过零成本上下文切换让等待隐形**。片上常驻数十个 Warp，当运行中的 Warp 发起访存停顿（Stall）时，调度器在单时钟周期内无开销切换至已就绪的其他 Warp 执行计算流水线。
-- **合并访存与数据对齐**：Warp 内 32 个线程访问连续对齐的内存地址时可合并为单次内存事务（Memory Coalescing）；散乱跨步访问会导致高达 8x 的带宽浪费。
+- **物理特征**：极大弱化了复杂的控制逻辑与分支预测，将芯片面积主要置换为成千上万个轻量化的小计算核心（ALU）。高端服务器 CPU 同时推进数百个线程，而数据中心 GPU 在相近功耗预算下每个时钟周期可推进数万个线程。采用 **SIMT（单指令多线程）** 架构，芯片划分为约上百个独立的自包含机器——**流式多处理器（Streaming Multiprocessor, SM）**。工作以 **线程块（Thread Block，最大允许 1024 线程 = 32 Warps）** 为单位分配给单个 SM 驻留至完成。硬件调度以 32 个线程组成的 **Warp** 为最小执行单元锁步移动（Move in lockstep）并共享单条指令（若请求线程数非 32 的倍数，如 250 线程仍分配 8 个 Warp，末尾 Warp 空余的 6 条通道将空转不产出）。若同一 Warp 内部存在数据分支分歧（Warp Divergence），硬件必须串行依次执行两条路径并关闭非当前路径线程，总耗时等于两条分支之和（不同 Warp 走不同分支则无额外开销）。
+- **存储层次（存储阶梯 Memory Ladder）**：由四级金字塔构成（其中前两级为每个 SM 私有，不与相邻 SM 共享）：
+  1. **线程私有寄存器（Register File）**：每个 SM 独占，访问近乎瞬时。反直觉的是，全芯片所有寄存器文件的总容量与 L2 Cache 大致相当，专门用于停放数万个半完成常驻线程的状态；
+  2. **片上暂存/共享内存（Shared Memory / L1 Cache）**：附着在每个 SM 内部，容量约数百 KB，同一 Thread Block 内所有线程均可低成本共享协作，可由开发者在底层代码中显式控制驻留内容与生命周期；
+  3. **芯片级共享 L2 缓存**：位于所有 SM 下方，全芯片共享，容量约数十 MB，由硬件自动管理；
+  4. **片外全局显存（HBM / Global Memory / VRAM）**：位于计算裸片外部并通过内存总线连接，容量达数十至上百 GB（存放模型权重、KV Cache 与激活值），但距离最远、访问延迟比寄存器高数百倍，且每秒可移动字节数受限于总线物理带宽硬上限。
+- **调度机制（访存延迟掩盖 Latency Hiding）**：**GPU 并不缩短访存等待，而是通过零成本上下文切换让等待隐形**。单个 SM 可常驻多达 64 个 Warp（每周期仅执行 1 个），当运行中的 Warp 请求主存数据发生停顿（Stall）时，调度器无需像 CPU 那样耗费数百周期保存/恢复上下文，而是直接更改指针指向片上已驻留的另一个就绪 Warp，切换仅需 **1 个时钟周期（1 Tick）**。这也解释了为何监控面板中的“100% GPU 利用率”往往具有误导性——它仅代表芯片上有工作被调度，因等待数据而饥饿停顿的 GPU 与满吞吐计算的 GPU 在利用率读数上完全相同。
+- **合并访存与数据对齐**：硬件按固定大小的数据块（Fixed-size blocks）提取内存。当 Warp 内 32 个线程读取相邻内存地址时，请求落在同几个数据块内，所有读取字节均被有效利用（Memory Coalescing）；若读取散乱跨步地址（如沿错误轴读取矩阵），每个线程为使用几个字节而拉取整块数据，会导致实际抓取数据量膨胀至所需数据的 **8 倍**。
 - **权衡与适用**：超高并发吞吐使其成为深度学习训练与高吞吐推理的首选。然而，其算力峰值的增长速度数倍于内存带宽，在自回归解码（Decode）等低复用算子下算力强度仅约 1 op/byte，受制于严重的内存带宽瓶颈（参见 [[concepts/概念_Roofline模型与算力强度|Roofline 模型与算力强度]]）。
 
 ### 3. TPU (Tensor Processing Unit)
@@ -88,6 +98,7 @@ AI硬件加速芯片架构是指针对人工智能（尤其是深度学习的矩
 
 - [[sources/2026-07-28_CPU-vs-GPU-vs-TPU-vs-NPU-vs-LPU_19faa9]]（来源）
 - [[sources/How_a_GPU_Actually_Works]]（来源）
+- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[concepts/概念_Roofline模型与算力强度|概念_Roofline模型与算力强度]]
 - [[concepts/概念_LLM推理两阶段|概念_LLM推理两阶段]]
 - [[concepts/概念_FlashAttention_快速注意力|概念_FlashAttention]]

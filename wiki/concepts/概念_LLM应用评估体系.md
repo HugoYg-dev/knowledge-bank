@@ -9,7 +9,13 @@ sources:
 - wiki/sources/2026-07-24_11-LLM-evaluation-methods_19f962.md
 - wiki/sources/2026-07-28_Technical-LLM-interview-question!_19faa9.md
 - wiki/sources/Manus团队测模型一点微小的经验.md
-updated: '2026-09-07'
+- wiki/sources/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132.md
+updated: '2026-11-29'
+aliases:
+- LLM 应用评估体系
+- LLM Evaluation
+- Agent Evaluation
+- LangWatch Scenario
 ---
 
 
@@ -66,6 +72,7 @@ LLM 应用评估体系是指在大模型应用开发全生命周期中，对 Pro
 - **人工标注与评判器校准**：收集带追踪日志（Traces）的数据，人工给出细粒度评分、失败编码（Failure Codes）和推理理由（Reasoning Notes）。
 - **优化评判器**：使用 [[实体_DSPy]] 优化 LLM-as-a-Judge 的提示词，使其打分逻辑高度对准人类专家认知。
 - **评估驱动提示词优化**：将对准的评判器嵌入反事实回放（Counterfactual Replay）与Agent系统自动优化闭环中，通过 GEPA/MIPROv2 算法迭代提升 Agent 质量与降低成本。
+- **基于仿真的三角色测试管线（Testing Agents using Agents）**：如 [[2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132]] 所述，针对 Agent 自然语言输出无唯一标准答案的特性，可结合 **CrewAI**（构建被测 Agent）、**LangWatch Scenario**（框架无关的仿真评测框架，被测 Agent 继承 `AgentAdapter` 并实现 `call()` 方法）与 **PyTest**（`uv run pytest`），在 `scenario.run` 中编排**被测 Agent**、**User Simulator Agent（用户模拟器）**与 **Judge Agent（按自然语言准则评判的裁判）**开展多轮对话仿真，自动暴露需求澄清缺失（如未主动询问用户位置便无法验证 `<4 hrs away` 约束）等交互盲区。
 
 #### 轨迹样本的轻量化过滤：基于轻量行为信号的采样策略
 
@@ -157,3 +164,4 @@ DigitalOcean 提出了在生产环境中对海量 Agent 交互轨迹进行低成
 - [[Dropbox基于DSPy优化Dash Chat评估与提示词]]
 - [[2026-07-24_11-LLM-evaluation-methods_19f962]]
 - [[Manus团队测模型一点微小的经验]]
+- [[2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132]]

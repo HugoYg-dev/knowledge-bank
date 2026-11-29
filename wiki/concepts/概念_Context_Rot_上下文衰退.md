@@ -13,7 +13,8 @@ sources:
 - wiki/sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得.md
 - wiki/sources/智能体 Skill 调优“焚诀”——业务逻辑之外的胜负手.md
 - wiki/sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案.md
-updated: '2026-11-16'
+- wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
+updated: '2026-11-29'
 aliases:
 - Context Rot
 - 上下文衰退
@@ -21,6 +22,8 @@ aliases:
 - 概念_Context_Rot
 - Smart Zone
 - 有效注意力工作区
+- Doom Loop
+- 末日死循环
 ---
 
 # 概念：Context Rot（上下文腐化）
@@ -29,12 +32,13 @@ aliases:
 
 随着Agent运行过程中上下文长度持续增长，模型性能在达到硬性上下文限制**之前**就已显著下降的现象。
 
-## 表现
+## 表现与末日死循环（Doom Loop）
 
 - 产生幻觉后被持续带偏
 - 模糊性导致信息冲突，模型行为不可预测
 - 关键信息被稀释，注意力被分散
 - 大量重复文本导致"行动瘫痪"
+- **末日死循环（Doom Loop）**：在多轮智能体循环（[[concepts/概念_Loop_Engineering循环工程|Loop Engineering]]）中，陈旧的工具输出、废弃的探索死胡同和过时推理碎片堆积引发 Context Rot；腐化的上下文会诱导模型做出更愚蠢的工具决策，产生更多无效噪音填回上下文，进而加速上下文进一步腐化，形成越跑越蠢的负反馈螺旋（[[entities/实体_LangChain|LangChain]] 已专门在其 Harness 中内置了检测 Doom Loop 的中间件）。
 
 ## 影响因素与收益递减（Chroma 实证研究）
 
@@ -68,3 +72,4 @@ Manus 实践中通常在 **128K-200K token** 之间，通过大量评估确定�
 - [[sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得]]
 - [[wiki/sources/智能体 Skill 调优“焚诀”——业务逻辑之外的胜负手.md|智能体 Skill 调优“焚诀”——业务逻辑之外的胜负手]]
 - [[wiki/sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案.md|Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案]]
+- [[wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md|The four types of agent loops (Loop Engineering)]]
