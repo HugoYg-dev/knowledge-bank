@@ -31,3 +31,6 @@ ehthumbs.db
 __pycache__/
 .agents/hooks.json
 .cursor/hooks.json
+
+# Archify 中间产物（定稿 HTML 统一归档至 assets/explainers/）
+.archify/

@@ -46,7 +46,7 @@
 |------|------|------|
 | `raw/articles/` | 博客文章、技术分享、新闻报道（**默认归档目录**，Clippings 剪藏的网页文章均归入此处） | **只读不改** |
 | `raw/insights/` | 个人洞察与短篇思考（非完整长文的碎片化观点或短评） | **只读不改** |
-| `raw/out-blogs/` | 作者 Hugo Yang 原创对外发布的技术博客、深度复盘与系统设计文章 | **只读不改** |
+| `raw/out-blogs/` | 作者 Hugo Yang 原创对外发布的技术博客、深度复盘与系统设计文章（对外博客唯一上游；写作与配图规范见 [`docs/blog-authoring-guide.md`](docs/blog-authoring-guide.md)，**严禁放入非文章文档**） | **只读不改** |
 | `raw/playbooks/` | 操作手册、教程与实战指南（步骤化 SOP 或 How-to 内容） | **只读不改** |
 | `Clippings/` | 外部资料缓冲区（Staging）——网页剪藏由官方插件保存；邮件订阅暂存于 `Clippings/emails/<source_key>/`，其发现、路由、逐篇筛选和对账规范以 [`Clippings/emails/.pipeline/README.md`](Clippings/emails/.pipeline/README.md) 为准。**完成 Ingest 入库后必须移动至 `raw/` 对应子目录归档** | **仅限归档移动** |
 
@@ -71,7 +71,7 @@
 
 | 目录 | 功能作用与设计意图 | 权限边界 |
 |------|------|------|
-| `assets/` | **离线多媒体资源库**：仅存放用户手写原创笔记、离线导入或业务文档依赖的本地图片（如 `.png`, `.jpg`）和 `.pdf` 文档。**注意**：为控制 Git 仓库体积，网页剪藏或抓取的网络文章图一律保留公网 Markdown 外链 URL，严禁下载到本目录。 | 静态资源管理 |
+| `assets/` | **离线多媒体资源库**：仅存放用户手写原创笔记、离线导入、业务文档依赖的本地图片（如 `.png`, `.jpg`）、`.pdf` 文档，以及对外博客配套的 Archify 单文件可视化 HTML（统一归档于 `assets/explainers/<slug>.html`，由 `blog/scripts/sync_kb.py` 单向同步发布）。**注意**：为控制 Git 仓库体积，网页剪藏或抓取的网络文章图一律保留公网 Markdown 外链 URL，严禁下载到本目录。 | 静态资源管理 |
 | `workdocs/` | **业务与专题工作文档库**：存放个人的工作交付物、专题调研报告、Word 原始文档（如 `.docx`）及其转化的 Markdown 产物（如 `workdoc-md/`），作为独立于 `wiki/` 图谱的业务资产。 | **Agent 不主动修改原文**，仅可按指令做读取、提炼或归纳沉淀 |
 | `notes/` | **个人随想与手写笔记库**：用户手写的原创独立思考、技术总结与日常心得。**〔按需创建〕** | **Agent 绝对不主动修改** |
 
@@ -87,6 +87,7 @@
 | 目录 / 文件 | 功能作用与设计意图 | 说明 |
 |------|------|------|
 | `AGENTS.md` / `TODO.md` | `AGENTS.md` 为系统架构设计与 Agent 行为核心宪法（本文件）；`TODO.md` 为本系统演化路线与待办需求清单。 | 核心指导与协作指南 |
+| `docs/blog-authoring-guide.md` | **对外博客创作与产出规范**：规范 `raw/out-blogs/` 撰稿、标签隔离、配图及 `assets/explainers/` 可视化页面产出与验收流程。 | 博客生产上游指南 |
 | `docs/plans/` | **系统架构方案与演化规划库 (RFC/ADR)**：仅限存放影响全库的重大技术方案与迁移指南（详见内部 `README.md`）。**严禁存放会话临时计划（临时计划走 `tmp/`）**。 | 架构决策方案归档 |
 | `.agents/` | **Agent 技能扩展库（Skills）**：存放预置或扩展的特定任务能力定义（如 `.agents/skills/obsidian-markdown/SKILL.md`），各 Skill 遵循独立目录与 `SKILL.md` 标准。 | Agent 能力插件层 |
 | `.obsidian/` | **Obsidian 本地环境与 MCP 服务配置库**：维护图谱样式、工作区配置与 `Local REST API` 插件运行参数，随 Git 跨终端自动同步。 | 系统元数据区，不随便删改 |
@@ -496,7 +497,8 @@ Reconcile 可以自动发现和报告矛盾，但严禁无人值守选边。真�
 
 ### 8.2 业务子模块导航 (Submodules Navigation)
 各独立业务子模块均在自身根目录下维护有完备的自说明 `README.md`，用于详述模块业务定位、运行机制、操作 SOP 及模块内其他所有文件的职责介绍：
+- **对外博客创作与产出指南**：[`docs/blog-authoring-guide.md`](docs/blog-authoring-guide.md)（涵盖 `raw/out-blogs/` 撰稿、标签隔离、配图与 `assets/explainers/` 可视化页面产出规范）
 - **邮件暂存与同步管线**：[`Clippings/emails/.pipeline/`](Clippings/emails/.pipeline/)（详见内部 [`README.md`](Clippings/emails/.pipeline/README.md)）
 - **工程运维与治理脚本库**：[`scripts/`](scripts/)（详见内部 [`README.md`](scripts/README.md)）
-- **Agent 扩展技能库**：[`.agents/skills/`](.agents/skills/)（详见内部 [`README.md`](.agents/skills/README.md)）
+- **Agent 扩展技能库**：[`.agents/skills/`](.agents/skills/)（含 `human-writing`、`mp-article-writor`、`archify`、`obsidian-excalidraw-cli`、`json-canvas`、`obsidian-bases` 等，各 Skill 均以其目录下 `SKILL.md` 为准）
 - **架构方案与演化规划库**：[`docs/plans/`](docs/plans/)（详见内部 [`README.md`](docs/plans/README.md)）

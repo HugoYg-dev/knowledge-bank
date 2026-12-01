@@ -101,7 +101,8 @@ python3 scripts/tag_manager.py validate
 
 ## 📜 5. 相关核心文档指针
 
-- 📖 **[AGENTS.md](file:///Users/ZHao/WorkSpace/knowledge-bank/AGENTS.md)** — AI Agent 核心宪法、图谱规范与 SOP 操作指南。
+- 📖 **[AGENTS.md](AGENTS.md)** — AI Agent 核心宪法、图谱规范与 SOP 操作指南。
+- ✍️ **[docs/blog-authoring-guide.md](docs/blog-authoring-guide.md)** — 对外博客编写、配图与 Archify 可视化页面产出指南。
 - 📋 **[TODO.md](file:///Users/ZHao/WorkSpace/knowledge-bank/TODO.md)** — 知识库演化路线与待办任务清单。
 - ⚙️ **[setup-config.md](file:///Users/ZHao/WorkSpace/knowledge-bank/setup-config.md)** — Obsidian 客户端安装与插件配置指南。
 - 🗂️ **[wiki/index.md](file:///Users/ZHao/WorkSpace/knowledge-bank/wiki/index.md)** — Wiki 图谱分类总索引。
