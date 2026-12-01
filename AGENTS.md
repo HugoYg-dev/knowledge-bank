@@ -500,5 +500,4 @@ Reconcile 可以自动发现和报告矛盾，但严禁无人值守选边。真�
 - **对外博客创作与产出指南**：[`docs/blog-authoring-guide.md`](docs/blog-authoring-guide.md)（涵盖 `raw/out-blogs/` 撰稿、标签隔离、配图与 `assets/explainers/` 可视化页面产出规范）
 - **邮件暂存与同步管线**：[`Clippings/emails/.pipeline/`](Clippings/emails/.pipeline/)（详见内部 [`README.md`](Clippings/emails/.pipeline/README.md)）
 - **工程运维与治理脚本库**：[`scripts/`](scripts/)（详见内部 [`README.md`](scripts/README.md)）
-- **Agent 扩展技能库**：[`.agents/skills/`](.agents/skills/)（含 `human-writing`、`mp-article-writor`、`archify`、`obsidian-excalidraw-cli`、`json-canvas`、`obsidian-bases` 等，各 Skill 均以其目录下 `SKILL.md` 为准）
 - **架构方案与演化规划库**：[`docs/plans/`](docs/plans/)（详见内部 [`README.md`](docs/plans/README.md)）
