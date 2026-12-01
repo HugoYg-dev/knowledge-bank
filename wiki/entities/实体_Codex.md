@@ -10,7 +10,8 @@ sources:
 - wiki/sources/深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子.md
 - wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md
 - wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md
-updated: '2026-11-06'
+- wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md
+updated: '2026-11-30'
 timeline:
 - field: "product_status"
   value: "Codex 桌面 App 并入 ChatGPT，成为新 ChatGPT 桌面 App 的基座（底层应用名仍为 com.openai.codex）"
@@ -117,8 +118,11 @@ timeline:
 117	| **Agent Loop** | 三层循环（Task $\to$ Turn $\to$ Sampling）硬编码控制流 | `ctx.agentLoop` 作为可热替换插件 |
 118	| **适用场景** | 日常辅助编码、常规工具与 Skill 调度、工业级多端一致性 | 复杂运行时状态管理、Agent 自主代码修改与自进化 |
 119	
+## 跨工具多智能体编排：作为 Antigravity `/swarm` 外部工蜂
+据 [2026-11-27 来源]，在 [[entities/实体_Antigravity|Antigravity]] 的 `/swarm` 蜂群中，可利用 Worker 具备的本机 Shell 权限，以轻量模型（`gemini-4-hydrogen`）为本机 `codex exec` CLI 套壳组成异构审查工蜂（如 `@codex-bee`）：通过 `-s read-only` / `-s workspace-write` 与 `-o` 输出捕获复用本地 Codex 订阅额度，并在返工时通过去除 `--ephemeral` 后记录的 `session id` 执行 `codex exec resume <session_id> -` 实现热续接。
+
 120	## 关联页面
-121	- **同类编码系统**：[[entities/实体_Claude_Code|Claude Code]]、[[entities/实体_DeepSeek_Harness|DeepSeek Harness]]
+121	- **同类编码系统**：[[entities/实体_Claude_Code|Claude Code]]、[[entities/实体_DeepSeek_Harness|DeepSeek Harness]]、[[entities/实体_Antigravity|Antigravity]]
 122	- **核心概念**：[[concepts/概念_Harness_Engineering_宿主编排工程|Harness Engineering]]、[[concepts/概念_上下文工程|上下文工程 (Context Engineering)]]、[[concepts/概念_Agent三层记忆体系|Agent 三层记忆体系]]、[[concepts/概念_RSI递归自我改进|Self-Harness (RSI 自进化)]]、[[concepts/概念_Loop_Engineering循环工程|Loop Engineering 循环工程]]
 123	- **相关工具**：[[entities/实体_Tavily|Tavily]]
 124	
@@ -127,3 +131,4 @@ timeline:
 127	- [[sources/深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子|深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子]]
 128	- [[sources/万字复盘Codex_模型公司如何做产品的典型故事|万字复盘 Codex：一个在模型公司如何做产品的「典型」故事]]
 129	- [[wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md|深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路]]
+- [[wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md|反重力 /swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂]]

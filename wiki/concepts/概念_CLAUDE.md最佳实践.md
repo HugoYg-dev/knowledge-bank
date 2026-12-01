@@ -6,7 +6,8 @@ summary: "编写 CLAUDE.md 工程宪法以约束 Agent 行为的高级指南与�
 sources:
   - "wiki/sources/写好CLAUDE.md_HumanLayer最佳实践.md"
   - "wiki/sources/Anthropic 重磅发布：AI Native 软件开发方法论.md"
-updated: "2026-09-07"
+  - "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
+updated: "2026-11-30"
 ---
 # 概念：CLAUDE.md最佳实践
 
@@ -28,6 +29,12 @@ CLAUDE.md 是在 AI Agent 代码生成和协助场景下，为 LLM（如 Claude 
 - 实体：[[entities/实体_Anthropic]]、[[entities/实体_Claude_Code]]
 - 概念：[[concepts/概念_AI_Native_SDLC_AI原生软件开发生命周期]]、[[concepts/概念_HITL_MCP_人机协同协议架构]]
 
+## 强推理模型下的规则减法原则（GEMINI.md / AGENTS.md 演进）
+在 [[entities/实体_Gemini|Gemini 4 Neon]] 等强推理模型中，过去为约束弱模型而长期累积的细碎代码风格禁令与结构复述型 `AGENTS.md` / `CLAUDE.md` 会与当前任务指令冲突并浪费思考 Token。最新工程实践（2026-11）建议：
+- **全局规则缩至一屏**：删除具体代码风格禁令，仅保留不可退让的安全审批底线、一手核验习惯与简洁回复偏好；
+- **项目规则只留“真坑点”**：删掉模型扫目录即可理解的项目介绍与易过时备忘录，仅保留一句话简介及非标准测试命令、隐藏耦合等真实约束，其余长工作流迁入按需加载的 Skill。
+
 ## 来源
 - [[sources/写好CLAUDE.md_HumanLayer最佳实践]]
 - [[sources/Anthropic 重磅发布：AI Native 软件开发方法论]]
+- [[wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md|Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯]]

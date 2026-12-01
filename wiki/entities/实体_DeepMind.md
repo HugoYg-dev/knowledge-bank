@@ -8,7 +8,8 @@ summary: Google 旗下全球顶级的人工智能与前沿科学研究实验室�
 sources:
 - wiki/sources/GPT5通用验证器与RL探索.md
 - wiki/sources/推测解码Speculative_Decoding综述.md
-updated: '2026-07-06'
+- wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md
+updated: '2026-11-30'
 ---
 # 实体_DeepMind
 
@@ -21,3 +22,4 @@ Google 旗下最顶尖的人工智能研究团队（Google DeepMind），致力�
 
 ## 关联来源
 - [[sources/GPT5通用验证器与RL探索]]
+- [[wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md|Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯]]

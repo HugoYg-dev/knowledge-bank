@@ -1,3 +1,25 @@
+## [2026-11-30] ingest | Clippings/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md -> raw/articles/ -> wiki/sources/ (+ entities/实体_Antigravity, entities/实体_Codex, concepts/概念_多智能体协调, wiki/index.md)
+- **Batch 2 剪藏文献归档与来源摘要创建**：
+  - 录入《反重力 /swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂》（翻斗花园二蛋），物理归档至 `raw/articles/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md`，创建 `wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md`（`tags: ["AI-Agent/multi-agent", "AI-Agent/coding"]`），拆解 Antigravity 四种多 Agent 模式、`/swarm` 三文件共享黑板与 0 Token 休眠机制、与 Agent Team 差异、五条工程护栏及 Codex CLI 薄壳工蜂编排，保留原文 4 幅架构对比外链图示；
+  - 提炼完成后已即时物理清理 `tmp/sanitized/` 对应临时视图；
+- **联动深化既有概念与实体（0 新建，全量复用既有页面）**：
+  - `entities/实体_Antigravity`：追加来源与 `AI-Agent/multi-agent` 标签，新增“多智能体并发协作体系与 `/swarm` 黑板架构”专节；
+  - `entities/实体_Codex`：追加来源，新增“跨工具多智能体编排：作为 Antigravity `/swarm` 外部工蜂”专节；
+  - `concepts/概念_多智能体协调`：追加来源并补充“共享黑板 vs 任务单+私信信箱”协作通信底座对比；
+- **总索引挂载**：`wiki/index.md` 同步挂载新增 Source 摘要页。
+
+## [2026-11-30] ingest | Clippings/AI应用后训练纯幽默.md & Clippings/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md -> raw/articles/ -> wiki/sources/ (+ concepts/概念_Fine_Tuning_模型微调, concepts/概念_上下文工程, concepts/概念_CLAUDE.md最佳实践, entities/实体_Gemini, entities/实体_DeepMind, wiki/index.md)
+- **Batch 1 剪藏文献归档与来源摘要创建**：
+  - 录入《AI应用后训练纯幽默》（葬AI / 小泽），物理归档至 `raw/articles/AI应用后训练纯幽默.md`，创建 `wiki/sources/AI应用后训练纯幽默.md`（`tags: ["LLM/training/post-train", "LLM/training/RL", "Infra/serving"]`），拆解创意模型与设计 Agent 后训练失败复盘、十倍推理成本陷阱及应用侧后训练成立的唯二条件；
+  - 录入《Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯》（翻斗花园二蛋转述 Philipp Schmid 原文），物理归档至 `raw/articles/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md`，创建 `wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md`（`tags: ["AI-Agent/context-engineering", "AI-Agent/coding", "AI-Agent/prompt-engineering"]`），梳理强推理模型下的五层上下文减法并保留原文 3 幅公网架构/流程外链图示；
+  - 提炼完成后已即时物理清理 `tmp/sanitized/` 对应临时视图；
+- **联动深化既有概念与实体（0 新建，全量复用既有页面）**：
+  - `concepts/概念_Fine_Tuning_模型微调`：追加来源并补充 AI 应用侧盲目后训练的经济性与高阶用户稳定性陷阱；
+  - `concepts/概念_上下文工程`：追加来源并新增“强推理模型时代的上下文减法原则（Gemini 4 Neon 五层实践）”专节；
+  - `concepts/概念_CLAUDE.md最佳实践`：追加来源并补充强推理模型下的 `GEMINI.md` / `AGENTS.md` 规则减法演进；
+  - `entities/实体_Gemini` & `entities/实体_DeepMind`：追加来源并补充 Gemini 4 Neon（1M 窗口、强推理上下文减法实践）相关进展；
+- **总索引挂载**：`wiki/index.md` 同步挂载 2 篇新增 Source 摘要页。
+
 ## [2026-11-29] ingest | Clippings/emails/dailydoseofds/2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132.md & 2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md -> raw/articles/ -> wiki/sources/ (+ concepts/概念_激活值重计算, concepts/概念_神经网络训练优化综述, concepts/概念_LLM文本生成解码策略, wiki/index.md)
 - **Batch 4 邮件订阅文献归档与来源摘要创建**：
   - 录入 Daily Dose of DS《A memory-efficient technique to train large models》（`email_fallback`），物理归档至 `raw/articles/2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132.md`，创建 `wiki/sources/2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132.md`（`tags: ["LLM/training", "Infra/gpu", "DeepLearning"]`），拆解激活值重计算分段丢弃与反向重计算三步机制、$\sqrt{M}$ 显存节省与 15%–25% 运行时间开销权衡及 `checkpoint_sequential` 实现，保留原文 7 幅原理与代码外链图示；

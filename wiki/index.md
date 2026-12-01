@@ -4,6 +4,9 @@
 
 ## Sources
 
+- [[反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂]] — 翻斗花园二蛋结合 Chasen 社区源码拆解，系统剖析 Google Antigravity 四种多 Agent 模式边界、`/swarm` 底层 3 文件共享黑板与 0 Token 休眠防漏帖机制、与 Agent Team（任务单 + 私信信箱）的架构差异，以及用 `gemini-4-hydrogen` 薄壳将本机 Codex CLI 编入蜂群的实战护栏（AI-Agent/multi-agent, AI-Agent/coding）
+- [[AI应用后训练纯幽默]] — 葬AI 转述大厂前产品经理小泽的一线后训练实战复盘：结合创意模型（RL 缺高质量数据与高阶标注）与设计 Agent（过拟合大众 A/B 却致通用推理退化并逼走高阶用户）两大失败案例，揭示小众微调模型因低调度密度导致的 ~10 倍推理成本陷阱，并界定应用侧后训练成立的唯二条件（LLM/training/post-train, LLM/training/RL, Infra/serving）
+- [[Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯]] — 拆解 Google DeepMind 资深工程师 Philipp Schmid 切换至 Gemini 4 Neon（100 万窗口）后重构上下文工程的 5 项核心减法：全局规则缩至一屏硬底线、约束单次写入 JSON Schema 并移除 Few-shot、精简项目文档并将工作流迁入按需 Skill、UI/图表多模态输入与渲染自检，以及用 Handoff/Fork 替代中途自动压缩（AI-Agent/context-engineering, AI-Agent/coding, AI-Agent/prompt-engineering）
 - [[2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132]] — Daily Dose of DS 深入解析大模型训练中的激活值重计算（Activation Checkpointing）：基于层间前向局部依赖与反向权重更新依赖两大洞察，拆解网络分段划分、前向仅保留各分段首层激活值与反向按需局部重计算三步机制，量化阐述显存占用降至 $\sqrt{M}$ 与运行时间增加 15%–25% 的权衡（可藉增大 Batch Size 对冲），并给出基于 `checkpoint_sequential` 的分段重计算实现（LLM/training, Infra/gpu, DeepLearning）
 - [[2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132]] — Daily Dose of DS 深入解析 LLM 生成参数中的温度（Temperature）机制（`what-is-temperature-in-llms`）：对比传统分类确定性 $\arg\max$ 与 LLM 全词表 Softmax 随机采样（如首选 Token 概率 0.86 仍可能抽中其他词），阐明带温度系数 $T$ 的 Softmax 缩放如何将分布重塑为低温尖锐近似 `max`（贪婪确定性）或高温平坦近似均匀分布（高度随机乃至乱码），并揭示 `temperature=0` 下因多线程竞态条件导致非确定性输出的工程边界（LLM/inference, LLM/arch, DeepLearning）
 - [[2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132]] — Daily Dose of DS 演示如何利用智能体测试智能体（Testing Agents using Agents）：基于 CrewAI（构建 Travel Planner 被测智能体）、LangWatch Scenario（框架无关的仿真评测管线）与 PyTest（`uv run pytest`），通过被测 Agent、User Simulator Agent 与 Judge Agent 三角色多轮交互仿真，精准暴露被测 Agent 未主动追问隐式约束（如目的地距离 <4 小时）的逻辑漏洞（AI-Agent/coding, AI-Agent/multi-agent, Skill/python）

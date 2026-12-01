@@ -11,7 +11,8 @@ sources:
 - wiki/sources/RL环境与智能体能力金字塔.md
 - wiki/sources/一篇95页最新80种Deep Research系统全面综述.md
 - wiki/sources/关于Nano_Banana的一些浅思.md
-updated: '2026-08-26'
+- wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md
+updated: '2026-11-30'
 ---
 
 # 实体：Gemini
@@ -27,6 +28,7 @@ updated: '2026-08-26'
 - **PPT 与结构化物料生成**：通过前端 HTML/Canvas 渲染模式实现高精细度的多风格卡片与幻灯片排版，可用提示词细粒度控制视觉风格。
 - **深度研究（Deep Research）**：支持长程自治检索与多源信息综合，并将调研结论直接结构化导出为完整报告或演示文稿。
 - **多模态生态协同**：深度集成 Google Workspace、Veo 视频生成与云端模型服务。
+- **Gemini 4 Neon（2026-11）**：具备 100 万 Token 上下文窗口与强推理/编码能力，能够自适应匹配周边代码库风格并遵循单次写入 JSON Schema 的工具约束；配合按需加载 Skill、视觉自检与 Handoff/Fork 会话工作流可显著减少旧规则冲突带来的思考损耗。
 
 ---
 
