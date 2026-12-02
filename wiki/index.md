@@ -188,7 +188,7 @@
 - [[Transformer被挑战_Mamba解析与PyTorch复现]] — Mamba 架构解析 + 完整 PyTorch 复现：S6/MambaBlock/RMSNorm/enwiki8 训练（LLM/arch/Mamba）
 - [[Mamba2_SSD_大一统]] — Mamba2 SSD 框架：SSM 与 Attention 等价、半可分离矩阵、8倍推理加速（LLM/arch/Mamba）
 - [[腾讯混元TurboS技术报告]] — 560B Hybrid Transformer-Mamba MoE 模型，业界首个大规模部署 Mamba 架构，自适应长短 CoT（LLM/arch/Mamba, LLM/arch/MoE）
-- [[大模型面试面经_简单透彻理解MoE]] — MoE 结构原理、Router 机制、优缺点、PyTorch 示例代码（LLM/arch/MoE）
+- [[大模型面试面经_简单透彻理解MoE]] — MoE 结构原理、Router 机制、优缺点、PyTorch 示例代码（LLM/arch/MoE, 面试）
 - [[手把手教你实现稀疏MoE语言模型]] — 从零 PyTorch 实现稀疏 MoE：Top-k/噪声 Top-k 门控、SparseMoE、完整训练循环（LLM/arch/MoE）
 - [[从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较]] — Sebastian Raschka 对比 8 种 2025 LLM 架构：MLA/MoE/滑动窗口/Post-Norm/NoPE/Muon（LLM/arch）
 - [[2025年七大顶流大模型架构]] — 7 大旗舰开源 LLM 架构创新点综述（LLM/arch, LLM/arch/MoE）

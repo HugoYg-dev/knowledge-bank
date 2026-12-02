@@ -2,10 +2,11 @@
 type: source
 tags:
 - LLM/arch/MoE
+- 面试
 summary: MoE 面试面经：结构原理、优缺点、Router 机制、PyTorch 示例代码的简明讲解
 sources:
 - raw/articles/大模型面试面经：简单透彻理解MoE.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 ## 来源信息
 
@@ -31,12 +32,12 @@ updated: '2026-07-01'
 
 ## 关联
 
-- [[概念_MoE混合专家]] — MoE 架构核心概念
-- [[概念_MoE_Router_专家路由门控网络]] — 门控网络/路由机制
-- [[概念_MoE负载均衡]] — 负载平衡损失
-- [[手把手教你实现稀疏MoE语言模型]] — 实战代码实现
-- [[从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较]] — MoE 在现代 LLM 中的应用
-- [[腾讯混元TurboS技术报告]] — MoE + Mamba 混合架构实例
+- MoE 混合专家 — MoE 架构核心概念
+- MoE Router 专家路由门控网络 — 门控网络/路由机制
+- MoE 负载均衡 — 负载平衡损失
+- 《手把手教你实现稀疏MoE语言模型》 — 实战代码实现
+- 《从 DeepSeek-V3 到 Kimi K2，八种现代 LLM 架构大比较》 — MoE 在现代 LLM 中的应用
+- 《腾讯混元TurboS技术报告》 — MoE + Mamba 混合架构实例
 
 ---
 > 📎 **物理文献**：[[raw/articles/大模型面试面经：简单透彻理解MoE.md]]
