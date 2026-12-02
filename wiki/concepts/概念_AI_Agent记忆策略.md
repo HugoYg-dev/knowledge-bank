@@ -2,11 +2,18 @@
 type: concept
 tags:
 - AI-Agent/memory
-summary: AI 智能体的记忆策略是指在 LLM 上下文窗口有限的约束下，如何管理对话历史与长期信息的一组技术方案。
+summary: AI 智能体的记忆策略是指在 LLM 上下文窗口有限的约束下，如何管理对话历史与长期信息的一组技术方案，涵盖 8 种经典记忆策略、翁荔学术分类、Storage → Reflection → Experience 三阶段演进框架与前沿系统。
+aliases:
+- AI Agent记忆策略
+- Agent记忆策略
+- Agent三段式记忆演进
+- Storage -> Reflection -> Experience
+- 概念_Agent三段式记忆演进
+- 概念_AI_Agent记忆策略
 sources:
 - wiki/sources/AI智能体8种Memory策略与技术实现.md
 - wiki/sources/LLM Agent记忆进化路径三阶段研究综述.md
-updated: '2026-07-06'
+updated: '2026-12-02'
 ---
 
 
@@ -56,10 +63,18 @@ LLM 将早期对话压缩为摘要（Running Summary），与近期对话共同�
 
 ## 记忆演进三阶段框架（Storage → Reflection → Experience）
 
-最新综述（arXiv:2605.06716）将其发展梳理为三大阶段：
-1. **Storage（存储阶段 - 轨迹保存）**：核心解决如何存储 Agent 与环境的交互记录。
-2. **Reflection（反思阶段 - 轨迹精炼）**：核心解决如何从历史中提取与提炼有价值的信息。
-3. **Experience（经验阶段 - 轨迹抽象）**：核心解决如何形成可迁移、跨任务泛化的通用经验（如主动探索与跨轨迹抽象）。
+港中深与上海 AI 实验室综述（arXiv:2605.06716）将智能体记忆的研究与落地路径划分为三个递进阶段：**Storage → Reflection → Experience**。
+
+| 阶段 | 核心关键词 | 解决的核心工程与认知问题 | 代表性策略 |
+|------|------------|--------------------------|------------|
+| **1. Storage（存储）** | **轨迹保存** | 如何高效存储与检索 Agent 与环境的原始交互记录 | 向量数据库、滑动窗口、KV Cache 优化 |
+| **2. Reflection（反思）** | **轨迹精炼** | 如何从历史交互中提取有价值信息，避免上下文爆炸与记忆污染 | 摘要压缩、自我反思（Reflexion）、错误归因 |
+| **3. Experience（经验）** | **轨迹抽象** | 如何从历史轨迹中提炼出跨任务、可迁移的通用高阶规律 | 主动探索、跨轨迹抽象、经验重放与策略进化 |
+
+### 驱动演进的三大根本动力
+1. **长期一致性（Long-term Consistency）**：保障智能体在跨日/跨周期的长程多轮对话中，不遗忘用户设定与既定目标。
+2. **动态环境适应（Dynamic Adaptation）**：在交互规则或状态不断变化的环境中，依靠记忆快速修正决策。
+3. **持续学习（Continual Learning）**：让 Agent 随着使用时长越来越聪明，同时避免[[概念_灾难性遗忘]]。
 
 ## 前沿系统
 
@@ -71,5 +86,4 @@ LLM 将早期对话压缩为摘要（Running Summary），与近期对话共同�
 ## 参考来源
 
 - [[AI智能体8种Memory策略与技术实现]]
-- [[LLM Agent记忆进化路径三阶段研究综述]]
 - [[LLM Agent记忆进化路径三阶段研究综述]]

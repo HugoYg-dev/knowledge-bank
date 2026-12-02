@@ -6,7 +6,7 @@ tags:
 summary: DeepSeek-R1 通过大规模强化学习（GRPO）+ 多阶段训练激励推理能力，达到 OpenAI-o1 水平
 sources:
 - raw/articles/万字长文详解DeepSeek-R1模型工作原理.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 ## 来源信息
 
@@ -20,7 +20,7 @@ updated: '2026-07-01'
 - DeepSeek-R1-Zero 是首个验证**纯强化学习无需 SFT** 即可激励 LLM 推理能力的公开工作，基础模型 DeepSeek-V3-Base + GRPO 算法
 - DeepSeek-R1-Zero 在 AIME 2024 上 pass@1 从 15.6% 升至 71.0%，多数投票后达 86.7%，与 OpenAI-o1-0912 持平
 - DeepSeek-R1-Zero 面临可读性差、语言混杂问题；DeepSeek-R1 引入**冷启动数据**（数千条长推理链 SFT）和**多阶段训练**解决此问题
-- **DeepSeek-R1 四阶段训练管道**：
+- **[[concepts/概念_DeepSeek_R1_训练管道|DeepSeek-R1 四阶段训练管道]]**：
   1. 冷启动 SFT（长推理链数据，含 `|special_token|<reasoning_process>|special_token|<summary>` 格式）
   2. 面向推理的 RL（推理任务准确性奖励 + 语言一致性奖励）
   3. 拒绝采样 + SFT（60 万推理 + 20 万非推理，共 80 万样本）
@@ -42,6 +42,7 @@ updated: '2026-07-01'
 
 ## 关联
 
+- [[concepts/概念_DeepSeek_R1_训练管道]] — DeepSeek-R1 四阶段训练管道
 - [[概念_GRPO_群组相对策略优化]] — GRPO 算法原理
 - [[概念_RLVR_可验证奖励强化学习]] — 可验证奖励的强化学习
 - [[概念_大模型训练三阶段]] — 后训练阶段

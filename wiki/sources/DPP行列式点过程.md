@@ -5,7 +5,7 @@ tags:
 summary: 介绍行列式点过程（DPP）在推荐系统中实现高质量且多样化子集采样的原理与贪婪算法实现。
 sources:
 - raw/articles/Determinantal Point Process：机器学习中行列式的妙用.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # DPP 行列式点过程
 
@@ -40,7 +40,7 @@ updated: '2026-07-01'
 
 - k-DPP 问题（选 k 个使 det 最大）是 NP-Hard
 - 暴力求解复杂度 O(N·k⁴)
-- [[概念_DPP_Cholesky分解加速]] 利用 Cholesky 分解降至 O(N·k²)
+- Cholesky 分解加速利用 Cholesky 分解将贪婪 MAP 推断降至 O(N·k²)
 - 核心思想：增量更新，每步选择使 d_i² 最大的元素
 - d_i² 可通过上一轮的 c 向量增量更新
 
@@ -58,7 +58,7 @@ updated: '2026-07-01'
 
 ## 相关概念
 
-- [[概念_DPP_Cholesky分解加速]]
+- Cholesky 分解与 DPP 加速
 - 行列式与多样性采样
 
 ## 相关实体

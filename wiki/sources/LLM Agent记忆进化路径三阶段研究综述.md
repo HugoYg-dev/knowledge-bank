@@ -5,7 +5,7 @@ tags:
 summary: 港中深与上海 AI 实验室关于 LLM Agent 记忆机制综述，提出 Storage -> Reflection -> Experience 三阶段演进框架及前沿探索与跨轨迹抽象机制。
 sources:
 - raw/articles/LLM Agent 的记忆进化路径研究综述.md
-updated: '2026-07-06'
+updated: '2026-12-02'
 published: '2026-05-11'
 ---
 ## 来源信息
@@ -36,7 +36,7 @@ published: '2026-05-11'
 
 ## 涉及主题与概念
 
-- 核心理论：[[概念_Agent三段式记忆演进]]、跨轨迹抽象与主动探索
+- 核心理论：[[概念_AI_Agent记忆策略|Agent 三段式记忆演进]]、跨轨迹抽象与主动探索
 - 关联概念：[[概念_AI_Agent记忆策略]]、[[概念_Agent三层记忆体系]]、[[概念_灾难性遗忘]]
 - 涉及机构：香港中文大学（深圳）与上海人工智能实验室
 

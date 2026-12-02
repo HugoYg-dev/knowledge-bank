@@ -11,7 +11,7 @@ sources:
 - wiki/sources/大模型幻觉陷阱_AGI之路04期.md
 - wiki/sources/大模型显存计算公式与优化.md
 - wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md
-updated: '2026-11-29'
+updated: '2026-12-02'
 aliases:
 - Transformer
 - Transformer Architecture
@@ -28,7 +28,7 @@ Google 2017 提出的深度学习模型，通过自注意力机制捕捉序列�
 
 ## 5 步流程（全文描述）
 
-1. **Tokenization**：文字转 token（最小处理单位），token list 提前人工设置，各模型不同
+1. **Tokenization**：文字转 token（最小处理单位，常用 [[concepts/概念_BPE_字节对编码|BPE]] 等子词算法），token list 提前人工设置，各模型不同
 2. **Input Layer（Embedding）**：
    - token 转向量（高维映射到低维空间），训练获得的参数，使用时查表
    - 接近的 Embedding 其 token 意思相近

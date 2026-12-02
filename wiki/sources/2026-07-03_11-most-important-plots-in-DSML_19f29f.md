@@ -5,7 +5,7 @@ tags:
 summary: 系统归纳了数据科学与机器学习中最重要且必须掌握的 11 种诊断、评估与可解释性图表，简要说明了其物理意义与主要应用准则。
 sources:
 - raw/articles/2026-07-03_11-most-important-plots-in-DSML_19f29f.md
-updated: '2026-08-04'
+updated: '2026-12-02'
 ---
 
 ## 来源信息
@@ -30,7 +30,7 @@ updated: '2026-08-04'
 4. **树模型、训练优化与可解释性**：
    - **Gini-Impurity & Entropy Curve (基尼不纯度与熵曲线)**：用于决策树分裂中衡量节点纯度，以及比较这两种杂乱度量指标的权衡。
    - **Bias-Variance Tradeoff (偏差-方差折中曲线)**：探究模型复杂度与泛化误差之间的关系，用以在欠拟合与过拟合之间找到最佳平衡点。
-   - **SHAP Plot (SHAP交互贡献图)**：结合博弈论 Shapley 值展示特征对单个或全局预测的贡献度和方向，兼顾特征间的交互效应。
+   - **[[concepts/概念_SHAP模型可解释性|SHAP Plot]] (SHAP交互贡献图)**：结合博弈论 Shapley 值展示特征对单个或全局预测的贡献度和方向，兼顾特征间的交互效应。
    - **Partial Dependency Plots (PDP 偏依赖图)**：反映一个或两个特征与模型输出之间的边际效应，分 1-way PDP 和 2-way PDP。
 
 ## 关键引文
@@ -40,6 +40,6 @@ updated: '2026-08-04'
 
 ## 关联概念/实体
 
-- **关联概念**：[[wiki/concepts/概念_机器学习诊断分析图表]]
+- **关联概念**：[[wiki/concepts/概念_机器学习诊断分析图表]]、[[concepts/概念_SHAP模型可解释性]]
 
 > 📎 **物理文献**：[[raw/articles/2026-07-03_11-most-important-plots-in-DSML_19f29f.md]]

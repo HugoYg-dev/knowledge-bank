@@ -5,7 +5,7 @@ tags:
 summary: '**Nano Banana 定位**：Gemini 2.5 Flash Image 的别名，原生多模态快速高效模型，单步同时处理文字与图像'
 sources:
 - raw/articles/关于 Nano Banana 的一些浅思.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # 关于 Nano Banana 的一些浅思
 
@@ -37,7 +37,7 @@ lencx 围绕 [[实体_Nano_Banana_Pro]]（Gemini 2.5 Flash Image）的功能解�
   - 最佳实践：越具体越可控、角色一致性、交代用途意图、迭代微调、语义式负向提示、镜头语言控制
   - API：Python google-genai 客户端，替换 contents 字符串即可
 
-- **人与大模型协作思考**（详见 [[概念_人与大模型协作]]）
+- **人与大模型协作思考**（详见 [[concepts/概念_AI原生思维|人与大模型协作]]）
   - 问题一：普通人如何让 AI 帮助创意——忘掉技术聚焦描述、四步构建策略（核心场景→细节→迭代→进阶）、正向为主负向为辅
   - 问题二：Gemini 关于协作的回答——从"答案提供者"到"思想催化剂"、拥抱认知谦逊（达克效应）、重新定义有价值工作（Knowing-What→Knowing-Why/How）
   - 人类独特价值：提出好问题/整合决策/共情连接/身体力行
@@ -52,7 +52,7 @@ lencx 围绕 [[实体_Nano_Banana_Pro]]（Gemini 2.5 Flash Image）的功能解�
 ## Related Concepts
 
 - [[概念_Nano_Banana图像生成提示词]]
-- [[概念_人与大模型协作]]
+- [[concepts/概念_AI原生思维|人与大模型协作]]
 - [[概念_Vibe_Coding三阶段]]
 
 ## Related Entities

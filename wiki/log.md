@@ -1,3 +1,18 @@
+## [2026-12-02] merge & prune | 执行低频概念治理与 5 组同义/碎片概念合并（合并 8 篇、降级清理 6 篇、基石补链 3 篇，同步 wiki/index.md）
+- **5 组同义/碎片概念合并与 1 组低频概念并入（共并入并清理 8 篇）**：
+  - `概念_LLM幻觉消除技术分类` → `概念_抗幻觉方法`（无损并入 32 种消除技术树、RAG 按时机分类与解码/微调方法，同步更新 `概念_LLM外在幻觉与上下文内幻觉`、`LLM_32种消除幻觉技术综述`、`大模型幻觉陷阱_AGI之路04期` 引用并补齐 `aliases`）；
+  - `概念_Agent三段式记忆演进` → `概念_AI_Agent记忆策略`（无损并入三阶段对照表与三大驱动力，替换 `概念_灾难性遗忘`、`LLM Agent记忆进化路径三阶段研究综述` 引用并补齐 `aliases`）；
+  - `概念_融合知识库` + `概念_统一知识图谱` → `概念_Graph_RAG_知识图谱增强检索`（收拢枫清科技跨模态联邦逻辑视图与 N 度扩展细节，清理重复双链）；
+  - `概念_Skill增量收益评估` → `概念_Agent_Skill系统化评价框架`（无损并入 `With vs Without Skill` 对照实验范式，更新 `如何系统评价一个_Agent_Skill` 引用）；
+  - `概念_TTS_直播数据处理管线` + `概念_TTS_韵律情感拟人化` → `概念_TTS两阶段架构`（三合一整合淘宝直播语料漏斗与显式韵律/情感控制，替换 `淘宝直播数字人_TTS语音合成技术` 引用）；
+  - `概念_人与大模型协作` → `概念_AI原生思维`（并入 Gemini/GPT-5 日常协作心智原则与 `关于Nano_Banana的一些浅思` 来源，替换原文引用）；
+- **核心基石概念补链保护（3 篇）**：
+  - `概念_BPE_字节对编码`：在 `概念_Token切分优化` 与 `概念_Transformer架构` 中补齐双链；
+  - `概念_DeepSeek_R1_训练管道`：在 `DeepSeek-R1工作原理` 与 `R1复现认知与误区` 中补齐双链；
+  - `概念_SHAP模型可解释性`：在 `2026-07-03_11-most-important-plots-in-DSML_19f29f` 与 `概念_机器学习诊断分析图表` 中补齐双链；
+- **纯单篇低频概念降级清理（6 篇）**：
+  - 将 `概念_DPP_Cholesky分解加速`（`DPP行列式点过程`）、`概念_GTM_倒漏斗模式` / `概念_AI市场阈值解锁` / `概念_AI初创高人效模式` / `概念_研究型创始人崛起`（`100家顶尖AI初创公司的7个真相`）、`概念_Career_Capital_职业资本`（`How to Build Wealth as a Career Person`）在对应 Source 摘要页中无损降级还原为普通纯文本，删除物理文件并同步自 `wiki/index.md` 剔除共计 14 行已并/已删条目。
+
 ## [2026-12-02] ingest | raw/articles/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md & raw/articles/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md -> wiki/sources/ (+ entities/实体_Auto_Ontology, entities/实体_knowledge-wiki, entities/实体_NVIDIA, entities/实体_Anthropic, concepts/概念_Data_Agent_数据智能体, concepts/概念_Text2SQL_自然语言转SQL, concepts/概念_AI_Ready_Data_AI就绪数据, concepts/概念_LLM_Wiki范式, concepts/概念_RAG与LLM_Wiki对比, concepts/概念_Dreaming_智能体离线记忆整理, concepts/概念_多智能体协调, wiki/index.md)
 - **Batch 1 剪藏文献归档与来源摘要创建**：
   - 录入《NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent》（winkrun / AI工程化），物理归档至 `raw/articles/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md`，创建 `wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md`（`tags: ["CaseStudy/data-agent", "AI-Agent/tool-calling", "RAG/retrieval"]`）及实体页 `wiki/entities/实体_Auto_Ontology.md`，保留原文 3 幅公网外链图示；

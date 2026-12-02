@@ -6,7 +6,7 @@ tags:
 summary: 系统拆解 Agent Skill 的六大评估维度（触发、执行轨迹、产物质量、效率成本、安全权限、可复用性）与对比实验设计范式
 sources:
 - raw/articles/如何系统评价一个 Agent Skill？.md
-updated: '2026-07-22'
+updated: '2026-12-02'
 ---
 
 ## 来源信息
@@ -35,7 +35,6 @@ updated: '2026-07-22'
 ## 关联图谱
 
 - [[concepts/概念_Agent_Skill系统化评价框架]]
-- [[concepts/概念_Skill增量收益评估]]
 - [[concepts/概念_Skill误触发与漏触发评价]]
 - [[concepts/概念_Agent完整轨迹评估]]
 - [[concepts/概念_Agent_Skills元工具架构]]

@@ -386,7 +386,6 @@
 - [[concepts/概念_Data_Agent_数据智能体]] — 面向企业指标问数、经营分析与数据探索的 AI 智能体范式，核心在于业务语义资产化、自然语言至受约束中间态受控翻译、确定性执行引擎硬兜底与全链路可归因评测（CaseStudy/data-agent）
 - [[concepts/概念_PagedAttention_分页注意力]] — 借鉴操作系统虚拟内存分页思想的大模型显存管理机制，通过块表将连续逻辑 KV Cache 映射至离散物理块，彻底消除显存碎片与预留浪费（Infra/serving, LLM/inference）
 - [[concepts/概念_Super_Agent_超级智能体]] — 常驻 Router 协调分派与独立 Worker 执行解耦、跨入口跨工作环境且能代表用户持续推进复杂长程任务的智能体架构形态与产品范式（AI-Agent/multi-agent, AI-Agent/UI）
-- [[concepts/概念_Career_Capital_职业资本]] — 由 Cal Newport 提出的职业发展核心概念，指在劳动市场中稀缺且具有高度价值的专业技能、交付声誉与人脉网络；它是职场人获取自主权、高议价能力与将薪资现金流跃迁为资产所有权的根本基石（Life）
 - [[concepts/概念_Target_Attention_目标注意力]] — 在推荐长序列与精排建模中，使候选目标单向聚合用户长序列上下文、省去历史序列间全自注意力的高效注意力机制（LLM/arch/attention, Recommendation）
 - [[concepts/概念_BPE_字节对编码]] — 从单个字符或字节出发，通过统计迭代合并最高频相邻字符对构建词表的分词算法，是当代大语言模型最主流的文本分词标准（LLM/tokenization）
 - [[concepts/概念_Brownfield_Agentic_Engineering_棕地智能体工程]] — 在老旧遗留代码库中规范化运行 AI 编码智能体的系统工程方法论：分区治理、特征化测试锁定旧行为、持久化调研产物与 Harness 约束沉淀（AI-Agent/coding）
@@ -402,7 +401,7 @@
 - [[概念_Roofline模型与算力强度]] — 量化评估芯片峰值算力与内存带宽瓶颈的经典模型，通过算力强度（FLOPs/Byte）与硬件平衡拐点划分计算受限与内存带宽受限区，指导大模型推理两阶段的系统调优（Infra/gpu, Infra/gpu, Infra/serving, LLM/inference）
 - [[概念_Presentation_Tools_表现层工具化]] — 表现层工具化：将富交互 UI 组件建模为强类型工具调用，由服务端参数校验与业务状态注入驱动客户端渲染，兼具屏幕布局反向感知与历史重现能力（AI-Agent/UI, AI-Agent/tool-calling）
 - [[概念_电商智能体架构]] — 面向长程高耦合交易场景的电商智能体工程体系：单模型结合技能架构（Skills over Subagents）、核心系统轻量封装、双前线延迟工程、三段式缓存及外围 Harness 硬件安全门禁（AI-Agent/tool-calling, AI-Agent/context-engineering）
-- [[概念_AI原生思维]] — 以模型能力边界为锚点、围绕 Agent 特性重构研发流程并建立个体持续自收敛反馈循环的系统化方法论（AI-Agent/coding, AI-Agent/skill）
+- [[概念_AI原生思维]] — 以模型能力边界为锚点、围绕 Agent 特性重构研发流程、建立人与大模型协作心智并形成个体持续自收敛反馈循环的系统化方法论（AI-Agent/coding, AI-Agent/skill, AIGC）
 
 - [[概念_GQA_分组查询注意力]] — GQA（Grouped-Query Attention）分组共享单组 Key/Value 头，在大幅缩减 KV Cache 显存开销的同时保留接近 MHA 的建模表达力，是现代开源 LLM 的基准注意力架构（LLM/arch/attention, LLM/inference）
 
@@ -437,7 +436,6 @@
 - [[概念_FlashAttention_快速注意力]] — I/O 感知精确注意力，分块 + 在线 Softmax
 - [[概念_Normalization方法对比]] — BN/LN/IN/GN 维度与用途对比
 - [[概念_Batch_Normalization_批归一化]] — BN 动机/算法/作用/问题
-- [[概念_DPP_Cholesky分解加速]] — Cholesky 分解加速 DPP 贪婪 MAP 推断，O(N·k²)
 - [[概念_SVD_奇异值分解]] — 任意矩阵分解 A=UΣV^T，降维/压缩基础工具
 - [[概念_Transformer架构]] — Transformer 5 步流程：Tokenization/Embedding/Attention/FFN/Output
 - [[概念_大模型训练三阶段]] — Pre-train/Instruction FT/RLHF 训练流程
@@ -552,7 +550,7 @@
 - [[概念_分层知识蒸馏]] — Reranker 多层输出约束，支持层级输出能力
 - [[概念_Embedding训练管线]] — 多阶段对比学习+精细数据工程+多任务均衡
 - [[概念_Text2SQL_自然语言转SQL]] — 自然语言转 SQL，MAC-SQL 多智能体框架
-- [[概念_Graph_RAG_知识图谱增强检索]] — 图/树结构组织知识的检索增强生成，涵盖优图知识树四级粒度、S2Dual社区检测与SAG对比
+- [[概念_Graph_RAG_知识图谱增强检索]] — 图/树结构组织知识的检索增强生成，涵盖优图知识树四级粒度、S2Dual社区检测、枫清跨模态融合知识库/统一知识图谱与SAG对比
 
 #### 语义搜索/系统设计/评估概念（批次8）
 - [[概念_Semantic_Search本质]] — metric embedding，document as index，无结构即灵活
@@ -560,8 +558,6 @@
 - 距离函数选择 — 余弦(非度量)/欧氏(度量)距离选型与三角不等式
 - [[概念_Lazy_Graph_RAG_惰性知识图谱增强检索]] — 语义搜索弥补 KG 不足，索引成本降至 0.1%（medium）
 - [[概念_迭代式表格推理]] — TableRAG 在线推理：拆解/检索/SQL/组合四步
-- [[概念_融合知识库]] — 多元异构数据统一逻辑存储，物理存储不变
-- [[概念_统一知识图谱]] — 多模态元素统一图谱，N度扩展查询提取子图
 - [[概念_RAGAS_RAG评估框架]] — RAGAS 检索侧/生成侧多维评估指标
 
 #### 腾讯QO/北大综述/OpenAI最佳实践概念（Phase2 收尾）
@@ -627,8 +623,7 @@
 - [[概念_Scaling_Law三大规律]] — 预训练/后训练/推理三大 Scaling Law 定义、技术手段与 Kaplan/Chinchilla 关系（LLM/training）
 - [[概念_LLM外在幻觉与上下文内幻觉]] — 翁荔框架：两种幻觉类型、预训练/微调新知识两大根因（LLM/hallucination）
 - [[概念_幻觉检测方法]] — FActScore/SAFE/SelfCheckGPT/TruthfulQA 检测体系（LLM/hallucination）
-- [[概念_LLM幻觉消除技术分类]] — 32 种技术两大分类：提示工程（RAG/反馈/提示微调）vs 模型开发（LLM/hallucination）
-- [[概念_抗幻觉方法]] — RARR/FAVA/Self-RAG/CoVe/FLAME/WebGPT 抵抗方法体系（LLM/hallucination）
+- [[概念_抗幻觉方法]] — 涵盖32种消除技术总体分类（提示工程/模型开发）及RARR/FAVA/Self-RAG/CoVe/FLAME/WebGPT/CAD/DoLa/R-Tuning 抵抗方法体系（LLM/hallucination）
 - [[概念_LLM文本生成解码策略]] — 贪婪搜索/多项式采样/束搜索/对比搜索四大解码策略，结合温度参数与核采样平衡创造力与事实性（LLM/inference, LLM/hallucination）
 
 ### LLM/面试/训练/RL（批次9）
@@ -653,7 +648,6 @@
 - [[概念_Orchestrator_Worker_编排工模式]] — 主智能体规划分解，子智能体并行执行，多智能体 vs 单智能体提升 90.2%（AI-Agent/multi-agent）
 - [[概念_多智能体协调]] — 多智能体协调挑战、提示词 8 原则、评测策略与生产可靠性（AI-Agent/multi-agent）
 - [[概念_LLM_Wiki范式]] — Andrej Karpathy 提出的知识管理范式，在摄入端预先结构化与关联，实现高复利知识编译（Skill/knowledge-bank）
-- [[概念_Agent三段式记忆演进]] — Storage -> Reflection -> Experience 三阶段演进框架及驱动演进的三大根本动力（AI-Agent/memory）
 - [[概念_Agent完整轨迹评估]] — 面向复杂智能体多步规划、检索与多轮会话的高度对准人工监督与全轨迹评估（AI-Agent/eval）
 - [[概念_Agent系统自动优化闭环]] — 利用 DSPy GEPA/MIPROv2 算法与回放验证闭环，全自动优化系统提示词（AI-Agent/prompt-engineering）
 - [[概念_RAG与LLM_Wiki对比]] — RAG 适用大规模被动检索 vs LLM Wiki 适用知识积累与高复利主动编译（Skill/knowledge-bank）
@@ -812,7 +806,7 @@
 - Agentic设计模式分类 — 21种 Agent 设计模式四大类：核心（提示链/路由/并行化/反思/工具/规划/多智能体）/高级/集成/生产（AI-Agent/skill）
 
 ### AI-Agent/memory（Phase 4 Batch 7）
-- [[概念_AI_Agent记忆策略]] — 8 种主要策略原理（全量/滑动窗口/相关性过滤/摘要/向量DB/知识图谱/分层/类OS），翁荔学术分类框架与前沿系统（AI-Agent/memory）
+- [[概念_AI_Agent记忆策略]] — 8 种主要策略原理、翁荔学术分类框架、Storage→Reflection→Experience 三阶段演进框架与前沿系统（AI-Agent/memory）
 
 ### AI-Agent/prompt-engineering（Phase 4 Batch 7）
 - 编程提示工程实战 — 程序员向 10 种技巧+7 条基础原则+调试/重构/功能三场景策略+常见反模式（AI-Agent/prompt-engineering）
@@ -868,15 +862,12 @@
 ### AIGC（Phase 6 Batch 2）
 - [[概念_Nano_Banana_Pro论文绘图工作流]] — 架构师→渲染器→编辑器三步工作流；VISUAL SCHEMA 五种布局原型；禁止用于实验数据图表（AIGC）
 - [[概念_Nano_Banana图像生成提示词]] — 描述场景而非关键词；摄影师/设计师思维；六大生成+四大编辑场景完整模板（AIGC）
-- [[概念_人与大模型协作]] — Gemini 三大启示：思想催化剂/认知谦逊/Knowing-Why；GPT-5 补充：三颗钉子+错账本（AIGC）
 - [[概念_Vibe_Coding三阶段]] — 初级原型/中级重构/高级整体-细节-整体循环；UI/UX 不适合 AI 直接生成（AIGC）
 - [[概念_文生视频提示词公式]] — 基础/进阶/图生视频三套公式；主体+场景+运动+美学控制+风格化（AIGC）
 - [[概念_视频美学控制词典]] — Wan2.2 九大维度完整词典：光源/光线/时间/景别/构图/焦段/运镜/风格/特效（AIGC）
 
 ### TTS（Phase 6 Batch 2）
-- [[概念_TTS_直播数据处理管线]] — 语音信号处理/语音理解/说话人聚类三环节漏斗；利用直播回放替代录制素材（TTS）
-- [[概念_TTS两阶段架构]] — 前端文本归一化+后端语言模型/声学模型/声码器；Encodec偏声学/HuBERT偏语义（TTS）
-- [[概念_TTS_韵律情感拟人化]] — 显式停顿@/拖音→标签控制韵律；参考音频情感注入高低音变化；个性化韵律表（TTS）
+- [[概念_TTS两阶段架构]] — 前端文本归一化+后端LM/声学模型/声码器（Encodec/HuBERT）、直播三环节语料漏斗管线与显式韵律/情感拟人化优化（TTS）
 
 ### Recommendation（Phase 6 Batch 2）
 
@@ -892,10 +883,6 @@
 - [[概念_Sean_Ellis_PMF指标]] — "非常失望"比例 40% 门槛：PMF 领先指标（创业）
 - [[概念_Bundle理论]] — Shishir Mehrotra：三种用户/MCC 分成/刚需错开非刚需重叠/2x2 矩阵（创业）
 - [[概念_Unbundle_Rebundle规律]] — 技术 unbundle 切入市场/商业 rebundle 捕获价值/集装箱类比 AI（创业）
-- [[概念_AI初创高人效模式]] — Leonis AI 100：极简扁平团队人均百万美元 ARR，轻人力重算力数据（创业）
-- [[概念_GTM_倒漏斗模式]] — AI 初创：PLG 先行验证价值，销售后置正式化已存在需求（创业）
-- [[概念_AI市场阈值解锁]] — AI 市场按序爆发：模型突破关键阈值才解锁新品类（创业）
-- [[概念_研究型创始人崛起]] — 86% 技术创始人/82% 技术 CEO，研究型创始人预判能力突破（创业）
 
 ### 创业（Phase 6 Batch 5：AI 独立开发）
 - AI独立开发方法论 — 艾逗笔五条感悟（快/精/小切入/造血/流量）+ 出海 SOP + 四 all in 方向（创业）
@@ -922,8 +909,7 @@
 - [[概念_Inoculation_Prompting_接种提示词]] — Anthropic 提出训练集中注入接种提示词重构奖励篡改语义，消除安全掩盖副作用（LLM/training/RL）
 
 ### Agent Skill 系统化评价（Ingest Batch 4）
-- [[概念_Agent_Skill系统化评价框架]] — 覆盖触发路由、执行轨迹、产物质量、效率成本、安全权限、可复用性六维评估体系（AI-Agent/skill, AI-Agent/eval）
-- [[概念_Skill增量收益评估]] — 对比加载 Skill 与原生 Agent（With vs Without Skill）边际提升的第一性准则（AI-Agent/skill, AI-Agent/eval）
+- [[概念_Agent_Skill系统化评价框架]] — 覆盖触发路由、执行轨迹、产物质量、效率成本、安全权限、可复用性六维评估体系及 With vs Without Skill 增量收益对照实验（AI-Agent/skill, AI-Agent/coding）
 - [[概念_Skill误触发与漏触发评价]] — 兼顾评估漏触发（False Negative）与误触发（False Positive），结合 Precision/Recall 权衡（AI-Agent/skill, AI-Agent/eval）
 
 ### AI-Agent/tool-calling MCP系列（Phase 4 Batch 1）
