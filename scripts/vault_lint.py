@@ -189,6 +189,44 @@ def get_all_md_files(workspace, folders=None):
                     files_map[rel_path] = abs_path
     return files_map
 
+WIKILINK_REGEX = re.compile(r'\[\[([^\]\\|#]+)(?:#[^\]\\|]+)?(?:\\?\|[^\]]+)?\]\]')
+MD_LINK_REGEX = re.compile(r'\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
+
+
+def index_line_matches_target(line, target_basename, folder=None):
+    """精确匹配 wiki/index.md 行中的双链目标，避免子串误伤（如 Qwen3 误伤 Qwen3_Embedding）。"""
+    clean_base = target_basename[:-3] if target_basename.endswith('.md') else target_basename
+    expected = {clean_base}
+    if folder:
+        expected.add(f"{folder}/{clean_base}")
+        expected.add(f"wiki/{folder}/{clean_base}")
+    for raw_target in WIKILINK_REGEX.findall(line):
+        t_clean = raw_target.strip()
+        if t_clean.endswith('.md'):
+            t_clean = t_clean[:-3]
+        if t_clean in expected:
+            return True
+    return False
+
+
+def find_body_raw_links(content):
+    """检测正文（剥离 Frontmatter 与代码块后）直接指向 raw/ 的双链或 Markdown 链接。"""
+    body = re.sub(r'^---\n.*?\n---\n?', '', content, count=1, flags=re.DOTALL)
+    body_no_code = re.sub(r'```.*?```', '', body, flags=re.DOTALL)
+    hits = []
+    for target in WIKILINK_REGEX.findall(body_no_code):
+        t_clean = target.strip()
+        norm = t_clean.lstrip('./')
+        if norm.startswith('raw/'):
+            hits.append(f"[[{t_clean}]]")
+    for url in MD_LINK_REGEX.findall(body_no_code):
+        u_clean = url.strip().strip('<>')
+        norm = re.sub(r'^(?:\.\./|\./)+', '', u_clean)
+        if norm.startswith('raw/'):
+            hits.append(f"({u_clean})")
+    return hits
+
+
 def extract_raw_references(content, filepath='<memory>'):
     """
     从 markdown 文本中安全且无偏地提取所有 raw/ 的路径引用（去除 raw/ 前缀），
@@ -404,6 +442,13 @@ def cmd_lint(workspace):
                                     print(f"  ❌ [来源 错误] {rel} (timeline): 引用的 Source 摘要不存在 ({ts})")
                                     has_fatal_errors = True
 
+        # Check terminal page body raw/ bypass links (AGENTS.md §1)
+        if ptype in ('entity', 'concept', 'comparison', 'overview'):
+            raw_body_hits = find_body_raw_links(content)
+            for hit in raw_body_hits:
+                print(f"  ❌ [越级 错误] {rel}: 末端页面({ptype})正文严禁直接链接 raw/ ({hit})")
+                has_fatal_errors = True
+
     # 1. Index Registration
     print(f"\n📊 【检查 1：总索引挂载审计 (Index Registration)】")
     index_path = os.path.join(workspace, 'wiki', 'index.md')
@@ -508,12 +553,13 @@ def cmd_lint(workspace):
         print("✅ 面试文章图谱隔离审计通过（无违规出入链）！")
 
     # 3. Low-Frequency Entities (Warning only)
-    print(f"\n📊 【检查 3：低频实体审计 (Low-Frequency Entities, In-degree <= 1)】")
+    print(f"\n📊 【检查 3：低频实体审计 (Low-Frequency Entities, Unique Referrers <= 1)】")
     entities_dir = os.path.join(workspace, 'wiki', 'entities')
     low_freq_entities = []
     if os.path.exists(entities_dir):
         entity_files = [f for f in os.listdir(entities_dir) if f.endswith('.md')]
         entity_in_degrees = {f[:-3]: 0 for f in entity_files}
+        entity_referrers = {f[:-3]: set() for f in entity_files}
 
         for rel, abs_p in all_md_files.items():
             if rel.startswith('raw/') or rel == 'wiki/index.md' or rel == 'wiki/log.md' or rel.startswith('Clippings/'):
@@ -527,16 +573,18 @@ def cmd_lint(workspace):
                 file_base = os.path.basename(rel)[:-3]
                 if t_base in entity_in_degrees and t_base != file_base:
                     entity_in_degrees[t_base] += 1
+                    entity_referrers[t_base].add(rel)
 
         for e_name, deg in entity_in_degrees.items():
-            if deg <= 1:
-                low_freq_entities.append((e_name, deg))
+            uniq = len(entity_referrers[e_name])
+            if uniq <= 1:
+                low_freq_entities.append((e_name, deg, uniq))
 
     if low_freq_entities:
-        low_freq_entities.sort(key=lambda x: (x[1], x[0]))
-        print(f"⚠️ 发现 {len(low_freq_entities)} 个全库关联频次 <= 1 的低频实体（只进入报告候选）：")
-        for e_name, deg in low_freq_entities[:5]:
-            print(f"  - [[entities/{e_name}.md]] (全库引用频次: {deg})")
+        low_freq_entities.sort(key=lambda x: (x[2], x[1], x[0]))
+        print(f"⚠️ 发现 {len(low_freq_entities)} 个去重引用页数 <= 1 的低频实体（只进入报告候选）：")
+        for e_name, deg, uniq in low_freq_entities[:5]:
+            print(f"  - [[entities/{e_name}.md]] (双链出现次数: {deg}, 去重引用页数: {uniq})")
     else:
         print("✅ 全库实体关联度健康！")
 
@@ -732,7 +780,7 @@ def cmd_prune(workspace, target_raw, apply=False):
     for s_file in matched_sources:
         s_base = s_file[:-3]
         for line in index_content.split('\n'):
-            if s_base in line:
+            if index_line_matches_target(line, s_base, folder='sources') and line not in index_lines_to_remove:
                 index_lines_to_remove.append(line)
 
     all_md_files = get_all_md_files(workspace)
@@ -1277,7 +1325,7 @@ def _prune_low_freq_pages(workspace, page_type="entities", threshold=1, apply=Fa
                 if rel not in referrers[t_base]:
                     referrers[t_base].append(rel)
 
-    targets = [f for f, deg in in_degrees.items() if deg <= threshold]
+    targets = [f for f in page_files if len(referrers[f]) <= threshold]
     targets.sort()
 
     index_path = os.path.join(workspace, 'wiki', 'index.md')
@@ -1286,16 +1334,19 @@ def _prune_low_freq_pages(workspace, page_type="entities", threshold=1, apply=Fa
     for p_file in targets:
         p_base = p_file[:-3]
         for line in index_content.split('\n'):
-            if p_base in line and line not in index_lines_to_remove:
+            if index_line_matches_target(line, p_base, folder=folder) and line not in index_lines_to_remove:
                 index_lines_to_remove.append(line)
 
-    print(f"\n📑 【低频{type_cn}清理与降级清单 (关联度 <= {threshold})】")
+    print(f"\n📑 【低频{type_cn}清理与降级清单 (去重引用页数 <= {threshold})】")
     print(f"1️⃣ 需降级清理的低频{type_cn}文件数 : {len(targets)} 篇")
     for t in targets:
         name_no_ext = t[:-3]
         clean_name = name_no_ext.replace(prefix, "")
         refs = referrers[t]
-        print(f"    - wiki/{folder}/{t} (入度: {in_degrees[t]}, 引用页: {refs[:3]}) -> 降级还原为纯文本 '{clean_name}'")
+        print(
+            f"    - wiki/{folder}/{t} (双链出现次数: {in_degrees[t]}, 去重引用页数: {len(refs)}, 引用页: {refs[:3]})"
+            f" -> 降级还原为纯文本 '{clean_name}'"
+        )
     print(f"2️⃣ 需在总索引 wiki/index.md 中同步剔除的条目数 : {len(index_lines_to_remove)} 行")
     for l in index_lines_to_remove:
         print(f"    - {l.strip()}")

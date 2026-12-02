@@ -20,7 +20,7 @@ sources:
 - wiki/sources/Piccolo：递归自我进化的决策模型.md
 - wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md
 - wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md
-- wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
+- wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md
 - "wiki/sources/AI应用后训练纯幽默.md"
 - "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
 - "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
@@ -30,7 +30,7 @@ sources:
 - "wiki/sources/新模型Jev_爆红一周_不生成文字只输出概率却被玩出了花.md"
 - "wiki/sources/腾讯开源 LoopForge.md"
 - "wiki/sources/这是一篇把RSI讲明白的科普级综述.md"
-updated: '2026-11-29'
+updated: '2026-12-02'
 aliases:
 - Harness Engineering
 - 宿主系统工程
@@ -189,4 +189,4 @@ Beren Millidge 将其进行了精确的硬件系统类比：
 - [[sources/2026-07-27_Agent-memory-and-state-are-not-the-same-thing!_19fa57|Agent memory and state are not the same thing!]]
 - [[wiki/sources/Brownfield_Agentic_Engineering.md|Brownfield Agentic Engineering]]
 - [[wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md]]
-- [[wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md|The four types of agent loops (Loop Engineering)]]
+- [[wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md|Loop engineering, clearly explained!]]

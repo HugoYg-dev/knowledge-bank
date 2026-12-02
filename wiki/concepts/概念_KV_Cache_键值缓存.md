@@ -29,7 +29,6 @@ sources:
 - wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md
 - wiki/sources/大模型推理引擎 vLLM 是什么？.md
 - wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md
-- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
 - wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
 - "wiki/sources/2026-08-13_Continuous-batching-in-LLMs_19ffcb7da4673b07.md"
 - "wiki/sources/2026-08-25_5-context-compaction-strategies-for-LLM-agents_1a03a9b5c46e28a5.md"
@@ -42,7 +41,7 @@ sources:
 - "wiki/sources/一文拆解Jev架构_一个判断模型是怎么被拼出来的.md"
 - "wiki/sources/从代码角度彻底理解DeepSeek_MLA算法.md"
 - "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
-updated: '2026-11-29'
+updated: '2026-12-02'
 aliases:
 - KV Cache
 - KV-Cache
@@ -173,7 +172,7 @@ $$\text{KV Cache 容量} = 2 \times \text{layers} \times \text{kv\_heads} \times
 - [[wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md]]
 - [[wiki/sources/大模型推理引擎 vLLM 是什么？.md]]
 - [[wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md]]
-- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]
+- [[wiki/sources/How_a_GPU_Actually_Works.md]]
 - [[wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md]]
 - [[concepts/概念_PagedAttention_分页注意力]]
 - [[entities/实体_SGLang]]

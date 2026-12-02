@@ -1,13 +1,10 @@
 [
-  "calendar",
   "obsidian-excalidraw-plugin",
   "obsidian-outliner",
   "obsidian-paste-image-rename",
   "tag-wrangler",
-  "breadcrumbs",
   "colored-tags",
   "quick-explorer",
   "terminal",
-  "obsidian-local-rest-api",
-  "obsidian-git"
+  "obsidian-local-rest-api"
 ]

@@ -6,8 +6,7 @@ summary: 本概念定义并横向对比了 CPU、GPU、TPU、NPU 与 LPU 五种�
 sources:
 - wiki/sources/2026-07-28_CPU-vs-GPU-vs-TPU-vs-NPU-vs-LPU_19faa9.md
 - wiki/sources/How_a_GPU_Actually_Works.md
-- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
-updated: '2026-11-29'
+updated: '2026-12-02'
 aliases:
 - AI Hardware Architecture
 - GPU Architecture
@@ -98,7 +97,6 @@ AI硬件加速芯片架构是指针对人工智能（尤其是深度学习的矩
 
 - [[sources/2026-07-28_CPU-vs-GPU-vs-TPU-vs-NPU-vs-LPU_19faa9]]（来源）
 - [[sources/How_a_GPU_Actually_Works]]（来源）
-- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[concepts/概念_Roofline模型与算力强度|概念_Roofline模型与算力强度]]
 - [[concepts/概念_LLM推理两阶段|概念_LLM推理两阶段]]
 - [[concepts/概念_FlashAttention_快速注意力|概念_FlashAttention]]

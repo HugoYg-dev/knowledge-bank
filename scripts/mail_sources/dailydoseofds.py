@@ -35,6 +35,9 @@ logger = logging.getLogger(__name__)
 GHOST_API_BASE: str = "https://daily-dose-of-data-science-1.ghost.io/ghost/api/content"
 GHOST_CONTENT_KEY: str = "59065599b5c21100e85d179b92"
 
+# Verified newsletter heading and its linked public guide (2026-11-19).
+ARTICLE_TITLE_ALIASES = {"gpu-architecture-clearly-explained": "how-a-gpu-actually-works"}
+
 IGNORED_HEADINGS = [
     r"In today's newsletter", r"Together with", r"TODAY's Daily dose", r"ADVERTISE TO",
     r"SPONSOR US", r"THAT'S A WRAP", r"Today’s email was brought to you", r"Looking for more",
@@ -62,31 +65,45 @@ def slugify(text: str | None) -> str:
 
 
 def is_public_article_url(url: str | None) -> bool:
-    """校验 URL 是否符合官方公开长文 pattern: https://www.dailydoseofds.com/p/{article-title}/。
-
-    规则：以 /p/ 开头为公开长文；非 /p/ 开头为付费 course 或其它非公开页面。
-    """
+    """识别本站 /p/ 和 /guides/ 文章路径。访问权限另由 Ghost 元数据校验。"""
     if not url or not isinstance(url, str):
         return False
     try:
         parsed = urllib.parse.urlparse(url)
     except Exception:
         return False
-    host = parsed.netloc.casefold()
-    if "dailydoseofds.com" not in host and "ghost.io" not in host:
+    if parsed.scheme not in {"http", "https"} or parsed.netloc.casefold() not in {
+        "www.dailydoseofds.com", "dailydoseofds.com", "daily-dose-of-data-science-1.ghost.io",
+    }:
         return False
     path = parsed.path.strip("/")
     parts = path.split("/")
-    return len(parts) == 2 and parts[0] == "p" and bool(parts[1])
+    return len(parts) == 2 and parts[0] in {"p", "guides"} and bool(parts[1])
 
 
 def extract_slug_from_url(url: str | None) -> str | None:
-    """从给定的完整 URL 中提取 Ghost 官网文章 Slug。仅匹配 /p/{article-title}/ 格式。"""
+    """从本站文章 URL 提取 Ghost slug。"""
     if not is_public_article_url(url):
         return None
     parsed = urllib.parse.urlparse(url)
     parts = parsed.path.strip("/").split("/")
     return parts[1]
+
+
+def article_title_key(title: str) -> str:
+    """比较邮件标题、官网标题和 slug，保留章节号及技术名词。"""
+    key = slugify(title)
+    key = ARTICLE_TITLE_ALIASES.get(key, key)
+    return re.sub(r"-(?:clearly-explained|explained-visually)$", "", key)
+
+
+def public_ghost_post(post: dict[str, Any]) -> bool:
+    url = post.get("url") or f"https://www.dailydoseofds.com/p/{post.get('slug', '')}/"
+    if not is_public_article_url(url) or post.get("access") is False:
+        return False
+    # Older /p/ records may omit visibility. Guides require explicit public metadata.
+    default_visibility = None if urllib.parse.urlsplit(url).path.startswith("/guides/") else "public"
+    return post.get("visibility", default_visibility) == "public"
 
 
 def convert_html_to_markdown(html_content: str | None) -> str:
@@ -237,18 +254,8 @@ def fetch_ghost_post_by_slug(
             if not posts:
                 return None
             post = posts[0]
-            # 严格校验：必须是公开长文（url 含 /p/ 且 access 为 True 且 visibility 为 public）
-            post_slug = post.get("slug") or slug
-            post_url = post.get("url") or f"https://www.dailydoseofds.com/p/{post_slug}/"
-            if not is_public_article_url(post_url):
-                logger.info(
-                    "Ghost post '%s' URL '%s' does not match /p/ pattern (paid course or non-article), skipped",
-                    slug,
-                    post_url,
-                )
-                return None
-            if post.get("access") is False or post.get("visibility") == "paid":
-                logger.info("Ghost post '%s' is member-gated (access=False/paid), skipped", slug)
+            if not public_ghost_post(post):
+                logger.info("Skipping non-public Ghost post '%s'", slug)
                 return None
             return post
     except urllib.error.HTTPError as e:
@@ -293,25 +300,13 @@ def search_ghost_post_by_title(
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             posts = data.get("posts", [])
-            if not posts:
-                return None
-            # 严格过滤：仅保留符合 /p/ pattern 且具有完整访问权限的公开长文，排除非 /p/ 的付费 course
-            valid_posts = [
-                p
-                for p in posts
-                if is_public_article_url(p.get("url") or f"https://www.dailydoseofds.com/p/{p.get('slug', '')}/")
-                and p.get("access") is not False
-                and p.get("visibility", "public") == "public"
-            ]
-            if not valid_posts:
-                return None
-            target_slug = slugify(title)
-            for post in valid_posts:
-                if post.get("slug") == target_slug:
+            key = article_title_key(title)
+            for post in posts:
+                if public_ghost_post(post) and key in {
+                    article_title_key(post.get("title", "")), article_title_key(post.get("slug", "")),
+                }:
                     return post
-                if post.get("title", "").casefold() == title.casefold():
-                    return post
-            return valid_posts[0]
+            return None
     except urllib.error.HTTPError as e:
         logger.warning("Ghost API search HTTP %s for title '%s': %s", e.code, title, e.reason)
         return None
@@ -335,7 +330,7 @@ def fetch_jina_reader_post(
         if slug_or_url.startswith("http")
         else f"https://www.dailydoseofds.com/p/{slug_or_url.strip('/')}/"
     )
-    # 严格校验：URL 必须符合 /p/ 公开长文 pattern
+    # 仅向 Reader 提交本站文章地址。
     if not is_public_article_url(target_url):
         return None
 
@@ -396,77 +391,71 @@ def fetch_canonical_article(
     - channel: 抓取通道决议策略 ("auto", "ghost", "jina")。
       - "auto": 默认 4 级容灾决议链 (Ghost Slug -> Ghost 标题搜索 -> Jina Reader -> 失败兜底)；
       - "ghost": 仅尝试 Ghost API，不触发 Jina 降级；
-      - "jina": 跳过 Ghost API，直接走 Jina Reader 抓取。
+      - "jina": 用 Jina Reader 获取正文；/guides/ 先用 Ghost 元数据核验公开权限。
     """
+    title_slug = slugify(title)
+    key = article_title_key(title)
+    if not key:
+        return None
+
+    # An h2 can itself link to further reading. Match identity for every URL.
+    urls_by_slug = {}
+    for url in candidate_urls or []:
+        slug = extract_slug_from_url(url)
+        if slug and article_title_key(slug) == key:
+            parsed = urllib.parse.urlsplit(url)
+            urls_by_slug.setdefault(slug, parsed._replace(query="", fragment="").geturl())
+    lookup_slug = ARTICLE_TITLE_ALIASES.get(title_slug, title_slug)
+    urls_by_slug.setdefault(lookup_slug, f"https://www.dailydoseofds.com/p/{lookup_slug}/")
+
+    channel_norm = channel.lower() if isinstance(channel, str) else "auto"
+    ghost_args = dict(api_key=api_key, base_url=base_url, timeout=timeout)
+
+    def ghost_candidates():
+        for slug in list(urls_by_slug):
+            yield fetch_ghost_post_by_slug(slug, **ghost_args)
+        yield search_ghost_post_by_title(title, **ghost_args)
+
     try:
-        channel_norm = channel.lower() if isinstance(channel, str) else "auto"
-        post = None
-        target_slug: str | None = None
-
-        # 若指定纯 Jina 通道，直接解析 slug 并抓取
-        if channel_norm == "jina":
-            if candidate_urls:
-                for url in candidate_urls:
-                    if is_public_article_url(url):
-                        target_slug = extract_slug_from_url(url)
-                        if target_slug:
-                            break
-            if not target_slug and title:
-                target_slug = slugify(title)
-            if target_slug:
-                return fetch_jina_reader_post(target_slug, timeout=timeout)
-            return None
-
-        # 1. 候选 URL 优先级最高（必须先经过 is_public_article_url 校验）
-        if candidate_urls:
-            for url in candidate_urls:
-                if not is_public_article_url(url):
+        verified_guides = set()
+        if channel_norm != "jina":
+            for post in ghost_candidates():
+                if not post or not public_ghost_post(post):
                     continue
-                slug = extract_slug_from_url(url)
-                if slug:
-                    target_slug = slug
-                    post = fetch_ghost_post_by_slug(slug, api_key=api_key, base_url=base_url, timeout=timeout)
-                    if post:
-                        break
+                post_slug = post.get("slug") or slugify(post.get("title"))
+                if key not in {article_title_key(post_slug), article_title_key(post.get("title", ""))}:
+                    continue
+                url = post.get("url") or f"https://www.dailydoseofds.com/p/{post_slug}/"
+                if urllib.parse.urlsplit(url).path.startswith("/guides/"):
+                    verified_guides.add(url)
+                    urls_by_slug[post_slug] = url
+                body = convert_html_to_markdown(post.get("html"))
+                if body:
+                    return {
+                        "title": post.get("title") or title,
+                        "slug": post_slug,
+                        "canonical_url": url,
+                        "content_tier": "web_canonical",
+                        "body": body,
+                        "published_at": post.get("published_at", ""),
+                    }
 
-        # 2. 标题 Slug 次优匹配
-        if not post and title:
-            slug = slugify(title)
-            if slug:
-                target_slug = target_slug or slug
-                post = fetch_ghost_post_by_slug(slug, api_key=api_key, base_url=base_url, timeout=timeout)
-
-        # 3. 标题 NQL 模糊检索保底
-        if not post and title:
-            post = search_ghost_post_by_title(title, api_key=api_key, base_url=base_url, timeout=timeout)
-            if post:
-                target_slug = post.get("slug")
-
-        # 4. 若 Ghost API 命中，解析组装并最终校验 URL
-        if post:
-            post_slug = post.get("slug") or slugify(post.get("title", ""))
-            canonical_url = post.get("url") or f"https://www.dailydoseofds.com/p/{post_slug}/"
-            if not is_public_article_url(canonical_url):
-                logger.info("Canonical URL '%s' is not /p/ public article, skipped", canonical_url)
-                return None
-            raw_html = post.get("html", "")
-            markdown_body = convert_html_to_markdown(raw_html)
-            return {
-                "title": post.get("title") or title,
-                "slug": post_slug,
-                "canonical_url": canonical_url,
-                "content_tier": "web_canonical",
-                "body": markdown_body,
-                "published_at": post.get("published_at", ""),
-            }
-
-        # 5. Level 1 降级：尝试 Jina Reader (若 channel=="ghost" 则跳过)
-        if channel_norm != "ghost" and target_slug:
-            jina_post = fetch_jina_reader_post(target_slug, timeout=timeout)
-            if jina_post:
-                logger.info("Jina Reader fallback succeeded for slug '%s'", target_slug)
-                return jina_post
-
+        if channel_norm != "ghost":
+            for slug, url in urls_by_slug.items():
+                if urllib.parse.urlsplit(url).path.startswith("/guides/") and url not in verified_guides:
+                    # Reader only supplies rendered text. Verify guide access with Ghost.
+                    if channel_norm != "jina":
+                        continue
+                    metadata = fetch_ghost_post_by_slug(slug, **ghost_args)
+                    if not metadata or not public_ghost_post(metadata):
+                        continue
+                    public_url = metadata.get("url", "")
+                    if (not urllib.parse.urlsplit(public_url).path.startswith("/guides/")
+                            or extract_slug_from_url(public_url) != slug):
+                        continue
+                article = fetch_jina_reader_post(url, timeout=timeout)
+                if article and article_title_key(article.get("title", "")) == key and article.get("body", "").strip():
+                    return article
         return None
     except Exception as exc:
         logger.warning("fetch_canonical_article unexpected error for title '%s': %s", title, exc)

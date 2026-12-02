@@ -6,7 +6,7 @@ summary: 标签平滑（Label Smoothing）将硬标签（one-hot）软化，正�
   中可用自定义 LSR 类或直接构造 smoothed_labels 实现。
 sources:
 - wiki/sources/PyTorch常用代码段合集.md
-updated: '2026-09-21'
+updated: '2026-12-02'
 aliases:
 - Label Smoothing
 - 标签平滑
@@ -29,4 +29,4 @@ aliases:
 ## 关联
 
 - [[PyTorch常用代码段合集]]（来源）
-- [[概念_Mixup训练]]
+- [[concepts/概念_Data_Augmentation_数据增强#Mixup|Mixup 训练]]

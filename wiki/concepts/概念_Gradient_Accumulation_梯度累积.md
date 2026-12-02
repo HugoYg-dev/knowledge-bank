@@ -8,8 +8,8 @@ tags:
 summary: 梯度累积（Gradient Accumulation）是一种在硬件显存受限时，通过多次前向和反向传播累积梯度，再统一执行一次参数更新，从而在逻辑上等效实现大
   Batch Size 训练的优化技术。
 sources:
-- wiki/sources/2025-06-27_15-techniques-to-optimize-neural-network-training_197b30.md
-updated: '2026-09-21'
+- wiki/sources/2026-03-04_16-techniques-to-optimize-neural-network-training_19cba7.md
+updated: '2026-12-02'
 aliases:
 - Gradient Accumulation
 - 梯度累积
@@ -62,4 +62,4 @@ for i, (inputs, targets) in enumerate(train_loader):
 
 ## 关联
 - [[wiki/concepts/概念_神经网络训练优化综述]]
-- 来源：[[wiki/sources/2025-06-27_15-techniques-to-optimize-neural-network-training_197b30]]
+- 来源：[[wiki/sources/2026-03-04_16-techniques-to-optimize-neural-network-training_19cba7]]

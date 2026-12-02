@@ -71,7 +71,7 @@ uv run scripts/mail_pipeline.py diff-web 'Clippings/emails/dailydoseofds/2026-09
 uv run scripts/mail_pipeline.py upgrade-article 'raw/articles/xxx.md' --dry-run --diff
 # 物理覆盖升级并打印差异
 uv run scripts/mail_pipeline.py upgrade-article 'raw/articles/xxx.md' --diff
-# 指定通道抓取 (auto: 默认4级容灾链路 / ghost: 纯Ghost API / jina: 直连Jina Reader)
+# 指定正文抓取通道。jina 读取指南前会通过 Ghost 核对公开权限。
 uv run scripts/mail_pipeline.py upgrade-article 'raw/articles/xxx.md' --channel jina
 ```
 
@@ -80,9 +80,14 @@ uv run scripts/mail_pipeline.py upgrade-article 'raw/articles/xxx.md' --channel 
 一封邮件可拆分为多篇独立文章。`route` 只生成待审 Markdown，**绝不表示同封邮件中的所有文章都应入库**。
 
 1. `sync`、`route` 与 `run` 是可自动执行的**邮件同步阶段**：仅更新账本、读取已支持来源的邮件并生成待审 Markdown，绝不 Ingest。
-2. 用户在 `SYNC_STATUS.md` 或来源目录中逐篇完成 Review，决定保留或删除；未选文章继续保持 `review`，或执行 `uv run scripts/mail_pipeline.py reject '<文章 ID>' --reason '<原因>'` 显式拒绝。
-3. 即使文章状态为 `review`，Agent 也不得自行判断其应保留或执行 Ingest。只有用户完成 Review 后明确要求 Agent 入库指定文章，才可对该单篇文章执行 `AGENTS.md` 的完整 Ingest SOP。
-4. Ingest 完成并将该文章归档至 `raw/articles/` 后，执行 `uv run scripts/mail_pipeline.py reconcile`；该命令只会逐篇回写已存在于 `raw/articles/` 的文章状态。
+2. `route`、`fetch-web` 与 `status` 会扫描 `raw/articles/` 与 `manifest.json`（已入库记录），为待审文章附带三级只读去重提示（仅提示，绝不自动删除或拒收），写入待审文件头与 `SYNC_STATUS.md`：
+   - **L1 (`exact_canonical_url`)**：规范化 `canonical_url` / 网页剪藏 `source` 精确碰撞；
+   - **L2 (`title_match`)**：归一化标题碰撞（含列表数量改版，如 `15` vs `16 techniques`），附带正文重合率与字数差提示；
+   - **L3 (`content_overlap`)**：剥离头尾模板后的正文 N-gram 指纹重叠（捕获同文异名场景）；
+   - 未命中时标为 `[DEDUP: unique]`。
+3. 用户在 `SYNC_STATUS.md` 或来源目录中逐篇完成 Review，决定保留或删除；未选文章继续保持 `review`，或执行 `uv run scripts/mail_pipeline.py reject '<文章 ID>' --reason '<原因>'` 显式拒绝。
+4. 即使文章状态为 `review`，Agent 也不得自行判断其应保留或执行 Ingest。只有用户完成 Review 后明确要求 Agent 入库指定文章，才可对该单篇文章执行 `AGENTS.md` 的完整 Ingest SOP。
+5. Ingest 完成并将该文章归档至 `raw/articles/` 后，执行 `uv run scripts/mail_pipeline.py reconcile`；该命令只会逐篇回写已存在于 `raw/articles/` 的文章状态。
 
 `run` 不会自动移动、Ingest 或写入 `wiki/`。
 
@@ -90,11 +95,10 @@ uv run scripts/mail_pipeline.py upgrade-article 'raw/articles/xxx.md' --channel 
 
 ### 1. 设计动机与分层定位
 
-订阅邮件（如 Daily Dose of Data Science）正文往往只提供前置导读（Newsletter Teaser），截断了后续的核心算法推导、可运行 Python 代码块与高清示意图；而官方发布站点（如 Ghost CMS）则公开挂载了无删节的完整长文。
+一封 Daily Dose of DS 邮件可以同时包含官网导读和独立短文。启用 `--fetch-web` 后，管线逐篇核对邮件标题与官网标题或 slug，支持已核实的异名对应。标题中的链接也可能指向延伸阅读。
 
-为了在自动化同步阶段直接沉淀高保真事实底座，管线在保留邮件元数据的前提下引入了**官网长文探测与拉取引擎**：
-- **`web_canonical`（官网标准层）**：包含完整代码、公式、高清图集与分级标题的高质量长文。
-- **`email_fallback`（邮件兜底层）**：邮件原生截断版，作为外部网络受限时的可靠保底。
+- **`web_canonical`** 表示已匹配并取得官网正文。支持本站 `/p/` 和 `/guides/` 文章，指南须经 Ghost 确认为公开。
+- **`email_fallback`** 保留该邮件段落的正文及原有链接，适用于独立短文、匹配不确定或抓取失败的情况。
 
 ### 2. 四级容灾与决议链路
 
@@ -103,7 +107,7 @@ uv run scripts/mail_pipeline.py upgrade-article 'raw/articles/xxx.md' --channel 
 ```text
 1. Ghost API Slug 查询   -> 提取邮件内官方外链或将标题转为 Slug 进行精准探测
        ↓ (未命中)
-2. Ghost NQL 模糊检索    -> 按标题核心词进行 Ghost Content API 过滤搜索
+2. Ghost NQL 模糊检索    -> 按标题前缀查找候选，核对规范化后的标题或 slug
        ↓ (未命中/异常)
 3. Jina Reader 降级      -> 通过 r.jina.ai 免渲染公开代理拉取长文 Markdown
        ↓ (仍失败)

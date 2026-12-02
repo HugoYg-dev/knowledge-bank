@@ -11,6 +11,7 @@
 # --- 临时/导入暂存 ---
 tmp/
 _import/
+/.worktree/
 
 # --- Claude Code ---
 # 覆盖全局 ~/.config/git/ignore，让本仓库保留提交本地权限配置

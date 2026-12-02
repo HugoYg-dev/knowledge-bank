@@ -440,6 +440,78 @@ Body mentions raw/articles/target.md but is not its source.
         self.assertTrue(target.exists())
         self.assertTrue(other.exists())
 
+    def test_low_freq_preview_reports_total_occurrences_and_unique_referrers(self):
+        source_path = self.add_valid_source()
+        self.write_file(
+            source_path,
+            self.frontmatter('source', '["raw/articles/raw_a.md"]')
+            + '\nMention [[entities/实体_Foo]] once, [[entities/实体_Foo]] twice, [[实体_Foo]] thrice.\n',
+        )
+        self.write_file('wiki/entities/实体_Foo.md', self.frontmatter('entity', f'["{source_path}"]'))
+        self.append_to_index('entities/实体_Foo')
+
+        output = StringIO()
+        with redirect_stdout(output):
+            vault_lint.cmd_prune_low_freq_entities(str(self.test_dir), threshold=1, apply=False)
+        report = output.getvalue()
+        self.assertIn('双链出现次数: 3, 去重引用页数: 1', report)
+
+    def test_index_exact_matching_does_not_collide_prefix_names(self):
+        source_a = self.add_valid_source('source_a', 'raw_a.md')
+        source_b = self.add_valid_source('source_b', 'raw_b.md')
+        # Qwen3 has 0 referrers (will be pruned); Qwen3_Embedding & Qwen3-VL have 2 referrers (kept)
+        for name in ('实体_Qwen3', '实体_Qwen3_Embedding', '实体_Qwen3-VL'):
+            self.write_file(f'wiki/entities/{name}.md', self.frontmatter('entity', f'["{source_a}"]'))
+            self.append_to_index(f'entities/{name}')
+        for src in (source_a, source_b):
+            p = self.test_dir / src
+            p.write_text(
+                p.read_text(encoding='utf-8') + '\n[[entities/实体_Qwen3_Embedding]] [[entities/实体_Qwen3-VL]]\n',
+                encoding='utf-8',
+            )
+
+        output = StringIO()
+        with redirect_stdout(output):
+            vault_lint.cmd_prune_low_freq_entities(str(self.test_dir), threshold=1, apply=False)
+        report = output.getvalue()
+        self.assertIn('需在总索引 wiki/index.md 中同步剔除的条目数 : 1 行', report)
+        self.assertIn('- [[entities/实体_Qwen3]]', report)
+        self.assertNotIn('实体_Qwen3_Embedding', report)
+        self.assertNotIn('实体_Qwen3-VL', report)
+
+    def test_terminal_page_body_raw_bypass_fails_lint(self):
+        source_path = self.add_valid_source()
+        # Source page linking to raw/ in body is allowed
+        src = self.test_dir / source_path
+        src.write_text(src.read_text(encoding='utf-8') + '\n> 📎 [[raw/articles/raw_a.md]]\n', encoding='utf-8')
+        self.run_lint()
+
+        # Terminal page with wikilink to raw/ fails
+        bad_wiki = self.write_file(
+            'wiki/entities/实体_BadWiki.md',
+            self.frontmatter('entity', f'["{source_path}"]') + '\nSee [[raw/articles/raw_a.md]].\n',
+        )
+        out = self.assert_lint_fails()
+        self.assertIn('[越级 错误]', out)
+        bad_wiki.unlink()
+
+        # Terminal page with markdown link to raw/ fails
+        bad_md = self.write_file(
+            'wiki/concepts/概念_BadMd.md',
+            self.frontmatter('concept', f'["{source_path}"]') + '\nSee [raw](../raw/articles/raw_a.md).\n',
+        )
+        out = self.assert_lint_fails()
+        self.assertIn('[越级 错误]', out)
+        bad_md.unlink()
+
+        # Terminal page mentioning raw/ only inside fenced code block passes
+        ok_code = self.write_file(
+            'wiki/concepts/概念_OkCode.md',
+            self.frontmatter('concept', f'["{source_path}"]') + '\n```markdown\n[[raw/articles/raw_a.md]]\n```\n',
+        )
+        self.append_to_index('wiki/concepts/概念_OkCode.md')
+        self.run_lint()
+
     def test_extract_raw_references_uses_yaml_parser(self):
         content = '''---
 sources:

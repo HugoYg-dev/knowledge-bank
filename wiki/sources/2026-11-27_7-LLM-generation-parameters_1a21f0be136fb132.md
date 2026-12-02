@@ -3,13 +3,14 @@ type: "source"
 tags: ["LLM/inference", "LLM/arch", "DeepLearning"]
 summary: "深入解析 LLM 生成参数中的温度（Temperature）机制：对比传统分类确定性 argmax 与 LLM 词表概率随机采样，阐明 Temperature 缩放 Softmax Logits 对概率分布形态（尖锐近似 max vs 平坦近似均匀分布）及生成确定性/随机性的控制规律。"
 sources: ["raw/articles/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md"]
-updated: "2026-11-29"
+updated: "2026-12-02"
 ---
 
-# 7 LLM generation parameters
+# What is Temperature in LLMs?（原邮件：7 LLM generation parameters）
 
 ## 来源信息
-- **标题**: 7 LLM generation parameters
+- **官网实际标题**: What is Temperature in LLMs?
+- **原邮件分段标题**: 7 LLM generation parameters（早期抓取因正文内链命中官网 Temperature 专文，与 `06-14` 完整 7 参数版互补保留）
 - **作者**: Avi Chawla (Daily Dose of DS)
 - **原邮件主题**: How to test Agents using Agents
 - **发布日期**: 2026-11-27

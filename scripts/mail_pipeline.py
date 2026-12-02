@@ -43,6 +43,7 @@ try:
     import socks
 except ImportError:
     socks = None
+import yaml
 from mail_sources import dailydoseofds
 
 
@@ -451,6 +452,464 @@ def article_filename(formatted_date: str, title: str, message_id: str) -> str:
     return f"{formatted_date}_{clean_filename(title)}_{message_id}.md"
 
 
+DEDUP_CONTENT_JACCARD_THRESHOLD = 0.65
+DEDUP_CONTENT_CONTAINMENT_THRESHOLD = 0.65
+DEDUP_CONTENT_MIN_SHINGLES = 20
+DEDUP_CONTAINMENT_MIN_SHINGLES = 40
+DEDUP_TRACKING_QUERY_PARAMS = frozenset({
+    "fbclid",
+    "gclid",
+    "ref",
+    "mc_cid",
+    "mc_eid",
+    "spm",
+    "chksm",
+    "scene",
+    "from",
+    "isappinstalled",
+    "mpshare",
+    "poc_token",
+})
+
+
+@dataclass(frozen=True)
+class IndexedArticle:
+    path: str
+    title: str
+    norm_title: str
+    countless_title: str | None
+    canonical_urls: tuple[str, ...]
+    content_tier: str
+    char_count: int
+    shingles: frozenset[str]
+
+
+@dataclass(frozen=True)
+class DedupIndex:
+    articles: tuple[IndexedArticle, ...]
+    by_url: dict[str, list[IndexedArticle]]
+    by_title: dict[str, list[IndexedArticle]]
+    by_countless_title: dict[str, list[IndexedArticle]]
+
+
+def normalize_dedup_url(url: str | None) -> str | None:
+    """规范化文章 URL 用于 L1 精确去重碰撞。"""
+    if not url or not isinstance(url, str):
+        return None
+    cleaned = url.strip().strip("<>").strip()
+    if not cleaned:
+        return None
+    try:
+        parsed = urllib.parse.urlsplit(cleaned)
+    except Exception:
+        return None
+    if parsed.scheme.casefold() not in {"http", "https"} or not parsed.netloc:
+        return None
+    host = parsed.netloc.casefold()
+    if host.startswith("www."):
+        host = host[4:]
+    if host == "daily-dose-of-data-science-1.ghost.io":
+        host = "dailydoseofds.com"
+    path = re.sub(r"/+", "/", parsed.path).rstrip("/") or "/"
+
+    query_pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+    if host == "mp.weixin.qq.com" and path == "/s":
+        identity_keys = {"__biz", "mid", "idx", "sn"}
+        kept = sorted((k, v) for k, v in query_pairs if k in identity_keys)
+        if not kept:
+            return None
+        return f"{host}{path}?{urllib.parse.urlencode(kept)}"
+    if host in {"youtube.com", "m.youtube.com"} and path == "/watch":
+        kept = sorted((k, v) for k, v in query_pairs if k == "v")
+        if not kept:
+            return None
+        return f"youtube.com{path}?{urllib.parse.urlencode(kept)}"
+    if path == "/":
+        return None
+    if host == "dailydoseofds.com":
+        return f"{host}{path}"
+    kept = sorted(
+        (k, v)
+        for k, v in query_pairs
+        if not k.casefold().startswith("utm_") and k.casefold() not in DEDUP_TRACKING_QUERY_PARAMS
+    )
+    if kept:
+        return f"{host}{path}?{urllib.parse.urlencode(kept)}"
+    return f"{host}{path}"
+
+
+def normalize_dedup_title(title: str | None) -> str:
+    """将标题归一化用于 L2 历史重发/改版检测。"""
+    if not title or not isinstance(title, str):
+        return ""
+    text = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", title).strip()
+    text = re.sub(r"^\d{4}-\d{2}-\d{2}[_\s-]+", "", text)
+    text = re.sub(r"['’‘\"“”`]", "", text)
+    tokens = re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]+", text.casefold())
+    norm = " ".join(tokens)
+    norm = re.sub(r"\s+(?:clearly explained|explained visually|explained)$", "", norm)
+    return norm.strip()
+
+
+def strip_leading_count(norm_title: str) -> str | None:
+    """剥离列表型标题前置数量词（如 '15 techniques to ...' -> 'techniques to ...'）。"""
+    match = re.match(r"^\d+\s+(.+)$", norm_title)
+    if not match:
+        return None
+    remainder = match.group(1).strip()
+    if len(remainder.split()) >= 3:
+        return remainder
+    return None
+
+
+def _parse_frontmatter_and_body(text: str) -> tuple[dict[str, Any], str]:
+    match = re.match(r"^---\n(.*?)\n---\n?", text, re.DOTALL)
+    if not match:
+        return {}, text
+    body = text[match.end():]
+    fm_text = match.group(1)
+    try:
+        parsed = yaml.safe_load(fm_text)
+        if isinstance(parsed, dict):
+            return parsed, body
+    except Exception:
+        pass
+    fallback: dict[str, Any] = {}
+    for key in ("title", "canonical_url", "source", "url", "content_tier", "source_key"):
+        m = re.search(rf'^{key}:\s*["\']?(.*?)["\']?$', fm_text, re.MULTILINE)
+        if m:
+            fallback[key] = m.group(1).strip()
+    return fallback, body
+
+
+def strip_article_template(text: str) -> str:
+    """剥离 Frontmatter、邮件元信息头、图片/链接 URL 与常见尾注，返回纯正文文本。"""
+    _, body = _parse_frontmatter_and_body(text)
+    head_window = body[:1800]
+    divider = re.search(r"\n---\n", head_window)
+    if divider and any(
+        marker in head_window[: divider.start()]
+        for marker in (
+            "- **发送人**:",
+            "- **邮件来源**:",
+            "- **原邮件主题**:",
+            "- **官网长文**:",
+            "- **来源**:",
+        )
+    ):
+        body = body[divider.end():]
+
+    # 剥离常见 DDODS / Newsletter 尾部推广区块
+    footer_match = re.search(
+        r"(?im)^#{1,3}\s+(?:in case you missed it|looking for more|succeed in ai engineering roles|that's a wrap)\b",
+        body,
+    )
+    if footer_match:
+        body = body[: footer_match.start()]
+
+    body = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", body)
+    body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body)
+    body = re.sub(r"<https?://[^>]+>", " ", body)
+    body = re.sub(r"https?://\S+", " ", body)
+    body = re.sub(r"(?m)^\s*(?:[-*_]\s*){3,}$", " ", body)
+    return re.sub(r"\s+", " ", body).strip()
+
+
+def extract_content_shingles(pure_body: str, k: int = 5) -> frozenset[str]:
+    """将纯正文切分为词/字 N-gram 指纹集合。"""
+    tokens = re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]", pure_body.casefold())
+    if len(tokens) < k:
+        return frozenset()
+    return frozenset(" ".join(tokens[i : i + k]) for i in range(len(tokens) - k + 1))
+
+
+def shingle_similarity(
+    shingles_a: frozenset[str],
+    shingles_b: frozenset[str],
+) -> tuple[float, float]:
+    """返回 (jaccard, containment) 重叠度。"""
+    if not shingles_a or not shingles_b:
+        return 0.0, 0.0
+    inter = len(shingles_a & shingles_b)
+    if inter == 0:
+        return 0.0, 0.0
+    union = len(shingles_a | shingles_b)
+    min_len = min(len(shingles_a), len(shingles_b))
+    return inter / union, inter / min_len
+
+
+def build_dedup_index(
+    data: dict[str, Any] | None = None,
+    archive_dir: Path | None = None,
+) -> DedupIndex:
+    """扫描 raw/articles/*.md 与 manifest.json 已入库记录，构建三级去重指纹索引。"""
+    target_dir = archive_dir if archive_dir is not None else ARCHIVE_DIR
+    indexed: list[IndexedArticle] = []
+    by_filename: dict[str, IndexedArticle] = {}
+
+    if target_dir.exists():
+        for file_path in sorted(target_dir.glob("*.md")):
+            try:
+                raw_text = file_path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            fm, body = _parse_frontmatter_and_body(raw_text)
+            urls: list[str] = []
+            for key in ("canonical_url", "source", "url"):
+                val = fm.get(key)
+                if isinstance(val, str):
+                    norm_u = normalize_dedup_url(val)
+                    if norm_u and norm_u not in urls:
+                        urls.append(norm_u)
+            header_url_m = re.search(r"^- \*\*官网长文\*\*:\s*(\S+)", body[:1500], re.MULTILINE)
+            if header_url_m:
+                norm_u = normalize_dedup_url(header_url_m.group(1))
+                if norm_u and norm_u not in urls:
+                    urls.append(norm_u)
+
+            title = str(fm.get("title") or file_path.stem).strip()
+            norm_title = normalize_dedup_title(title)
+            countless = strip_leading_count(norm_title)
+            tier = str(fm.get("content_tier") or ("web_clipping" if fm.get("source") else "email_fallback")).strip()
+            pure_body = strip_article_template(raw_text)
+            rel_path = f"raw/articles/{file_path.name}"
+            item = IndexedArticle(
+                path=rel_path,
+                title=title,
+                norm_title=norm_title,
+                countless_title=countless,
+                canonical_urls=tuple(urls),
+                content_tier=tier,
+                char_count=len(pure_body),
+                shingles=extract_content_shingles(pure_body),
+            )
+            indexed.append(item)
+            by_filename[file_path.name] = item
+
+    if data:
+        for record in data.get("emails", {}).values():
+            for article in record.get("articles", []):
+                if article.get("status") != "ingested":
+                    continue
+                fname = article.get("file") or ""
+                norm_u = normalize_dedup_url(article.get("canonical_url"))
+                existing = by_filename.get(fname)
+                if existing is not None:
+                    if norm_u and norm_u not in existing.canonical_urls:
+                        updated = IndexedArticle(
+                            path=existing.path,
+                            title=existing.title,
+                            norm_title=existing.norm_title,
+                            countless_title=existing.countless_title,
+                            canonical_urls=existing.canonical_urls + (norm_u,),
+                            content_tier=article.get("content_tier") or existing.content_tier,
+                            char_count=existing.char_count,
+                            shingles=existing.shingles,
+                        )
+                        idx = indexed.index(existing)
+                        indexed[idx] = updated
+                        by_filename[fname] = updated
+                    continue
+
+                title = str(article.get("title") or fname or article.get("id", "")).strip()
+                norm_title = normalize_dedup_title(title)
+                rel_path = f"raw/articles/{fname}" if fname else f"manifest:{article.get('id', '')}"
+                item = IndexedArticle(
+                    path=rel_path,
+                    title=title,
+                    norm_title=norm_title,
+                    countless_title=strip_leading_count(norm_title),
+                    canonical_urls=(norm_u,) if norm_u else (),
+                    content_tier=str(article.get("content_tier") or "email_fallback"),
+                    char_count=0,
+                    shingles=frozenset(),
+                )
+                indexed.append(item)
+                if fname:
+                    by_filename[fname] = item
+
+    by_url: dict[str, list[IndexedArticle]] = {}
+    by_title: dict[str, list[IndexedArticle]] = {}
+    by_countless: dict[str, list[IndexedArticle]] = {}
+    for item in indexed:
+        for url in item.canonical_urls:
+            by_url.setdefault(url, []).append(item)
+        if item.norm_title:
+            by_title.setdefault(item.norm_title, []).append(item)
+        if item.countless_title:
+            by_countless.setdefault(item.countless_title, []).append(item)
+
+    return DedupIndex(
+        articles=tuple(indexed),
+        by_url=by_url,
+        by_title=by_title,
+        by_countless_title=by_countless,
+    )
+
+
+def detect_duplicate(
+    title: str,
+    body: str,
+    *,
+    canonical_url: str | None = None,
+    content_tier: str = "email_fallback",
+    index: DedupIndex,
+    exclude_paths: set[str] | None = None,
+) -> dict[str, Any]:
+    """按 L1(URL) -> L2(归一化标题) -> L3(正文指纹) 顺序返回只读去重提示。"""
+    excluded = exclude_paths or set()
+    pure_body = strip_article_template(body)
+    cand_chars = len(pure_body)
+    cand_shingles = extract_content_shingles(pure_body)
+
+    def _score_candidate(existing: IndexedArticle) -> tuple[float, float, float]:
+        jacc, cont = shingle_similarity(cand_shingles, existing.shingles)
+        overlap = max(jacc, cont) if min(len(cand_shingles), len(existing.shingles)) >= DEDUP_CONTAINMENT_MIN_SHINGLES else jacc
+        return jacc, cont, overlap
+
+    # L1: canonical_url 精确碰撞
+    norm_url = normalize_dedup_url(canonical_url)
+    if norm_url and norm_url in index.by_url:
+        matches = [m for m in index.by_url[norm_url] if m.path not in excluded]
+        if matches:
+            best = max(matches, key=lambda m: (_score_candidate(m)[2], m.char_count))
+            jacc, cont, overlap = _score_candidate(best)
+            delta = cand_chars - best.char_count if best.char_count else None
+            return {
+                "status": "exact_canonical_url",
+                "matched_file": best.path,
+                "matched_title": best.title,
+                "matched_tier": best.content_tier,
+                "overlap_ratio": round(overlap, 3),
+                "jaccard_ratio": round(jacc, 3),
+                "delta_chars": delta,
+                "recommendation": "建议排他拒绝（reject --reason duplicate_canonical），库内已有同源长文",
+            }
+
+    # L2: 归一化标题碰撞（含列表数量改版匹配，如 15 vs 16 techniques）
+    norm_title = normalize_dedup_title(title)
+    title_matches: list[IndexedArticle] = []
+    if norm_title and norm_title in index.by_title:
+        title_matches.extend(m for m in index.by_title[norm_title] if m.path not in excluded)
+    countless = strip_leading_count(norm_title)
+    if countless and countless in index.by_countless_title:
+        seen_paths = {m.path for m in title_matches}
+        for m in index.by_countless_title[countless]:
+            if m.path not in excluded and m.path not in seen_paths:
+                title_matches.append(m)
+                seen_paths.add(m.path)
+
+    if title_matches:
+        scored = [(m, *_score_candidate(m)) for m in title_matches]
+        best, jacc, cont, overlap = max(scored, key=lambda item: (item[3], item[1], item[0].char_count))
+        delta = cand_chars - best.char_count if best.char_count else None
+        is_minor_delta = delta is None or delta <= max(200, int(best.char_count * 0.1))
+        if best.shingles and cand_shingles and overlap < 0.30:
+            recommendation = "同名但正文差异较大，建议人工核对是否不同主题"
+        elif jacc >= 0.85 and is_minor_delta:
+            recommendation = "高度重合且无明显增量，建议 reject --reason duplicate_title"
+        elif (
+            (content_tier == "web_canonical" and best.content_tier not in {"web_canonical", "web_clipping"})
+            or (delta is not None and delta > max(200, int(best.char_count * 0.1)) and overlap >= 0.45)
+            or (best.norm_title != norm_title and overlap >= 0.45)
+        ):
+            recommendation = "疑似改版或长文升级，建议人工比对后决定升级替换或保留"
+        else:
+            recommendation = "标题命中历史文章，建议人工核对差异后决定保留或拒绝"
+        return {
+            "status": "title_match",
+            "matched_file": best.path,
+            "matched_title": best.title,
+            "matched_tier": best.content_tier,
+            "overlap_ratio": round(overlap, 3),
+            "jaccard_ratio": round(jacc, 3),
+            "delta_chars": delta,
+            "recommendation": recommendation,
+        }
+
+    # L3: 正文指纹重叠（捕获同文异名场景）
+    if len(cand_shingles) >= DEDUP_CONTENT_MIN_SHINGLES:
+        best_l3: tuple[IndexedArticle, float, float, float] | None = None
+        for existing in index.articles:
+            if existing.path in excluded or len(existing.shingles) < DEDUP_CONTENT_MIN_SHINGLES:
+                continue
+            jacc, cont = shingle_similarity(cand_shingles, existing.shingles)
+            min_len = min(len(cand_shingles), len(existing.shingles))
+            hit = jacc >= DEDUP_CONTENT_JACCARD_THRESHOLD or (
+                min_len >= DEDUP_CONTAINMENT_MIN_SHINGLES and cont >= DEDUP_CONTENT_CONTAINMENT_THRESHOLD
+            )
+            if not hit:
+                continue
+            score = max(jacc, cont) if min_len >= DEDUP_CONTAINMENT_MIN_SHINGLES else jacc
+            if best_l3 is None or score > best_l3[3]:
+                best_l3 = (existing, jacc, cont, score)
+        if best_l3 is not None:
+            best, jacc, cont, overlap = best_l3
+            delta = cand_chars - best.char_count if best.char_count else None
+            return {
+                "status": "content_overlap",
+                "matched_file": best.path,
+                "matched_title": best.title,
+                "matched_tier": best.content_tier,
+                "overlap_ratio": round(overlap, 3),
+                "jaccard_ratio": round(jacc, 3),
+                "delta_chars": delta,
+                "recommendation": "正文高度重合（疑似同文异名），建议人工核对后决定是否拒绝或合并",
+            }
+
+    return {"status": "unique"}
+
+
+def format_dedup_badge(dedup: dict[str, Any] | None) -> str:
+    """将去重结构化结果格式化为人工可读的单行标记。"""
+    if not dedup or dedup.get("status", "unique") == "unique":
+        return "[DEDUP: unique]"
+    status = dedup["status"]
+    matched = dedup.get("matched_file") or "-"
+    parts: list[str] = []
+    if isinstance(dedup.get("overlap_ratio"), (int, float)):
+        parts.append(f"重合 {int(round(dedup['overlap_ratio'] * 100))}%")
+    if isinstance(dedup.get("delta_chars"), int):
+        parts.append(f"字数差 {dedup['delta_chars']:+d}")
+    metrics = f" ({', '.join(parts)})" if parts else ""
+    rec = f" — {dedup['recommendation']}" if dedup.get("recommendation") else ""
+    return f"[DEDUP: {status}] 命中 `{matched}`{metrics}{rec}"
+
+
+def refresh_review_dedup(data: dict[str, Any]) -> int:
+    """刷新所有待审 (review) 文章的去重提示，不改动文件状态。"""
+    review_articles = [
+        article
+        for record in data.get("emails", {}).values()
+        for article in record.get("articles", [])
+        if article.get("status") == "review"
+    ]
+    if not review_articles:
+        return 0
+    dedup_index = build_dedup_index(data)
+    updated = 0
+    for article in review_articles:
+        staging_rel = article.get("staging_file")
+        if not staging_rel:
+            continue
+        staging_path = EMAILS_DIR / staging_rel
+        if not staging_path.exists():
+            continue
+        try:
+            body = staging_path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        article["dedup"] = detect_duplicate(
+            article.get("title", ""),
+            body,
+            canonical_url=article.get("canonical_url"),
+            content_tier=article.get("content_tier", "email_fallback"),
+            index=dedup_index,
+        )
+        updated += 1
+    return updated
+
+
 def update_email_lifecycle(record: dict[str, Any]) -> None:
     if record.get("routing") == "failed":
         record["lifecycle"] = "failed"
@@ -492,6 +951,7 @@ def route(
         should_close = True
 
     try:
+        dedup_index = build_dedup_index(data)
         for record in sorted(candidates, key=lambda item: item["id"]):
             source = SOURCES_BY_KEY[record["source_key"]]
             record["attempts"] += 1
@@ -518,8 +978,22 @@ def route(
                     safe_sender = metadata["sender"].replace('"', '\\"')
                     canonical_url = article.get("canonical_url")
                     content_tier = article.get("content_tier", "email_fallback")
+                    dedup = detect_duplicate(
+                        article["title"],
+                        article.get("body", ""),
+                        canonical_url=canonical_url,
+                        content_tier=content_tier,
+                        index=dedup_index,
+                    )
+                    dedup_badge = format_dedup_badge(dedup)
                     canonical_frontmatter = f'canonical_url: "{canonical_url}"\n' if canonical_url else ""
+                    dedup_match = dedup.get("matched_file")
+                    dedup_frontmatter = f'dedup_status: "{dedup["status"]}"\n'
+                    if dedup_match:
+                        safe_match = str(dedup_match).replace('"', '\\"')
+                        dedup_frontmatter += f'dedup_match: "{safe_match}"\n'
                     canonical_line = f"- **官网长文**: {canonical_url}\n" if canonical_url else ""
+                    dedup_line = f"- **去重提示**: {dedup_badge}\n"
 
                     header = (
                         "---\n"
@@ -533,6 +1007,7 @@ def route(
                         f'published: "{metadata["formatted_date"]}"\n'
                         f'content_tier: "{content_tier}"\n'
                         f"{canonical_frontmatter}"
+                        f"{dedup_frontmatter}"
                         "tags: []\n"
                         "---\n\n"
                         f"# {article['title']}\n\n"
@@ -543,7 +1018,8 @@ def route(
                         f"- **邮件 ID**: {record['id']}\n"
                         f"- **文章 ID**: {article_id}\n"
                         f"- **内容层级**: {content_tier}\n"
-                        f"{canonical_line}\n---\n\n"
+                        f"{canonical_line}"
+                        f"{dedup_line}\n---\n\n"
                     )
                     staging_path.write_text(header + article["body"], encoding="utf-8")
                     record["articles"].append(
@@ -555,6 +1031,7 @@ def route(
                             "staging_file": f"{source.key}/{filename}",
                             "canonical_url": canonical_url,
                             "content_tier": content_tier,
+                            "dedup": dedup,
                             "status": "review",
                             "reason": None,
                         }
@@ -645,6 +1122,19 @@ def fetch_web_article(target: str, source_key: str = "dailydoseofds") -> Path:
     out_path = target_dir / filename
 
     safe_title = title.replace('"', '\\"')
+    dedup_index = build_dedup_index(load_manifest() if MANIFEST_PATH.exists() else None)
+    dedup = detect_duplicate(
+        title,
+        post["body"],
+        canonical_url=post["canonical_url"],
+        content_tier="web_canonical",
+        index=dedup_index,
+    )
+    dedup_badge = format_dedup_badge(dedup)
+    dedup_frontmatter = f'dedup_status: "{dedup["status"]}"\n'
+    if dedup.get("matched_file"):
+        safe_match = str(dedup["matched_file"]).replace('"', '\\"')
+        dedup_frontmatter += f'dedup_match: "{safe_match}"\n'
     header = (
         "---\n"
         f'title: "{safe_title}"\n'
@@ -653,6 +1143,7 @@ def fetch_web_article(target: str, source_key: str = "dailydoseofds") -> Path:
         f'content_tier: "web_canonical"\n'
         f'published: "{pub_date}"\n'
         f'article_id: "web:{slug}"\n'
+        f"{dedup_frontmatter}"
         "tags: []\n"
         "---\n\n"
         f"# {title}\n\n"
@@ -660,9 +1151,12 @@ def fetch_web_article(target: str, source_key: str = "dailydoseofds") -> Path:
         f"- **官网长文**: {post['canonical_url']}\n"
         f"- **抓取日期**: {today}\n"
         f"- **发布日期**: {pub_date}\n"
-        f"- **内容层级**: web_canonical\n\n---\n\n"
+        f"- **内容层级**: web_canonical\n"
+        f"- **去重提示**: {dedup_badge}\n\n---\n\n"
     )
     out_path.write_text(header + post["body"] + "\n", encoding="utf-8")
+    if dedup.get("status") != "unique":
+        log_line(f"dedup_hint file={out_path.name} {dedup_badge}")
     return out_path
 
 
@@ -1045,7 +1539,10 @@ def rebuild_status(data: dict[str, Any]) -> None:
             )
     else:
         lines.append("| - | - | - | 当前没有待处理邮件 | - |\n")
-    lines.extend(["\n## 待审文章\n\n", "| 文章 ID | Gmail ID | 来源 | 标题 | 文件 |\n| --- | --- | --- | --- | --- |\n"])
+    lines.extend([
+        "\n## 待审文章\n\n",
+        "| 文章 ID | Gmail ID | 来源 | 标题 | 文件 | 去重提示 |\n| --- | --- | --- | --- | --- | --- |\n",
+    ])
     review = [
         (record, article)
         for record in records
@@ -1056,11 +1553,12 @@ def rebuild_status(data: dict[str, Any]) -> None:
         for record, article in review:
             title = article["title"].replace("|", "\\|")
             path = article.get("staging_file", "")
+            dedup_cell = format_dedup_badge(article.get("dedup")).replace("|", "\\|")
             lines.append(
-                f"| `{article['id']}` | `{record['id']}` | {article.get('source_key', '')} | {title} | [`{article['file']}`](../{path}) |\n"
+                f"| `{article['id']}` | `{record['id']}` | {article.get('source_key', '')} | {title} | [`{article['file']}`](../{path}) | {dedup_cell} |\n"
             )
     else:
-        lines.append("| - | - | - | 当前没有待审文章 | - |\n")
+        lines.append("| - | - | - | 当前没有待审文章 | - | - |\n")
     STATUS_PATH.write_text("".join(lines), encoding="utf-8")
 
 
@@ -1288,11 +1786,16 @@ def main(argv: list[str] | None = None) -> int:
                 log_line(f"result routed_emails={emails} review_articles={articles}")
             elif args.command == "reconcile":
                 log_line(f"result reconciled_articles={reconcile(data)}")
+                refresh_review_dedup(data)
+            elif args.command == "status":
+                refresh_review_dedup(data)
             elif args.command == "reject":
                 reject_article(data, args.article_id, args.reason)
                 log_line(f"result rejected_article={args.article_id}")
             elif args.command == "run":
                 reconciled = reconcile(data)
+                if reconciled:
+                    refresh_review_dedup(data)
                 with GmailImapClient() as client:
                     total, added = sync(data, client=client)
                     emails, articles = route(data, client=client, fetch_web=args.fetch_web)

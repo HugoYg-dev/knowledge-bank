@@ -18,6 +18,7 @@ sources:
   - "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
   - "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
   - "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
+  - "wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md"
 updated: "2026-12-02"
 ---
 # 实体：Anthropic

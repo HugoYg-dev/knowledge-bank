@@ -7,9 +7,8 @@ tags:
 summary: "Roofline 模型是量化评估硬件算力峰值与内存带宽瓶颈的经典性能模型。通过算力强度（FLOPs/Byte）与芯片硬件平衡阈值的对比，划分计算密集与内存带宽受限区域，为大模型 Prefill 与 Decode 阶段的系统优化提供统一指导"
 sources:
   - wiki/sources/How_a_GPU_Actually_Works.md
-  - wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
   - "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
-updated: "2026-11-29"
+updated: "2026-12-02"
 aliases:
   - Roofline Model
   - Arithmetic Intensity
@@ -113,7 +112,6 @@ P_peak |-------------------\========================= (算力峰值天花板 Com
 ## 关联页面
 
 - [[sources/How_a_GPU_Actually_Works|How_a_GPU_Actually_Works]]（来源）
-- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[concepts/概念_AI硬件加速芯片架构|概念_AI硬件加速芯片架构]]
 - [[concepts/概念_LLM推理两阶段|概念_LLM推理两阶段]]
 - [[concepts/概念_连续批处理|概念_连续批处理]]

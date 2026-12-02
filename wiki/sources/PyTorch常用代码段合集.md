@@ -7,7 +7,7 @@ summary: PyTorch 常用代码段大全，涵盖基本配置（可复现性/显�
   采样）、模型训练与测试（分类训练/Label Smoothing/Mixup/梯度裁剪/学习率衰减/断点续训/TensorBoard 可视化）及实用 Tips。
 sources:
 - raw/playbooks/PyTorch常用代码段合集.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # PyTorch 常用代码段合集
 
@@ -62,7 +62,7 @@ updated: '2026-07-01'
 - 分类测试：`model.eval()` + `torch.no_grad()`
 - 自定义 loss：继承 `nn.Module`
 - Label Smoothing：LSR 类实现或直接 `smoothed_labels.scatter_`
-- Mixup：Beta 分布采样 λ，混合图像和标签
+- Mixup：每批从 Beta 分布采样 λ，以随机排列的索引配对图像，按 λ 混合两张图像，再按同一系数加权两份标签损失。
 - L1 正则：`torch.sum(torch.abs(param))`
 - 不对 bias 做 weight decay：分组参数
 - 梯度裁剪：`clip_grad_norm_`
@@ -92,7 +92,7 @@ updated: '2026-07-01'
 - [[概念_Early_Stopping_早停机制]]
 - [[概念_Batch_Normalization_批归一化]]
 - [[概念_Label_Smoothing_标签平滑]]
-- [[概念_Mixup训练]]
+- [[concepts/概念_Data_Augmentation_数据增强#Mixup|Mixup 训练]]
 - [[概念_学习率调度]]
 
 ## 关联实体

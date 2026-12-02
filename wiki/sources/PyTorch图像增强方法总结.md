@@ -5,7 +5,7 @@ tags:
 summary: 13 个 PyTorch（torchvision.transforms）图像增强方法实战总结附代码：Resize、灰度、标准化、随机旋转、中心/随机裁剪、高斯模糊、ColorJitter、水平/垂直翻转、高斯噪声、随机块、中心区域。
 sources:
 - raw/playbooks/实战｜13个Pytorch 图像增强方法总结（附代码）.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # 13 个 PyTorch 图像增强方法总结
 
@@ -38,7 +38,7 @@ updated: '2026-07-01'
 
 ## 关联概念
 
-- torchvision图像增强
+- [[concepts/概念_Data_Augmentation_数据增强|数据增强]]（torchvision 图像变换）
 
 ---
 > 📎 **物理文献**：[[raw/playbooks/实战｜13个Pytorch 图像增强方法总结（附代码）.md]]

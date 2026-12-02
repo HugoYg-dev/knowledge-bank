@@ -1,3 +1,27 @@
+## [2026-12-02] reconcile | 完成模块 2 §3 四项跨源主张对账（上下文压缩、LLM 模型路由、扩散 LLM 延迟、单模型+Skills vs 多智能体）
+
+- **上下文压缩与 Prefix Cache 成本**（`wiki/concepts/概念_上下文工程.md`）：补齐 `100K → 10K`（Read 0.1x vs Write 1.25x，单次 +25% 且周期性重触重置缓存）算术前提，并新增跨源权衡与时间演进小节，并列呈现质量预算（Loop Engineering）、TTL/LMCache（方舟/Daily Dose）、100 万窗口 Handoff+Fork（DeepMind）与 Codex Token Budget / Antigravity Rehydration 演进。
+- **动态 LLM 模型路由 ROI**（`wiki/concepts/概念_LLM模型路由.md`）：清理第 34–63 行历史残留行号前缀，新增 Manifest（2026-07 云端请求级网关下线）与 HiRoute（2026-11 本地 Turn 内锁定 + 三问裁决，异构任务 1/12 成本）的共识、分歧与成立边界。
+- **扩散 LLM 端到端延迟**（`wiki/concepts/概念_扩散模型.md`）：修订 dLLMs 章节，并列呈现 2026-07 Roofline 算力强度跃迁（A100 `1 FLOP/Byte` vs `100+ FLOPs/Byte`）与 2026-11 *“Fewer steps also don't guarantee lower latency”* 约束及 Block Diffusion 局部恢复 KV Cache 机制。
+- **单模型 + Skills vs 多智能体协同边界**（`wiki/concepts/概念_多智能体协调.md`）：按方案 B 补齐 4 篇缺失 `sources:`，新增 5 源（Anthropic Commerce / 千问 `1+6+19` / Anthropic Research / DeepSeek Super-agent / 腾讯 LoopForge）横向选型对比表与核心选型准则。
+
+## [2026-12-02] merge & reconcile | 完成 3+1 组 Daily Dose of DS 存量 Source 合并去重、6 条暂缓上游来源回填与邮件账本对账
+
+- **组 1（GPU 架构同源合并）**：将 `2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md` 的 10 幅外链图示、Thread Block/Warp 调度、算子融合与 8-bit 量化推导无损并入 `wiki/sources/How_a_GPU_Actually_Works.md`，同步去重/迁移 8 个末端页（7 概念 + `实体_NVIDIA`）与 `wiki/index.md`，删除重复 Source 与 `raw/articles/` 副本。
+- **组 2（Loop Engineering 错配正文合并 + 6 条上游回填）**：将 `2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md` 的 8 幅外链图示与完整架构分析无损并入 `wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md`（保留 `07-14_The-four-types-of-agent-loops_19f617.md` 不动），迁移 4 个既有末端页引用并将此前暂缓的 6 条上游来源（`实体_Andrej_Karpathy`、`实体_Anthropic`、`实体_Claude_Code`、`实体_LangChain`、`实体_OpenAI`、`概念_上下文工程`）全部回填至 `06-24` 保留页，删除错配 Source 与 `raw/articles/` 副本。
+- **组 3（神经网络训练优化 15 → 16 项改版合并）**：将 `2025-06-27_15-techniques-to-optimize-neural-network-training_197b30.md` 的独有引文与 3 个概念双链无损并入 `wiki/sources/2026-03-04_16-techniques-to-optimize-neural-network-training_19cba7.md`，迁移 4 个概念页引用并删除旧版 Source 与 `raw/articles/` 副本。
+- **组 4（7 参数 vs Temperature 同名异文消歧）**：两篇均保留，将 `wiki/sources/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md` 主标题与 `wiki/index.md` 描述明确标注为《What is Temperature in LLMs?（原邮件：7 LLM generation parameters）》。
+- **账本与全库复验**：更新 `manifest.json` 3 条合并记录并运行 `mail_pipeline.py reconcile`（`ingested=97, rejected=37`）；复跑 `vault_lint.py lint`、`prune-orphans`（0 孤儿）与 `audit_upstream_sources.py`（实体 0 待调整、概念 0 待调整），全部零告警通过。
+
+## [2026-12-02] merge | Mixup 训练并入数据增强
+
+- 将旧页的 Beta 采样、批内配对及损失加权实现迁入数据增强页的 Mixup 小节，原来源《PyTorch常用代码段合集》已收录。标签平滑概念与代码合集摘要均改为直达该节。旧页移入回收站，旧文件名登记为别名，总索引移除独立条目。
+
+## [2026-12-02] update | OCR 数据增强页扩写为数据增强通用概念
+
+- 将 `概念_OCR数据增强` 更名为 `概念_Data_Augmentation_数据增强`，保留旧名别名及 OCR 手写金额识别案例。目标检测、Mixup 专页与通用页建立关联。
+- 通过五篇 Source 说明图像变换、标注框同步、Mixup、手写识别与文本难样本增强。更新 OCR 和 PyTorch 图像增强摘要的概念入口、总索引及周报 TODO。
+
 ## [2026-12-02] lint/update | 回填 228 条实体与概念上游来源
 
 - 按 12 月 2 日逐条预演向 26 个实体页和 83 个概念页的 `sources` 追加 228 条记录。写后逐条核验，228 条各出现一次，审计拟剔除 0 条。剩余 6 条均指向 11 月 19 日正文错配的 Agent Loops 邮件，待确认保留稿后复核。

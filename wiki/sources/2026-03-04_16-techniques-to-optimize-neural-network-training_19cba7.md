@@ -8,13 +8,13 @@ summary: 总结了16种神经网络训练优化技术，包括高效优化器、
   Checkpointing）、GPU端数据归一化、梯度累积以及DataLoader的线程与内存优化。
 sources:
 - raw/articles/2026-03-04_16-techniques-to-optimize-neural-network-training_19cba7.md
-updated: 2026-08-03
+updated: 2026-12-02
 ---
 
 # 16 techniques to optimize neural network training
 
 ## 来源信息
-- **原邮件主题**: ​16 Techniques to Optimize Neural Network Training​
+- **原邮件主题**: 16 Techniques to Optimize Neural Network Training（2025-06-27 旧版 15 项清单已合并归档至本页）
 - **发送人**: Daily Dose of DS <avi@dailydoseofds.com>
 - **日期**: Wed, 04 Mar 2026 20:16:17 +0000
 - **ID**: 19cba7e7c4fb570a
@@ -39,11 +39,16 @@ updated: 2026-08-03
 ## 关键引文
 > "Use Bayesian Optimization if the hyperparameter search space is big."
 > "Use mixed precision training: Use lower precision float16 along with float32."
-> "We don’t need to store all the intermediate activations in memory. Instead, storing a few of them and recomputing the rest when needed can significantly reduce the memory requirement."
+> "We don’t need to store all the intermediate activations in memory. Instead, storing a few of them and recomputing the rest when needed can significantly reduce the memory requirement. This can reduce memory usage by a factor of `sqrt(M)`... But due to recomputations, it increases run-time."
+> "Despite that, there’s a technique called **gradient accumulation** , which lets us (logically) increase batch size without explicitly increasing the batch size."
 > "Normalize data after transferring to GPU"
 > "torch.rand(2, 2, device = ...) creates a tensor directly on the GPU. But torch.rand(2,2).cuda() first creates on the CPU, then transfers to the GPU, which is slow."
+> "When the model is being trained on the 1st mini-batch, the CPU can transfer the 2nd mini-batch to the GPU... This ensures that the GPU does not have to wait for the next mini-batch of data..."
 
 ## 联动概念与实体
 - [[wiki/concepts/概念_神经网络训练优化综述]]
+- [[wiki/concepts/概念_Gradient_Accumulation_梯度累积]]
+- [[wiki/concepts/概念_Memory_Pinning_固定内存]]
+- [[wiki/concepts/概念_激活值重计算]]
 
 > 📎 **物理文献**：[[raw/articles/2026-03-04_16-techniques-to-optimize-neural-network-training_19cba7.md]]

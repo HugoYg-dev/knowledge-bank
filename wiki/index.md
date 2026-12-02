@@ -11,12 +11,10 @@
 - [[AI应用后训练纯幽默]] — 葬AI 转述大厂前产品经理小泽的一线后训练实战复盘：结合创意模型（RL 缺高质量数据与高阶标注）与设计 Agent（过拟合大众 A/B 却致通用推理退化并逼走高阶用户）两大失败案例，揭示小众微调模型因低调度密度导致的 ~10 倍推理成本陷阱，并界定应用侧后训练成立的唯二条件（LLM/training/post-train, LLM/training/RL, Infra/serving）
 - [[Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯]] — 拆解 Google DeepMind 资深工程师 Philipp Schmid 切换至 Gemini 4 Neon（100 万窗口）后重构上下文工程的 5 项核心减法：全局规则缩至一屏硬底线、约束单次写入 JSON Schema 并移除 Few-shot、精简项目文档并将工作流迁入按需 Skill、UI/图表多模态输入与渲染自检，以及用 Handoff/Fork 替代中途自动压缩（AI-Agent/context-engineering, AI-Agent/coding, AI-Agent/prompt-engineering）
 - [[2026-11-27_A-memory-efficient-technique-to-train-large-models_1a21f0be136fb132]] — Daily Dose of DS 深入解析大模型训练中的激活值重计算（Activation Checkpointing）：基于层间前向局部依赖与反向权重更新依赖两大洞察，拆解网络分段划分、前向仅保留各分段首层激活值与反向按需局部重计算三步机制，量化阐述显存占用降至 $\sqrt{M}$ 与运行时间增加 15%–25% 的权衡（可藉增大 Batch Size 对冲），并给出基于 `checkpoint_sequential` 的分段重计算实现（LLM/training, Infra/gpu, DeepLearning）
-- [[2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132]] — Daily Dose of DS 深入解析 LLM 生成参数中的温度（Temperature）机制（`what-is-temperature-in-llms`）：对比传统分类确定性 $\arg\max$ 与 LLM 全词表 Softmax 随机采样（如首选 Token 概率 0.86 仍可能抽中其他词），阐明带温度系数 $T$ 的 Softmax 缩放如何将分布重塑为低温尖锐近似 `max`（贪婪确定性）或高温平坦近似均匀分布（高度随机乃至乱码），并揭示 `temperature=0` 下因多线程竞态条件导致非确定性输出的工程边界（LLM/inference, LLM/arch, DeepLearning）
+- [[2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132]] — Daily Dose of DS《What is Temperature in LLMs?》（原邮件分段标题 7 LLM generation parameters，与 `06-14` 完整 7 参数版互补）：对比传统分类确定性 $\arg\max$ 与 LLM 全词表 Softmax 随机采样（如首选 Token 概率 0.86 仍可能抽中其他词），阐明带温度系数 $T$ 的 Softmax 缩放如何将分布重塑为低温尖锐近似 `max`（贪婪确定性）或高温平坦近似均匀分布（高度随机乃至乱码），并揭示 `temperature=0` 下因多线程竞态条件导致非确定性输出的工程边界（LLM/inference, LLM/arch, DeepLearning）
 - [[2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132]] — Daily Dose of DS 演示如何利用智能体测试智能体（Testing Agents using Agents）：基于 CrewAI（构建 Travel Planner 被测智能体）、LangWatch Scenario（框架无关的仿真评测管线）与 PyTest（`uv run pytest`），通过被测 Agent、User Simulator Agent 与 Judge Agent 三角色多轮交互仿真，精准暴露被测 Agent 未主动追问隐式约束（如目的地距离 <4 小时）的逻辑漏洞（AI-Agent/coding, AI-Agent/multi-agent, Skill/python）
 - [[2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3]] — Daily Dose of DS 系统拆解大语言模型（LLM）强化学习后训练中的 16 种策略优化方法（REINFORCE、PPO、RLOO、REINFORCE++、GRPO、Dr. GRPO、DAPO、GSPO、CISPO、SAPO、ReMax、OPO、GMPO、LitePPO、VAPO、VinePPO）：围绕基线对比（Baseline）、优势归一化范围（Group vs Batch）、重要性采样比率截断/门控/聚合（序列级 GSPO、权重停梯度 CISPO、平滑门控 SAPO、几何均值 GMPO）以及长推理轨迹中间步骤信用分配（Critic 增强 VAPO vs 树状续写采样 VinePPO）四大核心维度对比其机制与算力权衡（LLM/training/RL, LLM/training/post-train）
 - [[2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600]] — Daily Dose of DS 深入解析大模型推理中的 KV Cache 感知负载均衡（KV Cache-Aware Load Balancing）：揭示单纯按请求数分发的传统负载均衡为何错失前缀缓存复用，详解块级上下文哈希链匹配、热点副本排队拥塞与 Prefill 节省的代价评分模型（如 NVIDIA Dynamo），以及 SGLang v0.4 近似缓存视图将命中率从 20% 提至 75%、吞吐量提升 1.9 倍的基准实证（Infra/serving, LLM/inference）
-- [[2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740]] — Daily Dose of DS 深度解析智能体循环工程（Loop Engineering）：从底层通用 while 工具调用循环出发，系统拆解工程重心向 Prompt/Context/Harness/Loop 四层外扩的演进，详细剖析终局自评偏误与四重硬制动器、Context Rot 与 Doom Loop 螺旋、循环内工具设计三原则（少而精/写幂等/自诊断报错）及 Maker-Checker 评估分离架构（AI-Agent/coding, AI-Agent/context-engineering, AI-Agent/tool-calling）
-- [[2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740]] — Daily Dose of DS 深入解析现代 GPU 架构与大模型推理性能瓶颈：从算术廉价而搬运昂贵的底层硬件不对称性出发，系统拆解 SIMT 架构、32 线程 Warp 锁步执行、分支发散与单周期零成本延迟掩盖机制，详解四级存储阶梯与 SM 物理拓扑，基于算力强度与 Roofline 模型（H100 295 vs H200 206 ops/byte）量化推导 70B 模型 Decode 阶段 1 op/byte（~24 tok/s）的带宽上限，并将批处理、算子融合、FlashAttention、量化与合并访存统一归纳为算存比优化法则（Infra/gpu, Infra/serving, LLM/inference）
 - [[2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85]] — Daily Dose of DS 对比自回归（Autoregressive）LLM 与扩散（Diffusion）LLM 的生成机制：拆解因果注意力逐 Token 串行解码与 KV Cache 复用，剖析掩码扩散（Masked Diffusion）基于双向注意力的并行多位置去噪、置信度采样、Block Diffusion 分块缓存复用机制及解码步数与端到端延迟的工程权衡（LLM/arch, LLM/inference）
 - [[腾讯开源 LoopForge]] — 腾讯轻量云团队开源云端自进化研发平台 LoopForge：集 7×24 小时云端隔离工作区、共享会话与 Main Bot、无工具独立审查模型三挡权限代批、五层解耦 SOP 流水线与主副驾接管、定时与 Issue 全链路无人值守自动化及工程级 RSI 内外双环于一体，服务内部 20+ 业务、单月自动交付 200+ 需求与单据（AI-Agent/coding, AI-Agent/multi-agent, RSI）
 - [[How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models]] — Meta 工程团队利用 AI Agents 规模化推进广告排序模型技术迁移扩散（Technique Propagation）：通过 Discovery、Generalization（模板/定制双路径）与 Adoption（auto-research loop 微调与全局 GPU 算力调度）三阶段协同及分阶段评测护栏，实现超 60% 迁移由 Agent 驱动、3 倍工程提效与中位 4 倍训练算力缩减（Recommendation, AI-Agent/multi-agent, Infra/training）
@@ -89,7 +87,7 @@
 - [[Loop Engineering 详解：从管理执行到设计自收敛的循环]] — 深度剖析 Loop Engineering 从一阶 AI Manager 到二阶 Senior Manager 的范式升维：将 evaluation harness、observability、SOP、maker/checker 与 data flywheel 固化为系统组件，并阐明边界约束优于 TDD 路径约束以及任务自动发现的发散性局限（AI-Agent/coding, AI-Agent/context-engineering, AI-Agent/tool-calling）
 - [[再见RAG！AI知识库还得是SAG，又快又准～]] — 介绍开源检索架构 SAG（基于查询时动态超边的 SQL 检索增强生成）：将文档提炼为事项卡片与实体存入 SQL 数据库，查询时利用 SQL JOIN 动态激活局部多跳关联网，实现高召回率多跳推理、极低维护成本与确定性排障调优（RAG/retrieval, RAG/query, RAG/chunking）
 
-- [[How_a_GPU_Actually_Works]] — 深入剖析现代 GPU 底层硬件架构（SIMT、Warp 调度、多级存储阶梯）与算力强度/Roofline 性能模型，揭示 LLM 自回归生成受限于内存带宽的根本原因，并将批处理、算子融合、SRAM 分块及量化等优化统一归纳为算存比移动法则（Infra/gpu, Infra/gpu, Infra/serving, LLM/inference）
+- [[How_a_GPU_Actually_Works]] — 从算术廉价而搬运昂贵的底层硬件不对称性出发，深入剖析现代 GPU 的 SIMT/Warp 零成本延迟掩盖、四级存储阶梯与 SM 物理拓扑、算力强度/Roofline 性能模型（H100 295 vs H200 206 ops/byte），量化推导 70B 模型 Decode 阶段 1 op/byte（~24 tok/s）的带宽瓶颈，并将批处理、算子融合、SRAM 分块、量化与合并访存统一归纳为算存比优化法则（Infra/gpu, Infra/serving, LLM/inference）
 - [[KV_Cache_Engineering_for_LLM_Serving]] — 系统性解构 LLM 推理生产中管理与压缩 KV Cache 的 12 项工程技术，涵盖模型架构共享、局部与稀疏截断、潜空间压缩、固定状态替换、数值量化、块分页、前缀复用与跨层卸载，并建立按削减目标分类的选型决策框架（LLM/inference, Infra/serving, LLM/arch/attention）
 
 - [[A_guide_to_the_anatomy_of_effective_commerce_agents]] — Anthropic 官方电商智能体系统工程指南：深入剖析单模型 Skills 架构、Presentation Tools、Prompt Caching 与端到端/感知延迟优化，以及 Harness 硬件安全控制与快照评测实践（AI-Agent/tool-calling, AI-Agent/context-engineering, AI-Agent/UI）
@@ -308,7 +306,6 @@
 - [[2025-04-23_11-Types-of-Variables-in-a-Dataset_196640]] — 介绍了数据集中常见的 11 种变量类型及其定义与应用场景，包括自变量、因变量、混杂变量、控制变量、潜变量、交互变量、平稳/非平稳变量、滞后变量和泄露变量。（data-science, statistics, variable-types）
 - [[2025-05-07_Memory-Pinning-to-accelerate-model-training_196ac3]] — 介绍了在 PyTorch 中使用固定内存（Memory Pinning）技术来加速 CPU-GPU 数据传输的原理和配置方法，通过 pin_memory=True 和 non_blocking=True 实现 CPU 和 GPU 的异步并行工作。（deep-learning, pytorch, performance-optimization, memory-management）
 - [[2025-05-29_5-chunking-strategies-for-RAG_1971dc]] — 本文介绍了在构建 RAG 系统时常用的五种文本切分（chunking）策略，包括固定大小切分、语义切分、递归切分、基于文档结构的切分以及基于 LLM 的切分，并对比了各自的优缺点和适用场景。（RAG, chunking, textsplitting）
-- [[2025-06-27_15-techniques-to-optimize-neural-network-training_197b30]] — 本文总结了15种神经网络训练优化技术，包括使用高效优化器、最大化Batch Size、贝叶斯超参搜索、混合精度训练、He/Xavier初始化、多GPU并行训练、大模型专用库、 activation checkpointing（激活值重计算）、在GPU上进行数据归一化、梯度累积以及DataLoader优化（max_workers和pin_memory）等。（deeplearning, neuralnetwork, optimization, training）
 - [[2025-06-30_4-strategies-for-multi-GPU-training_197c27]] — 介绍多 GPU 模型训练的四种核心并行化策略：模型并行、张量并行、数据并行和流水线并行，并说明其优势与局限。（LLM/training, GPU/parallelism）
 - [[2025-07-01_Accelerate-tSNE-with-GPU_197c7a]] — 讨论 t-SNE 降维算法在处理大规模数据集时的二次方复杂度瓶颈，并介绍 GPU 加送库 tSNE-CUDA 带来的巨大性能提升（达 700x 速度）及仅支持 2D 投影的限制。（ML/dimension-reduction, GPU/acceleration, t-SNE）
 - [[2025-07-01_Full-global-attention-vs-alternating-attention_197c7a]] — 介绍了 ModernBERT 如何通过交替注意力（Alternating Attention，每三层全局注意力，其余层 128 tokens 的滑动窗口局部注意力）来打破传统 BERT 全局注意力二次方复杂度瓶颈，提升内存效率与长序列处理能力。（modernbert, attentionmechanism, deeplearning）
@@ -354,7 +351,7 @@
 - [[2026-06-08_An-intuitive-guide-to-non-linearity-of-ReLU_19ea91]] — 解析神经网络中 ReLU 激活函数如何通过分段线性插值拟合任意非线性函数，以及多神经元联合的光滑非线性感知本质。
 - [[2026-06-14_7-LLM-generation-parameters_19ec7f]] — 解构控制大语言模型（LLM）文本生成的 7 个核心解码参数的工作原理、数学逻辑与应用场景。
 - [[2026-06-18_Visual-guide-to-Bi-encoders,-Cross-encoders-&-ColBERT_19edcc]] — 介绍双编码器、交叉编码器与 ColBERT 架构在成对句子评分系统中的工作机制、优劣势，并阐明延迟交互（Late Interaction）平衡检索吞吐与精准度。（sentencesimilarity, biencoder, crossencoder, colbert, nlp）
-- [[2026-06-24_Loop-engineering,-clearly-explained!_19ef72]] — 探讨智能体底层的 Tool Call 循环，并拆解 Done 终局判定偏误、上下文腐烂与末日死循环、循环下工具设计的特殊性以及 Maker-Checker 机制等四大痛点。（AIAgents, loop-engineering, context-rot, maker-checker）
+- [[2026-06-24_Loop-engineering,-clearly-explained!_19ef72]] — Daily Dose of DS 深度解析智能体循环工程（Loop Engineering）：从底层通用 while 工具调用循环出发，系统拆解 Prompt/Context/Harness/Loop 四层同心架构，详细剖析 Done 终局自评偏误与四重硬制动器、Context Rot 与 Doom Loop 螺旋、循环内工具设计三原则及 Maker-Checker 校验分离架构（AI-Agent/coding, AI-Agent/context-engineering, AI-Agent/multi-agent, AI-Agent/tool-calling）
 - [[2026-06-24_Recursive-language-models_19ef72]] — 介绍由MIT提出的递归语言模型（RLM，Recursive Language Models）架构，该架构通过在Python REPL环境中缓存上下文数据，并让模型使用工具进行Peek、Regex过滤和Partition分治，实现自上而下的递归子调用，从而有效解决Context Rot问题，保证超长文本性能不衰减。（AI-Agent/recursive-language-models, AI-Agent/context-engineering）
 - [[2026-06-25_6-components-of-context-engineering_19f00c]] — 探讨上下文工程（Context Engineering）的 6 个核心组件，包括提示词技术、查询增强、长期记忆、短期记忆、知识库检索以及工具与智能体，并指出上下文工程是决定AI应用质量的75%的关键部分。（AI-Agent/context-engineering）
 - [[2026-06-25_The-AI-engineering-master-stack-for-2026!_19f00c]] — 介绍了 2026 年 AI 工程师应掌握的 10 层技术栈全景，从底座模型表征到生产环境的 LLMOps 与安全，勾勒出从单点 Prompt 开发向复杂系统工程演进的宏观技术路径。（AI-Agent/Infra, LLMOps, AI-Engineering）
@@ -430,7 +427,7 @@
 - [[概念_Focal_Loss_焦点损失]] — 下调简单样本权重解决类别不平衡
 - [[概念_扩散模型]] — 前向加噪 + 反向去噪生成；DDPM 开创
 - [[概念_Latent_Diffusion_潜空间扩散模型]] — 先 AutoEncoder 压缩到 latent 再训扩散模型
-- [[概念_OCR数据增强]] — OCR 形态学/噪声/变换 + OneOf 组合
+- [[概念_Data_Augmentation_数据增强|数据增强]] — 样本变换与标注一致性，含目标检测、Mixup、手写 OCR 和文本难样本案例
 - torchvision图像增强 — torchvision.transforms 增强 API 清单
 - [[概念_自注意力复杂度]] — 自注意力 O(N²d)/O(N²)，瓶颈在内存 I/O
 - [[概念_FlashAttention_快速注意力]] — I/O 感知精确注意力，分块 + 在线 Softmax
@@ -453,7 +450,6 @@
 - [[概念_连续批处理]] — 动态批处理，短请求完成即释放、新请求随时加入
 - 通信计算重叠 — 用 GPU stream 令计算与通信时间上重叠
 - [[概念_Label_Smoothing_标签平滑]] — 软化硬标签缓解过度自信（medium）
-- [[概念_Mixup训练]] — Beta 分布插值混合样本图像与标签（medium）
 - [[概念_学习率调度]] — ReduceLROnPlateau/Cosine/MultiStep/Warmup 调度器
 - [[概念_RL环境]] — Agent 学习的虚拟世界：状态/任务/奖励三要素
 - [[概念_RLaaS_强化学习即服务]] — 强化学习即服务，Palantir 式企业深度定制

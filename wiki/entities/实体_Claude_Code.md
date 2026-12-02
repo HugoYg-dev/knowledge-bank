@@ -35,7 +35,8 @@ sources:
 - "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
 - "wiki/sources/腾讯开源 LoopForge.md"
 - "wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md"
-updated: "2026-10-25"
+- "wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md"
+updated: "2026-12-02"
 ---
 # 实体：Claude Code
 

@@ -169,10 +169,10 @@
         {
           "file": "2025-06-27_15-techniques-to-optimize-neural-network-training_197b30.md",
           "id": "197b30868d3ba958:2025-06-27_15-techniques-to-optimize-neural-network-training_197b30.md",
-          "reason": null,
+          "reason": "superseded_by:2026-03-04_16-techniques-to-optimize-neural-network-training_19cba7.md",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2025-06-27_15-techniques-to-optimize-neural-network-training_197b30.md",
-          "status": "ingested",
+          "status": "rejected",
           "title": "15 techniques to optimize neural network training"
         }
       ],
@@ -182,7 +182,7 @@
       "id": "197b30868d3ba958",
       "last_error": null,
       "last_seen_at": "2026-12-02T01:00:08+00:00",
-      "lifecycle": "ingested",
+      "lifecycle": "ignored",
       "reason": null,
       "remote_starred": true,
       "routing": "parsed",
@@ -2458,10 +2458,10 @@
           "content_tier": "web_canonical",
           "file": "2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md",
           "id": "1a1f126f95e39740:2",
-          "reason": null,
+          "reason": "duplicate_merged_into:How a GPU Actually Works.md",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md",
-          "status": "ingested",
+          "status": "rejected",
           "title": " GPU architecture, clearly explained "
         },
         {
@@ -2469,10 +2469,10 @@
           "content_tier": "web_canonical",
           "file": "2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md",
           "id": "1a1f126f95e39740:3",
-          "reason": null,
+          "reason": "duplicate_merged_into:2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md",
-          "status": "ingested",
+          "status": "rejected",
           "title": " The four types of agent loops "
         }
       ],
@@ -2482,7 +2482,7 @@
       "id": "1a1f126f95e39740",
       "last_error": null,
       "last_seen_at": "2026-12-02T01:00:08+00:00",
-      "lifecycle": "ingested",
+      "lifecycle": "ignored",
       "reason": null,
       "remote_starred": true,
       "routing": "parsed",
@@ -2621,5 +2621,5 @@
   },
   "last_sync_at": "2026-12-02T01:00:08+00:00",
   "schema_version": 2,
-  "updated_at": "2026-12-02T01:00:08+00:00"
+  "updated_at": "2026-12-02T11:12:56+00:00"
 }

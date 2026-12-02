@@ -12,7 +12,8 @@ sources:
 - wiki/sources/手把手教你实现稀疏MoE语言模型.md
 - wiki/sources/从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路  美团 · 技术团队.md
 - "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
-updated: '2026-10-26'
+- "wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md"
+updated: '2026-12-02'
 ---
 
 # 实体：Andrej Karpathy

@@ -9,7 +9,6 @@ sources:
 - wiki/sources/入局AI_Infra系统设计与挑战.md
 - wiki/sources/大模型显存计算公式与优化.md
 - wiki/sources/How_a_GPU_Actually_Works.md
-- wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
 - wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
 - wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md
 updated: '2026-12-02'
@@ -30,7 +29,6 @@ updated: '2026-12-02'
 
 - [[sources/大模型显存计算公式与优化]]（来源）
 - [[sources/How_a_GPU_Actually_Works]]（来源）
-- [[wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md]]（来源）
 - [[wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md]]（来源）
 - [[concepts/概念_AI硬件加速芯片架构|概念_AI硬件加速芯片架构]]
 - [[concepts/概念_Roofline模型与算力强度|概念_Roofline模型与算力强度]]

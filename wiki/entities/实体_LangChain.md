@@ -32,7 +32,8 @@ sources:
 - wiki/sources/向量数据库原理与应用全解析.md
 - wiki/sources/浅谈上下文工程_Claude_Code_Manus_Kiro.md
 - "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
-updated: '2026-07-01'
+- "wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md"
+updated: '2026-12-02'
 ---
 > [!note] 说明
 > 注：全文围绕 LangChain 用法展开但未系统介绍框架本身，故标 medium。

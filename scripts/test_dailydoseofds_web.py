@@ -158,11 +158,13 @@ class TestDailydoseofdsSlugAndUrl(unittest.TestCase):
         self.assertEqual(dailydoseofds.decode_tracking_url(original), original)
 
     def test_is_public_article_url(self) -> None:
-        """测试 URL 筛选规则：仅匹配 /p/{article-title}/ 格式为公开文章，非 /p/ 为付费 course 或非文章。"""
+        """识别官方站点的文章及指南路径。"""
         # 公开文章格式 -> True
         self.assertTrue(dailydoseofds.is_public_article_url("https://www.dailydoseofds.com/p/how-a-gpu-actually-works/"))
         self.assertTrue(dailydoseofds.is_public_article_url("https://www.dailydoseofds.com/p/kv-cache-engineering-for-llm-serving"))
         self.assertTrue(dailydoseofds.is_public_article_url("http://daily-dose-of-data-science-1.ghost.io/p/continuous-batching-in-llms/"))
+        self.assertTrue(dailydoseofds.is_public_article_url("https://dailydoseofds.com/guides/continuous-batching-in-llms/"))
+        self.assertFalse(dailydoseofds.is_public_article_url("https://other.ghost.io/guides/continuous-batching-in-llms/"))
 
         # 非 /p/ 的付费 Course 或非公开页面 -> False
         self.assertFalse(dailydoseofds.is_public_article_url("https://www.dailydoseofds.com/ai-agents-with-langgraph-course-part-1-with-implementation/"))
@@ -386,8 +388,9 @@ class TestGhostApiClientMock(unittest.TestCase):
 
         with patch("urllib.request.urlopen", return_value=mock_response) as mock_urlopen:
             # 输入带有容易引发 NQL 报错的字符
-            post = dailydoseofds.search_ghost_post_by_title("Attention: All You Need [Deep Dive] + v2.0")
+            post = dailydoseofds.search_ghost_post_by_title("Attention: All You Need [Deep Dive]")
             self.assertIsNotNone(post)
+            self.assertIsNone(dailydoseofds.search_ghost_post_by_title("Attention: All You Need [Deep Dive] + v2.0"))
 
             call_arg = mock_urlopen.call_args[0][0]
             request_url = call_arg.full_url if isinstance(call_arg, urllib.request.Request) else str(call_arg)
@@ -470,6 +473,59 @@ class TestJinaReaderFallback(unittest.TestCase):
 
 class TestFetchCanonicalArticleChain(unittest.TestCase):
     """测试官网长文探测决议链与逐级降级机制。"""
+
+    def test_section_links_cannot_replace_another_article(self) -> None:
+        base = "https://www.dailydoseofds.com/p/"
+        cases = [
+            ("GPU architecture, clearly explained", "How a GPU Actually Works", True, True),
+            ("The four types of agent loops", "Loop Engineering, Clearly Explained", True, False),
+            ("7 LLM generation parameters", "What is Temperature in LLMs?", False, False),
+        ]
+        for title, linked_title, in_heading, expected_web in cases:
+            with self.subTest(title=title):
+                slug = dailydoseofds.slugify(linked_title)
+                url = f"{base}{slug}/"
+                link = f'<a href="{url}">{title}</a>'
+                heading = link if in_heading else title
+                html = f"<h2>{heading}</h2><p>Original newsletter text. {link}</p>"
+                raw = base64.urlsafe_b64encode(("Content-Type: text/html\n\n" + html).encode()).decode()
+                post = {"title": linked_title, "slug": slug, "url": url, "html": "<p>Full web text.</p>"}
+                reader = {"title": linked_title, "canonical_url": url, "body": "Full web text."}
+                with (
+                    patch.object(dailydoseofds, "fetch_ghost_post_by_slug", return_value=post),
+                    patch.object(dailydoseofds, "search_ghost_post_by_title", return_value=post),
+                    patch.object(dailydoseofds, "fetch_jina_reader_post", return_value=reader),
+                ):
+                    _, [original] = dailydoseofds.parse("id", {"raw": raw})
+                    _, [article] = dailydoseofds.parse("id", {"raw": raw}, fetch_web=True)
+                if expected_web:
+                    self.assertEqual(article["canonical_url"], url)
+                    self.assertEqual(article["body"], "Full web text.")
+                else:
+                    self.assertEqual(article, original)
+
+    def test_guide_access_and_path_in_both_channels(self) -> None:
+        title = "Continuous batching in LLMs"
+        slug = dailydoseofds.slugify(title)
+        url = f"https://www.dailydoseofds.com/guides/{slug}/"
+        for channel in ("ghost", "jina", "auto"):
+            for visibility in ("public", "members", None):
+                with self.subTest(channel=channel, visibility=visibility):
+                    post = {"title": title, "slug": slug, "url": url, "visibility": visibility, "html": "<p>Guide</p>"}
+                    with (
+                        patch.object(dailydoseofds, "fetch_ghost_post_by_slug", return_value=post),
+                        patch.object(dailydoseofds, "search_ghost_post_by_title", return_value=None),
+                        patch.object(dailydoseofds, "fetch_jina_reader_post",
+                                     return_value={"title": title, "canonical_url": url, "body": "Guide"}) as reader,
+                    ):
+                        article = dailydoseofds.fetch_canonical_article(title, [url + "?ref=email"], channel=channel)
+                    if visibility == "public":
+                        self.assertEqual(article["canonical_url"], url)
+                        if channel == "jina":
+                            reader.assert_called_once_with(url, timeout=10.0)
+                    else:
+                        self.assertIsNone(article)
+                        reader.assert_not_called()
 
     def test_ghost_api_slug_hit(self) -> None:
         fake_post = {
