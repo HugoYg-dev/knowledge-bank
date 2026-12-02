@@ -15,6 +15,7 @@ sources:
 - wiki/sources/强化学习入门指南_RLHF到GRPO.md
 - wiki/sources/淘宝直播数字人_LLM文案生成技术.md
 - wiki/sources/腾讯混元TurboS技术报告.md
+- "wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md"
 updated: '2026-06-29'
 ---
 # 实体：DeepSeek-R1

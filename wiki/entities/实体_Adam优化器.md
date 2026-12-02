@@ -5,6 +5,7 @@ tags:
 summary: 深度学习中常用的自适应梯度下降优化器，兼顾 Momentum 与 RMSProp 优点。
 sources:
 - wiki/sources/梯度下降优化器可视化解释.md
+- "wiki/sources/2026-11-02_12-optimizers-for-training-neural-networks_1a19e2c67284daff.md"
 updated: '2026-07-01'
 ---
 

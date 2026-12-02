@@ -12,6 +12,8 @@ sources:
 - wiki/sources/一篇95页最新80种Deep Research系统全面综述.md
 - wiki/sources/关于Nano_Banana的一些浅思.md
 - wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md
+- "wiki/sources/RSI，先会verify的模型先享受.md"
+- "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
 updated: '2026-11-30'
 ---
 

@@ -13,6 +13,11 @@ sources:
   - "wiki/sources/A_guide_to_the_anatomy_of_effective_commerce_agents.md"
   - "wiki/sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现.md"
   - "wiki/sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md"
+  - "wiki/sources/2026-08-25_5-context-compaction-strategies-for-LLM-agents_1a03a9b5c46e28a5.md"
+  - "wiki/sources/2026-08-27_KV-vs-Prefix-vs-Prompt-vs-Semantic-Caching_1a044d0b132124de.md"
+  - "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
+  - "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
+  - "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
 updated: "2026-12-02"
 ---
 # 实体：Anthropic

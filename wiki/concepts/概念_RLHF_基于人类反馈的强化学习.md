@@ -5,6 +5,7 @@ tags:
 summary: RLHF（Reinforcement Learning from Human Feedback）是 OpenAI 使 ChatGPT 等模型与人类偏好对齐的核心技术框架。
 sources:
 - wiki/sources/强化学习入门指南_RLHF到GRPO.md
+- "wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md"
 updated: '2026-09-21'
 aliases:
 - RLHF

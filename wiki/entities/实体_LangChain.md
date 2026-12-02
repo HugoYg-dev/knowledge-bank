@@ -31,6 +31,7 @@ sources:
 - wiki/sources/也许当前最好的上下文工程讲解_LangChain联合Manus.md
 - wiki/sources/向量数据库原理与应用全解析.md
 - wiki/sources/浅谈上下文工程_Claude_Code_Manus_Kiro.md
+- "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
 updated: '2026-07-01'
 ---
 > [!note] 说明

@@ -8,6 +8,7 @@ summary: "Roofline 模型是量化评估硬件算力峰值与内存带宽瓶颈�
 sources:
   - wiki/sources/How_a_GPU_Actually_Works.md
   - wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+  - "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
 updated: "2026-11-29"
 aliases:
   - Roofline Model

@@ -8,6 +8,7 @@ sources:
 - wiki/sources/Claude_Agent_Skills_从第一性原理深入剖析.md
 - wiki/sources/MCP遇上代码执行.md
 - wiki/sources/从第一性原理深度拆解_Claude_Agent_Skill_宝玉.md
+- "wiki/sources/2026-08-31_WebMCP-by-Google,-clearly-explained!_1a0580f9aa7f67f1.md"
 updated: '2026-06-29'
 ---
 

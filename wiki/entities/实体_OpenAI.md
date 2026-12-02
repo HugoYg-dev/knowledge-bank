@@ -25,6 +25,9 @@ sources:
 - wiki/sources/强化学习入门指南_RLHF到GRPO.md
 - wiki/sources/翁荔_LLM外在幻觉_原因检测抵抗.md
 - wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md
+- "wiki/sources/AI 搜索是怎么做出来的.md"
+- "wiki/sources/ms-swift倾情奉献_决策模型从原理到上手定制.md"
+- "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
 updated: '2026-10-25'
 ---
 # 实体_OpenAI

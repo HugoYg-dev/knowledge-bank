@@ -6,6 +6,7 @@ summary: 不直接生成图片，而是让 LLM 输出 HTML + CSS（必要时 + J
 sources:
 - wiki/sources/Gemini的PPT生成技巧与模板提示词.md
 - wiki/sources/一套提示词实现封面自由.md
+- "wiki/sources/告别 AI Demo 页面：构建支持淘内货品运营、可C端投放的会场 Agent Harness.md"
 updated: '2026-07-06'
 ---
 

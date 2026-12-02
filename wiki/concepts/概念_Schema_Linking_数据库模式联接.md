@@ -7,6 +7,7 @@ summary: Schema Linking（Schema 联接）是 NL2SQL 流程中的关键预处理
 sources:
 - wiki/sources/企业落地NL2SQL_AI-ready_data与小模型.md
 - wiki/sources/优图RAG技术详解.md
+- "wiki/sources/谈一谈最近对于Data Agent的学习.md"
 updated: '2026-09-21'
 aliases:
 - Schema Linking

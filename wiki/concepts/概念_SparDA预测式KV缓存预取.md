@@ -7,6 +7,7 @@ summary: NVIDIA 与 MIT 提出的 SparDA 架构，通过引入 Forecast（第四
   CPU offload 的计算与传输重叠，并利用分组选择器跳过 Softmax，显著提升长文本推理的解码速度和吞吐量。
 sources:
 - wiki/sources/2026-07-14_NVIDIA-researchers-built-a-new-transformer-variant_19f617.md
+- "wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md"
 updated: '2026-08-04'
 ---
 

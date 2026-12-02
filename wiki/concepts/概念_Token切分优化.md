@@ -6,6 +6,7 @@ tags:
 summary: 在递归字符切分基础上，将长度计算从字符个数改为 token 个数，使切分结果与语言模型实际处理方式对齐。
 sources:
 - wiki/sources/RAG文本切分_token优化.md
+- "wiki/sources/这是一篇把Token讲明白的科普级综述.md"
 updated: '2026-12-02'
 ---
 

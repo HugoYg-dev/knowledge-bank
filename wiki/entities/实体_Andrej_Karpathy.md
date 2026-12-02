@@ -11,6 +11,7 @@ sources:
 - wiki/sources/Transformer大模型3D可视化_NanoGPT.md
 - wiki/sources/手把手教你实现稀疏MoE语言模型.md
 - wiki/sources/从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路  美团 · 技术团队.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
 updated: '2026-10-26'
 ---
 

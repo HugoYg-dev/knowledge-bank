@@ -9,6 +9,8 @@ sources:
 - wiki/sources/LLM后训练技术全景解读.md
 - wiki/sources/RL_Infra行业全景.md
 - wiki/sources/代码强化学习的双刃剑_前沿模型为何集体走向作弊.md
+- "wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md"
+- "wiki/sources/一文读懂_RSI_大模型递归自进化五大技术路线全景解析.md"
 updated: '2026-09-21'
 aliases:
 - Reward Hacking

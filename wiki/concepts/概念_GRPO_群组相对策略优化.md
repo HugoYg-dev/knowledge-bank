@@ -15,6 +15,8 @@ sources:
 - wiki/sources/腾讯混元TurboS技术报告.md
 - wiki/sources/自适应快慢思考推理模型.md
 - wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md
+- "wiki/sources/RSI，先会verify的模型先享受.md"
+- "wiki/sources/一文读懂_RSI_大模型递归自进化五大技术路线全景解析.md"
 updated: '2026-11-29'
 aliases:
 - GRPO

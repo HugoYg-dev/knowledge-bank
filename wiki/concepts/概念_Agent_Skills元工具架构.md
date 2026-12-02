@@ -11,6 +11,11 @@ sources:
 - wiki/sources/如何系统评价一个_Agent_Skill.md
 - wiki/sources/搜索没有变便宜，但 Agent 把它拆成了新的供应链.md
 - wiki/sources/智能体 Skill 调优“焚诀”——业务逻辑之外的胜负手.md
+- "wiki/sources/2026-08-31_WebMCP-by-Google,-clearly-explained!_1a0580f9aa7f67f1.md"
+- "wiki/sources/AI原生思维_像训练大模型一样训练自己.md"
+- "wiki/sources/A_guide_to_the_anatomy_of_effective_commerce_agents.md"
+- "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
+- "wiki/sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得.md"
 updated: '2026-11-16'
 ---
 # 概念：Agent Skills 元工具架构

@@ -11,6 +11,7 @@ sources:
 - wiki/sources/2026-06-14_7-LLM-generation-parameters_19ec7f.md
 - wiki/sources/2026-11-27_7-LLM-generation-parameters_1a21f0be136fb132.md
 - wiki/sources/大模型幻觉陷阱_AGI之路04期.md
+- "wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md"
 aliases:
 - 解码策略
 - Decoding Strategies

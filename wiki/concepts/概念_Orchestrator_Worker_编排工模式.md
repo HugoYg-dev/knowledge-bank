@@ -7,6 +7,8 @@ sources:
 - wiki/sources/Anthropic再发Agent神文_像人类工程师一样思考解决长程任务难题.md
 - wiki/sources/Anthropic多智能体研究系统构建.md
 - wiki/sources/OpenAI_构建AI智能体实用指南.md
+- "wiki/sources/从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路  美团 · 技术团队.md"
+- "wiki/sources/告别 AI Demo 页面：构建支持淘内货品运营、可C端投放的会场 Agent Harness.md"
 updated: '2026-09-21'
 aliases:
 - orchestrator-worker

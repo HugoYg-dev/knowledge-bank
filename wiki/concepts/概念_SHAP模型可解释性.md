@@ -2,7 +2,7 @@
 type: "concept"
 tags: ["Skill/data-analysis", "Skill/python"]
 summary: "基于 Shapley Additive exPlanations 理论的模型解释方法，通过计算各特征对单个样本及全样本预测结果的归因贡献度（SHAP Value），打通复杂机器学习模型的可视化分析。"
-sources: ["wiki/sources/XGBoost_SHAP一键生成10张出版级模型解释图.md"]
+sources: ["wiki/sources/XGBoost_SHAP一键生成10张出版级模型解释图.md", "wiki/sources/2026-07-03_11-most-important-plots-in-DSML_19f29f.md"]
 updated: "2026-07-22"
 ---
 

@@ -2,7 +2,7 @@
 type: "entity"
 tags: ["LLM/inference", "AI-Agent/tool-calling", "LLM/training/RL"]
 summary: "Convai Innovations 开源的 421M 非自回归 System 1 决策模型，采用 ModernBERT 与 RLCD 算法，以 33ms 延迟输出经过严格校准的决策概率与置信度。"
-sources: ["wiki/sources/Laya开源_421M参数33毫秒System1决策.md"]
+sources: ["wiki/sources/Laya开源_421M参数33毫秒System1决策.md", "wiki/sources/2026-09-22_Build-your-own-Jev-(100%-local)_1a0ca86e233289fe.md", "wiki/sources/一文拆解Jev架构_一个判断模型是怎么被拼出来的.md"]
 updated: "2026-09-22"
 ---
 

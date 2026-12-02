@@ -8,6 +8,8 @@ sources:
 - wiki/sources/DeepSeek_MLA矩阵吸收原理.md
 - wiki/sources/MiniMax_vs_Kimi_注意力路线之争.md
 - wiki/sources/从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较.md
+- "wiki/sources/DeepSeek开源FlashMLA从原理到代码详解.md"
+- "wiki/sources/从代码角度彻底理解DeepSeek_MLA算法.md"
 updated: '2026-06-29'
 ---
 

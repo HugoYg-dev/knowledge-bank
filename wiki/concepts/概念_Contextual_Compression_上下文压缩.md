@@ -8,6 +8,7 @@ sources:
 - wiki/sources/RAG_12痛点与解决方案.md
 - wiki/sources/RAG技巧与底层代码剖析.md
 - wiki/sources/RAG高级优化_检索后处理.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
 updated: '2026-09-21'
 aliases:
 - Contextual Compression

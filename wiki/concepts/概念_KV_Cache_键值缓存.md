@@ -31,6 +31,17 @@ sources:
 - wiki/sources/2026-11-17_Autoregressive-LLMs-vs.-diffusion-LLMs,-clearly-explained_1a1ebe3609f91a85.md
 - wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
 - wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
+- "wiki/sources/2026-08-13_Continuous-batching-in-LLMs_19ffcb7da4673b07.md"
+- "wiki/sources/2026-08-25_5-context-compaction-strategies-for-LLM-agents_1a03a9b5c46e28a5.md"
+- "wiki/sources/2026-08-31_Researchers-built-a-new-AI-inference-engine_1a0580f9aa7f67f1.md"
+- "wiki/sources/2026-09-12_4-speculative-decoding-variants_1a09737e364224e2.md"
+- "wiki/sources/AI 搜索是怎么做出来的.md"
+- "wiki/sources/DeepSeek开源FlashMLA从原理到代码详解.md"
+- "wiki/sources/Everyone is building LLM routers, we deprecated ours.md"
+- "wiki/sources/How_a_GPU_Actually_Works.md"
+- "wiki/sources/一文拆解Jev架构_一个判断模型是怎么被拼出来的.md"
+- "wiki/sources/从代码角度彻底理解DeepSeek_MLA算法.md"
+- "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
 updated: '2026-11-29'
 aliases:
 - KV Cache

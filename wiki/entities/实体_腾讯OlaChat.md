@@ -6,6 +6,7 @@ summary: "腾讯 PCG 大数据平台部研发的智能数据分析平台（ABI /
 sources:
 - wiki/sources/腾讯ABI工程架构探索与实践.md
 - wiki/sources/腾讯OlaChat_LLM智能数据分析平台实践.md
+- "wiki/sources/谈一谈最近对于Data Agent的学习.md"
 updated: '2026-11-12'
 ---
 

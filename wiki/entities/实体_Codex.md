@@ -11,6 +11,14 @@ sources:
 - wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md
 - wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md
 - wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md
+- "wiki/sources/AI 搜索是怎么做出来的.md"
+- "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
+- "wiki/sources/yetone 的魔法：magpie 是怎么让 AI 自己维护项目的.md"
+- "wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md"
+- "wiki/sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得.md"
+- "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
+- "wiki/sources/腾讯开源 LoopForge.md"
+- "wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md"
 updated: '2026-11-30'
 timeline:
 - field: "product_status"

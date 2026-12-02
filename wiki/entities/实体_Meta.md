@@ -8,6 +8,7 @@ sources:
   - "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
   - "wiki/sources/2026-03-24_RAG-vs-MetaAI's-REFRAG_19d21b.md"
   - "wiki/sources/How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models.md"
+  - "wiki/sources/深度讨论Personal_Agent_最互联网的AI命题.md"
 updated: "2026-11-24"
 ---
 

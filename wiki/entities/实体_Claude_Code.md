@@ -24,6 +24,17 @@ sources:
 - wiki/sources/阿里千问 zvec-grep：让代码搜索变成 AI Agent 基础设施.md
 - wiki/sources/Anthropic 重磅发布：AI Native 软件开发方法论.md
 - wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
+- "wiki/sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案.md"
+- "wiki/sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现.md"
+- "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
+- "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
+- "wiki/sources/yetone 的魔法：magpie 是怎么让 AI 自己维护项目的.md"
+- "wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md"
+- "wiki/sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得.md"
+- "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
+- "wiki/sources/腾讯开源 LoopForge.md"
+- "wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md"
 updated: "2026-10-25"
 ---
 # 实体：Claude Code

@@ -8,6 +8,7 @@ sources:
 - wiki/sources/HumanInTheLoop用MCP实现.md
 - wiki/sources/OpenAI_构建AI智能体实用指南.md
 - wiki/sources/腾讯ABI工程架构探索与实践.md
+- "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
 updated: '2026-09-21'
 aliases:
 - HITL MCP

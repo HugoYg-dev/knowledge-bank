@@ -8,6 +8,7 @@ summary: Google 推出的专业级 AI Coding Agent 与开发环境（CLI 工具 
 sources:
 - wiki/sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案.md
 - wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md
+- "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
 updated: '2026-11-30'
 ---
 

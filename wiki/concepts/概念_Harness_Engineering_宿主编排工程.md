@@ -21,6 +21,15 @@ sources:
 - wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md
 - wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md
 - wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
+- "wiki/sources/AI应用后训练纯幽默.md"
+- "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
+- "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
+- "wiki/sources/yetone 的魔法：magpie 是怎么让 AI 自己维护项目的.md"
+- "wiki/sources/一文读懂_RSI_大模型递归自进化五大技术路线全景解析.md"
+- "wiki/sources/从OpenClaw，怎么走到了Super Agent？.md"
+- "wiki/sources/新模型Jev_爆红一周_不生成文字只输出概率却被玩出了花.md"
+- "wiki/sources/腾讯开源 LoopForge.md"
+- "wiki/sources/这是一篇把RSI讲明白的科普级综述.md"
 updated: '2026-11-29'
 aliases:
 - Harness Engineering

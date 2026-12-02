@@ -7,6 +7,7 @@ summary: "SGLang 是由 LMSYS 团队开源的高性能大语言模型推理和�
 sources:
   - wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md
   - wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
+  - "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
 updated: "2026-11-29"
 ---
 

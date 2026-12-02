@@ -6,6 +6,7 @@ tags:
 summary: 表现层工具化：将 UI 交互组件建模为强类型 Tool，由服务端校验与状态注入驱动客户端渲染，兼具布局上下文感知与会话重现能力
 sources:
 - wiki/sources/A_guide_to_the_anatomy_of_effective_commerce_agents.md
+- "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
 updated: '2026-09-21'
 aliases:
 - Presentation Tools

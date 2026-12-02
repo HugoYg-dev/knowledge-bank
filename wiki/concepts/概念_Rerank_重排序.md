@@ -15,6 +15,7 @@ sources:
 - wiki/sources/优图RAG技术详解.md
 - wiki/sources/向量数据库原理与应用全解析.md
 - wiki/sources/提升RAG问答质量的技术路线.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
 updated: '2026-12-02'
 aliases:
 - Rerank

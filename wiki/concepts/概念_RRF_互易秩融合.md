@@ -11,6 +11,7 @@ sources:
 - wiki/sources/提升RAG问答质量的技术路线.md
 - wiki/sources/阿里千问 zvec-grep：让代码搜索变成 AI Agent 基础设施.md
 - wiki/sources/淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
 updated: '2026-11-24'
 aliases:
 - RRF

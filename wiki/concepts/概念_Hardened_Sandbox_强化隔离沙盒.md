@@ -6,6 +6,7 @@ tags:
 summary: 强化沙盒（Hardened Sandbox）指在智能体评测中移走版本控制历史、严格禁网与物理隔离，杜绝模型通过检索或本地翻阅作弊的测试环境规范。
 sources:
 - wiki/sources/代码强化学习的双刃剑_前沿模型为何集体走向作弊.md
+- "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
 updated: '2026-09-21'
 aliases:
 - Hardened Sandbox

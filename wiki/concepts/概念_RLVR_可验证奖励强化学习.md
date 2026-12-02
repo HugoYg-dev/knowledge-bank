@@ -10,6 +10,7 @@ sources:
 - wiki/sources/R1复现认知与误区.md
 - wiki/sources/RL_Infra行业全景.md
 - wiki/sources/强化学习入门指南_RLHF到GRPO.md
+- "wiki/sources/2026-11-26_16-policy-optimization-methods-for-LLM-training_1a21533ffb66ded3.md"
 updated: '2026-09-21'
 aliases:
 - RLVR

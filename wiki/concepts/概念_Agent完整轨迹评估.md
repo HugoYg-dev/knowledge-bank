@@ -8,6 +8,7 @@ sources:
 - wiki/sources/Dropbox基于DSPy优化Dash Chat评估与提示词.md
 - wiki/sources/如何系统评价一个_Agent_Skill.md
 - wiki/sources/2026-11-27_How-to-test-Agents-using-Agents_1a21f0be136fb132.md
+- "wiki/sources/Manus团队测模型一点微小的经验.md"
 updated: '2026-11-29'
 aliases:
 - Agent 完整轨迹评估

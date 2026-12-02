@@ -14,6 +14,11 @@ sources:
 - wiki/sources/智能体 Skill 调优“焚诀”——业务逻辑之外的胜负手.md
 - wiki/sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案.md
 - wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
+- "wiki/sources/2026-08-25_5-context-compaction-strategies-for-LLM-agents_1a03a9b5c46e28a5.md"
+- "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
+- "wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md"
+- "wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md"
+- "wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md"
 updated: '2026-11-29'
 aliases:
 - Context Rot

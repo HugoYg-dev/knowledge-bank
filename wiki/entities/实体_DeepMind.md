@@ -9,6 +9,8 @@ sources:
 - wiki/sources/GPT5通用验证器与RL探索.md
 - wiki/sources/推测解码Speculative_Decoding综述.md
 - wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md
+- "wiki/sources/RSI，先会verify的模型先享受.md"
+- "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
 updated: '2026-11-30'
 ---
 # 实体_DeepMind

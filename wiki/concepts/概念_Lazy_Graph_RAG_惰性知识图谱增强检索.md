@@ -5,6 +5,7 @@ tags:
 summary: Lazy Graph RAG 是微软研究人员提出的方法，核心思想是利用语义搜索来弥补知识图谱的不足，将知识图谱和语义搜索结合（二者并非互斥而是可共存）。
 sources:
 - wiki/sources/RAG系统设计_语义搜索与KG驱动选型.md
+- "wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md"
 updated: '2026-09-21'
 aliases:
 - Lazy Graph RAG

@@ -7,6 +7,7 @@ summary: '长文本重排序（Long-text Reorder / Lost in the Middle Reorder）
 sources:
 - wiki/sources/RAG_12痛点与解决方案.md
 - wiki/sources/RAG高级优化_检索后处理.md
+- "wiki/sources/Context Engineering 完整指南：为什么管理上下文比堆大窗口更重要.md"
 updated: '2026-09-21'
 aliases:
 - Long-text Reorder

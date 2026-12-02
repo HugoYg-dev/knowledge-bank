@@ -13,6 +13,7 @@ sources:
 - wiki/sources/从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较.md
 - wiki/sources/MTFM_美团统一推荐基座大模型在外卖多业务场景的落地实践.md
 - wiki/sources/2026-11-02_12-optimizers-for-training-neural-networks_1a19e2c67284daff.md
+- "wiki/sources/近6年的大模型架构，我挨个试了个遍.md"
 updated: '2026-11-04'
 ---
 

@@ -9,6 +9,8 @@ sources:
 - wiki/sources/深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子.md
 - wiki/sources/DeepSeek_Harness_插件生态解析.md
 - wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md
+- "wiki/sources/从OpenClaw，怎么走到了Super Agent？.md"
+- "wiki/sources/腾讯开源 LoopForge.md"
 updated: '2026-11-09'
 ---
 

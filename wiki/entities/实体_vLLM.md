@@ -18,6 +18,12 @@ sources:
 - wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md
 - wiki/sources/大模型推理引擎 vLLM 是什么？.md
 - wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md
+- "wiki/sources/2026-08-13_Continuous-batching-in-LLMs_19ffcb7da4673b07.md"
+- "wiki/sources/2026-08-27_KV-vs-Prefix-vs-Prompt-vs-Semantic-Caching_1a044d0b132124de.md"
+- "wiki/sources/2026-08-31_Researchers-built-a-new-AI-inference-engine_1a0580f9aa7f67f1.md"
+- "wiki/sources/2026-09-12_4-speculative-decoding-variants_1a09737e364224e2.md"
+- "wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md"
+- "wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md"
 updated: '2026-11-20'
 ---
 

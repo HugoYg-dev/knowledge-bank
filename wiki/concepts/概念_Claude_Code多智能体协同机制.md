@@ -9,6 +9,9 @@ summary: 拆解并对比 Claude Code 的三大协同原语（Subagents、Agent T
 sources:
 - wiki/sources/2026-06-01_Claude-Code-dynamic-workflows,-explained!_19e84f.md
 - wiki/sources/2026-07-31_Subagents-vs.-Agent-Teams_19fb9f.md
+- "wiki/sources/Anthropic 重磅发布：AI Native 软件开发方法论.md"
+- "wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md"
+- "wiki/sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得.md"
 updated: '2026-08-04'
 ---
 

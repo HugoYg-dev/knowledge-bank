@@ -7,6 +7,7 @@ sources:
 - wiki/sources/Claude Code与Obsidian飞书知识库搭建实践.md
 - wiki/sources/Karpathy推文引发的LLM_Wiki知识库搭建实践.md
 - wiki/sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md
+- "wiki/sources/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md"
 updated: '2026-12-02'
 aliases:
 - RAG vs LLM Wiki

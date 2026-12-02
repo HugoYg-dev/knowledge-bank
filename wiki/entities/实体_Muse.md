@@ -8,6 +8,7 @@ summary: "Meta 推出的 Personal Agent（个人智能体）旗舰产品，具�
 sources:
   - "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
   - "wiki/sources/深度讨论Personal_Agent_最互联网的AI命题.md"
+  - "wiki/sources/IDG腾讯红杉参投_和Today聊聊Personal_AI的新观察.md"
 updated: "2026-10-25"
 ---
 

@@ -15,6 +15,7 @@ sources:
 - wiki/sources/A_guide_to_the_anatomy_of_effective_commerce_agents.md
 - wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md
 - wiki/sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现.md
+- "wiki/sources/深度解析 Codex Harness 架构及其全新上下文压缩记忆体系的设计思路.md"
 updated: '2026-11-12'
 ---
 

@@ -10,6 +10,8 @@ sources:
 - wiki/sources/MCP遇上代码执行.md
 - wiki/sources/别再误会MCP了辟谣指南.md
 - wiki/sources/2026-08-31_WebMCP-by-Google,-clearly-explained!_1a0580f9aa7f67f1.md
+- "wiki/sources/AI 搜索是怎么做出来的.md"
+- "wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md"
 updated: '2026-12-02'
 ---
 

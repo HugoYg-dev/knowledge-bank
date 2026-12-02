@@ -22,6 +22,7 @@ sources:
   - "wiki/sources/一文拆解Jev架构_一个判断模型是怎么被拼出来的.md"
   - "wiki/sources/ms-swift倾情奉献_决策模型从原理到上手定制.md"
   - "wiki/sources/Piccolo：递归自我进化的决策模型.md"
+  - "wiki/sources/便宜的模型越来越多，怎么判断它能不能胜任我的 Agent 工作.md"
 updated: "2026-11-06"
 ---
 

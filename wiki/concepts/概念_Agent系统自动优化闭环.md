@@ -10,6 +10,7 @@ sources:
 - wiki/sources/2026-07-31_6-automatic-optimization-methods-for-LLM-systems_19fb9f.md
 - wiki/sources/2026-05-01_How-to-beat-GRPO-without-touching-model-weights_19de58.md
 - wiki/sources/How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models.md
+- "wiki/sources/一文读懂_RSI_大模型递归自进化五大技术路线全景解析.md"
 aliases:
 - GEPA
 - GEPA提示词进化算法

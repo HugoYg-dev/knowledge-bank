@@ -9,6 +9,9 @@ sources:
 - wiki/sources/跨模态知识联邦与统一语义推理RAG.md
 - wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md
 - wiki/sources/优图RAG技术详解.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
+- "wiki/sources/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md"
+- "wiki/sources/淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识.md"
 updated: '2026-12-02'
 aliases:
 - Graph RAG

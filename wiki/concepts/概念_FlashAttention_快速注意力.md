@@ -18,6 +18,9 @@ sources:
 - wiki/sources/2025-11-28_Two-techniques-to-extend-the-context-length-of-LLMs_19acc3.md
 - wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md
 - wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
+- "wiki/sources/How_a_GPU_Actually_Works.md"
+- "wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md"
+- "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
 updated: '2026-11-29'
 aliases:
 - FlashAttention

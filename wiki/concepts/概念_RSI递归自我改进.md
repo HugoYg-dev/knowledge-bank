@@ -27,6 +27,7 @@ sources:
 - wiki/sources/Piccolo：递归自我进化的决策模型.md
 - wiki/sources/RSI，先会verify的模型先享受.md
 - wiki/sources/腾讯开源 LoopForge.md
+- "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
 updated: '2026-11-24'
 ---
 

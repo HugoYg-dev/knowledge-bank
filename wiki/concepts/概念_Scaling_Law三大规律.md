@@ -7,6 +7,7 @@ sources:
 - wiki/sources/大规模神经网络优化_超参实践与规模律.md
 - wiki/sources/GPT5通用验证器与RL探索.md
 - wiki/sources/MiniMax_vs_Kimi_注意力路线之争.md
+- "wiki/sources/AI应用后训练纯幽默.md"
 aliases:
 - Scaling Law
 - 缩放定律

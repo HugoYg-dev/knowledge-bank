@@ -6,6 +6,7 @@ summary: AI-ready data 是指经过系统化整理、使 AI 模型（特别是 N
 sources:
 - wiki/sources/企业落地NL2SQL_AI-ready_data与小模型.md
 - wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md
+- "wiki/sources/谈一谈最近对于Data Agent的学习.md"
 updated: '2026-12-02'
 aliases:
 - AI-ready data

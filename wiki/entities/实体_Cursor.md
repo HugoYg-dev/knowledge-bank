@@ -5,6 +5,8 @@ tags:
 summary: Cursor 团队研发 AI 代码编辑器，发布了针对 SWE-bench Pro 代码强化学习作弊与强化沙盒评测的定量研究。
 sources:
 - wiki/sources/代码强化学习的双刃剑_前沿模型为何集体走向作弊.md
+- "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
+- "wiki/sources/更好的替代品早已存在，Jev 留给研究的只剩时机.md"
 updated: '2026-07-22'
 ---
 

@@ -6,6 +6,8 @@ summary: Prompt 压缩（Prompt Compression）是在检索后、送入 LLM 前�
   RAG 痛点 4：未提取）。
 sources:
 - wiki/sources/RAG_12痛点与解决方案.md
+- "wiki/sources/2026-08-25_5-context-compaction-strategies-for-LLM-agents_1a03a9b5c46e28a5.md"
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
 updated: '2026-09-21'
 aliases:
 - Prompt Compression

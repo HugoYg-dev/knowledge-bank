@@ -8,7 +8,7 @@ aliases:
   - "棕地系统智能体工程"
   - "Brownfield"
   - "概念_Brownfield_Agentic_Engineering"
-sources: ["wiki/sources/Brownfield_Agentic_Engineering.md"]
+sources: ["wiki/sources/Brownfield_Agentic_Engineering.md", "wiki/sources/AI编程的加速陷阱.md", "wiki/sources/Anthropic 重磅发布：AI Native 软件开发方法论.md"]
 updated: "2026-10-12"
 ---
 

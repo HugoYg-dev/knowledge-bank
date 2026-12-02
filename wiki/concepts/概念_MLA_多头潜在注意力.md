@@ -13,6 +13,9 @@ sources:
   - wiki/sources/DeepSeek_MLA矩阵吸收原理.md
   - wiki/sources/KV_Cache原理图解.md
   - wiki/sources/MiniMax_vs_Kimi_注意力路线之争.md
+  - "wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md"
+  - "wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md"
+  - "wiki/sources/近6年的大模型架构，我挨个试了个遍.md"
 updated: '2026-11-16'
 aliases:
   - MLA

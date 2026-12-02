@@ -4,6 +4,8 @@ sources:
 - wiki/sources/LoRA微调实战_Qwen2.5全流程.md
 - wiki/sources/淘宝直播数字人_LLM文案生成技术.md
 - wiki/sources/2026-04-23_LoRAQLoRA-explained-from-a-business-lens_19dbca.md
+- "wiki/sources/2026-08-31_Sparse-random-projections_1a0580f9aa7f67f1.md"
+- "wiki/sources/ms-swift倾情奉献_决策模型从原理到上手定制.md"
 summary: Low-Rank Adaptation（LoRA）与 QLoRA 是主流参数高效微调方法。通过冻结预训练权重并注入低秩分解矩阵，极大降低算力开销；在工程多租户服务中，单个
   Adapter 仅 20-25MB，支持多客户共享单物理底座与动态热插拔。
 tags:

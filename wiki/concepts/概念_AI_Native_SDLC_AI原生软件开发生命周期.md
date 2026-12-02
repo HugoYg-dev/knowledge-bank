@@ -8,6 +8,7 @@ sources:
 - wiki/sources/Anthropic 重磅发布：AI Native 软件开发方法论.md
 - wiki/sources/AI原生思维_像训练大模型一样训练自己.md
 - wiki/sources/AI编程的加速陷阱.md
+- "wiki/sources/Loop Engineering 详解：从管理执行到设计自收敛的循环.md"
 updated: '2026-11-09'
 aliases:
 - AI-Native SDLC

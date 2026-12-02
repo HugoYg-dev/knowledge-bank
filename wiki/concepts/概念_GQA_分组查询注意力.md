@@ -7,6 +7,11 @@ summary: GQA（Grouped-Query Attention，分组查询注意力）将多个 Query
   KV Cache 显存开销的同时保留接近 MHA 的建模表达力，是现代开源 LLM 的标准基准架构
 sources:
 - wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md
+- "wiki/sources/DeepSeek开源FlashMLA从原理到代码详解.md"
+- "wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md"
+- "wiki/sources/MTFM_美团统一推荐基座大模型在外卖多业务场景的落地实践.md"
+- "wiki/sources/从代码角度彻底理解DeepSeek_MLA算法.md"
+- "wiki/sources/近6年的大模型架构，我挨个试了个遍.md"
 updated: '2026-09-21'
 aliases:
 - GQA

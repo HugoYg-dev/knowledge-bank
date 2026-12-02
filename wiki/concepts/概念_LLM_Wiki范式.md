@@ -13,6 +13,7 @@ sources:
 - wiki/sources/Karpathy推文引发的LLM_Wiki知识库搭建实践.md
 - wiki/sources/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md
 - wiki/sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md
+- "wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md"
 updated: '2026-12-02'
 ---
 

@@ -16,6 +16,8 @@ sources:
   - "wiki/sources/Meta复盘Muse_Agent怎么才能像一个人长期存在.md"
   - "wiki/sources/深度讨论Personal_Agent_最互联网的AI命题.md"
   - "wiki/sources/IDG腾讯红杉参投_和Today聊聊Personal_AI的新观察.md"
+  - "wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md"
+  - "wiki/sources/从OpenClaw，怎么走到了Super Agent？.md"
 updated: "2026-10-25"
 ---
 

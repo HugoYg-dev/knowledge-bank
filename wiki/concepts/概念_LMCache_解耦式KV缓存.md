@@ -7,6 +7,10 @@ summary: 解耦式 KV 缓存（Disaggregated KV Caching）将缓存管理从推�
   Caching）的严格限制，解决资源抢占，大幅提速智能体与 RAG 推理。
 sources:
 - wiki/sources/2026-07-07_Rethinking-KV-caching-for-production-inference_19f3d7.md
+- "wiki/sources/2026-08-25_5-context-compaction-strategies-for-LLM-agents_1a03a9b5c46e28a5.md"
+- "wiki/sources/2026-08-27_KV-vs-Prefix-vs-Prompt-vs-Semantic-Caching_1a044d0b132124de.md"
+- "wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md"
+- "wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md"
 updated: '2026-09-21'
 aliases:
 - LMCache

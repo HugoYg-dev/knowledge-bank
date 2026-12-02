@@ -9,6 +9,15 @@ sources:
 - wiki/sources/深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子.md
 - wiki/sources/DeepSeek-R1工作原理.md
 - wiki/sources/从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较.md
+- "wiki/sources/2026-09-03_Attention-Mechanisms-in-LLMs,-clearly-explained_1a068e0f112668fe.md"
+- "wiki/sources/AI 搜索是怎么做出来的.md"
+- "wiki/sources/DeepSeek开源FlashMLA从原理到代码详解.md"
+- "wiki/sources/KV_Cache_Engineering_for_LLM_Serving.md"
+- "wiki/sources/RSI，先会verify的模型先享受.md"
+- "wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md"
+- "wiki/sources/从代码角度彻底理解DeepSeek_MLA算法.md"
+- "wiki/sources/腾讯开源 LoopForge.md"
+- "wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md"
 updated: "2026-09-07"
 ---
 

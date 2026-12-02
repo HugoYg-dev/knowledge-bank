@@ -7,6 +7,7 @@ sources:
 - wiki/sources/375篇文献_推理大模型后训练技术综述.md
 - wiki/sources/LLM后训练技术全景解读.md
 - wiki/sources/淘宝直播数字人_LLM文案生成技术.md
+- "wiki/sources/一文读懂_RSI_大模型递归自进化五大技术路线全景解析.md"
 updated: '2026-09-21'
 aliases:
 - DPO

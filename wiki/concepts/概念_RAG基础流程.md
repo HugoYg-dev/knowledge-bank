@@ -14,6 +14,7 @@ sources:
 - wiki/sources/斯坦福RAG新基线_DOS_RAG.md
 - wiki/sources/淘宝直播数字人_LLM文案生成技术.md
 - wiki/sources/Agent时代，RAG怎么选？这份指南一次讲清！.md
+- "wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md"
 updated: '2026-09-25'
 ---
 

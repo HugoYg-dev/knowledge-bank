@@ -7,6 +7,7 @@ summary: "Coggle 数据科学，专注于数据科学、算法竞赛与大模型
 sources:
   - "wiki/sources/如何系统评价一个_Agent_Skill.md"
   - "wiki/sources/阿里千问 zvec-grep：让代码搜索变成 AI Agent 基础设施.md"
+  - "wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md"
 updated: "2026-09-07"
 ---
 

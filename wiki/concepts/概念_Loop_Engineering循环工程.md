@@ -10,6 +10,11 @@ sources:
 - wiki/sources/从 LOOP 到图探索 —— 算法模型的 AutoResearch 自进化系统架构演进之路  美团 · 技术团队.md
 - wiki/sources/yetone 的魔法：magpie 是怎么让 AI 自己维护项目的.md
 - wiki/sources/2026-11-19_The-four-types-of-agent-loops_1a1f126f95e39740.md
+- "wiki/sources/AI编程的加速陷阱.md"
+- "wiki/sources/Brownfield_Agentic_Engineering.md"
+- "wiki/sources/How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models.md"
+- "wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md"
+- "wiki/sources/腾讯开源 LoopForge.md"
 summary: Loop Engineering（循环工程）是将大语言模型驱动的智能体系统从简单单次执行提升为自主闭环的核心方法论；涵盖单循环五大组件固化、自收敛两大杠杆，以及多 Agent 协同中的图工程（Graph Engineering）拓扑编排架构。
 tags:
 - AI-Agent/coding

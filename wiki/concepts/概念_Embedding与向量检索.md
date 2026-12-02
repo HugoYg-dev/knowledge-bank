@@ -18,6 +18,7 @@ sources:
 - wiki/sources/为什么用Qwen3_embedding和rerank.md
 - wiki/sources/从BM25到Multi-Vector_6种Embedding演进路线.md
 - wiki/sources/向量数据库原理与应用全解析.md
+- "wiki/sources/向量没归一化的量纲灾难_相似度全是0.9排查与修法.md"
 updated: '2026-09-07'
 ---
 
