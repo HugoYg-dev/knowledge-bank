@@ -14,7 +14,8 @@ sources:
   - "wiki/sources/腾讯OlaChat_LLM智能数据分析平台实践.md"
   - "wiki/sources/腾讯ABI工程架构探索与实践.md"
   - "wiki/sources/淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识.md"
-updated: "2026-11-24"
+  - "wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md"
+updated: "2026-12-02"
 ---
 
 # 概念：Data Agent 数据智能体
@@ -39,6 +40,7 @@ updated: "2026-11-24"
 - **代码化与 CI/CD 自动检查**：语义层资产统一采用 Git 版本化管理，配属多级 CI 门禁（检查 Schema 合法性、引用一致性、指标安全合规与行为回归测试），有清晰的 Owner、评审与秒级回滚机制；
 - **冷启动与探索链路隔离**：针对尚未注册的新指标，允许在物理隔离的“探索链路”中试查；验证稳定且具备业务复用价值后，反推出指标公式经人工确认后正式入库，严禁探索结果自动污染生产语义层。
 - **本体平台演进（淘宝闪购实践）**：在传统 BI 语义层之上融合本体建模（实体层、关系层、策略层 + 公理边界），以单一事实源（MySQL）派生图/全文/向量多模读模型（NeuG），将“**谁确认过、生效版本、场景子图边界**”嵌入主链路并无损传递四元证据链给 Agent，同时严格坚持“只提供定义与版本，不承担指标计算”的责任边界（详见 [[sources/淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识]]）。
+- **自动元数据本体编译（NVIDIA Auto Ontology 实践）**：针对脏乱大库与模糊输入场景，[[entities/实体_Auto_Ontology|Auto Ontology]] 将表、列、键、视图与历史查询通过“SQL/规则确定性步骤 + LLM 推理”混合编译至 Postgres + pgvector（支持 Apache Ossie YAML 导入导出），在问答前先执行 `check_answerable` 评估本体覆盖度（未覆盖直接拒答），再由 `retrieve` / `run_sql`（对照 catalog 校验表名列名）/ `submit` 确定性工具循环执行。
 
 ### 3. 翻译架构：放弃端到端直写 SQL，引入受约束中间态
 成熟的企业级实践普遍摒弃了让模型从自然语言（NL）端到端直接生成物理 SQL 的做法：
@@ -70,3 +72,5 @@ updated: "2026-11-24"
 - [[sources/腾讯OlaChat_LLM智能数据分析平台实践]]
 - [[sources/腾讯ABI工程架构探索与实践]]
 - [[sources/淘宝闪购本体平台：让人与 AI Agent 共用一份实时可信的业务知识]]
+- [[sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent]]
+- [[entities/实体_Auto_Ontology|Auto Ontology]]

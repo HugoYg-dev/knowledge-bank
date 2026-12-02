@@ -11,7 +11,8 @@ aliases:
   - "概念_Dreaming"
 sources:
   - "wiki/sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现.md"
-updated: "2026-11-12"
+  - "wiki/sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md"
+updated: "2026-12-02"
 ---
 
 # 概念：Dreaming 智能体离线记忆整理
@@ -58,6 +59,9 @@ Dreaming 的核心特性在于：**所有的经验沉淀与演进均发生在模
    - 将导出的历史 transcript 以只读挂载，memory store 以读写挂载；
    - 采用分工编排拓扑：Lead Agent 规划工作流，单个 transcript 派发给并行 Analyzer 抽取，最后由 Organizer 统一汇总整理；
    - 在同一个 store 上持续进行增量原地更新，并留存 memory version 审计。
+3. **`knowledge-wiki` 只读问答 + 离线 Dreaming 反哺范式（2026-11 开源实践）**：
+   - [[entities/实体_knowledge-wiki|knowledge-wiki]] 在在线问答期对 Memory Store 强制使用 `read_only` 只读挂载，严禁问答 Agent 顺手修改 Wiki（防止现场猜测固化为事实）；若需将问答新发现回写知识库，须导出问答日志后经离线 Analyzer + Organizer（即 Dreaming 流程）写入副本，经人工抽查后再切换上线。
+   - 在无文件锁的纯 Prompt 乐观并发协议（写后回读、撞车合并重试 3 轮）下，官方实测最忙共享实体页仍有约 **5%** 并发覆写丢行率，以此换取跨文档口径冲突的即时发现能力。
 
 ## 生产级并发与安全防护纪律
 
@@ -73,3 +77,4 @@ Dreaming 的核心特性在于：**所有的经验沉淀与演进均发生在模
 - [[entities/实体_Anthropic]]
 - [[entities/实体_Claude_Code]]
 - [[sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现]]
+- [[sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍]]

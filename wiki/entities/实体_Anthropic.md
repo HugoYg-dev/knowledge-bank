@@ -12,7 +12,8 @@ sources:
   - "wiki/sources/Anthropic 重磅发布：AI Native 软件开发方法论.md"
   - "wiki/sources/A_guide_to_the_anatomy_of_effective_commerce_agents.md"
   - "wiki/sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现.md"
-updated: "2026-11-12"
+  - "wiki/sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md"
+updated: "2026-12-02"
 ---
 # 实体：Anthropic
 
@@ -29,6 +30,8 @@ updated: "2026-11-12"
 - **电商智能体系统工程与表现层工具化**：针对高耦合长程交易场景，系统化确立了单模型结合技能架构（Skills over Subagents）、表现层工具化（[[concepts/概念_Presentation_Tools_表现层工具化|Presentation Tools]]）、三段式 Prompt Caching、异步三层记忆与 Harness 确定性安全门禁（Staging 机制与服务端白名单 ID）的完整落地规范。
 - **四层智能体记忆架构与 Dreaming 机制（2026-11）**：在《The components of agent memory》中提出 Transcripts（日志）→ Memory notes（笔记）→ Memory representations（Wiki）→ Injected context（注入上下文）的四层拓扑，并推出离线记忆整理机制 [[concepts/概念_Dreaming_智能体离线记忆整理|Dreaming]]（原生 Dreams 与 Dynamic Workflow），在存储层通过 `content_sha256` 乐观锁前置检查与不可变 memory version 防范并发覆盖。
 
+- **Managed Agents 与 `knowledge-wiki` 示范项目（2026-11）**：在 `claude-quickstarts` 开源 [[entities/实体_knowledge-wiki|knowledge-wiki]]，基于 Claude Managed Agents（Memory Store + Dynamic Workflows）以四阶段多 Agent 工作流将文档预编译为带来源与冲突标记的 Markdown Wiki，使 Haiku 5.5 查库在并购尽调评测中逼近 Sonnet 5.5 搜原文水平且单次成本降至 1/15。
+
 ## 来源
 
 - [[sources/代码强化学习的双刃剑_前沿模型为何集体走向作弊]]
@@ -36,3 +39,6 @@ updated: "2026-11-12"
 - [[sources/Anthropic 重磅发布：AI Native 软件开发方法论]]
 - [[sources/A_guide_to_the_anatomy_of_effective_commerce_agents]]
 - [[sources/Claude 的记忆怎么维护：Anthropic dreaming 机制与实现]]
+
+- [[entities/实体_knowledge-wiki|knowledge-wiki]]
+- [[sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍]]

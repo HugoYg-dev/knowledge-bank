@@ -1,3 +1,21 @@
+## [2026-12-02] ingest | raw/articles/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md & raw/articles/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md -> wiki/sources/ (+ entities/实体_Auto_Ontology, entities/实体_knowledge-wiki, entities/实体_NVIDIA, entities/实体_Anthropic, concepts/概念_Data_Agent_数据智能体, concepts/概念_Text2SQL_自然语言转SQL, concepts/概念_AI_Ready_Data_AI就绪数据, concepts/概念_LLM_Wiki范式, concepts/概念_RAG与LLM_Wiki对比, concepts/概念_Dreaming_智能体离线记忆整理, concepts/概念_多智能体协调, wiki/index.md)
+- **Batch 1 剪藏文献归档与来源摘要创建**：
+  - 录入《NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent》（winkrun / AI工程化），物理归档至 `raw/articles/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md`，创建 `wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md`（`tags: ["CaseStudy/data-agent", "AI-Agent/tool-calling", "RAG/retrieval"]`）及实体页 `wiki/entities/实体_Auto_Ontology.md`，保留原文 3 幅公网外链图示；
+  - 录入《传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍》（翻斗花园二蛋），物理归档至 `raw/articles/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md`，创建 `wiki/sources/传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍.md`（`tags: ["RAG/retrieval", "AI-Agent/memory", "AI-Agent/multi-agent", "AI-Agent/context-engineering"]`）及实体页 `wiki/entities/实体_knowledge-wiki.md`，保留原文 5 幅公网外链图示；
+  - 提炼完成后已即时物理清理 `tmp/sanitized/` 对应临时视图；
+- **联动深化既有页面（9 页）与总索引挂载**：
+  - 更新 `entities/实体_NVIDIA`、`entities/实体_Anthropic`、`concepts/概念_Data_Agent_数据智能体`、`concepts/概念_Text2SQL_自然语言转SQL`、`concepts/概念_AI_Ready_Data_AI就绪数据`、`concepts/概念_LLM_Wiki范式`、`concepts/概念_RAG与LLM_Wiki对比`、`concepts/概念_Dreaming_智能体离线记忆整理`、`concepts/概念_多智能体协调`；
+  - `wiki/index.md` 同步挂载 2 篇新增 Source 摘要页与 2 篇新增 Entity 页。
+
+## [2026-12-02] ingest | raw/articles/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md -> wiki/sources/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md (+ concepts/概念_LLM_Wiki范式, concepts/概念_渐进式披露, wiki/index.md)
+- **Batch 2 剪藏文献归档与来源摘要创建**：
+  - 录入《基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践》（乔羽、青忻、达一 / 千问AI平台），物理归档至 `raw/articles/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md`，创建 `wiki/sources/基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践.md`（`tags: ["AI-Agent/coding", "AI-Agent/context-engineering", "RAG/retrieval"]`），拆解 LiveX Wiki 四维度技术选型、域-场景-知识三层建模、5 步渐进披露消费与回源核验协议、Git 自更新/自审查治理及两批端到端生码/路由测评结果，保留原文 3 幅核心架构与测评外链图示；
+  - 提炼完成后已即时物理清理 `tmp/sanitized/` 对应临时视图；
+- **联动深化既有概念（0 新建，全量复用既有页面）**：
+  - `concepts/概念_LLM_Wiki范式`：补齐 `aliases`，追加来源并新增“工程化演进：企业级 Coding Agent 落地（LiveX Wiki 实践）”专节；
+  - `concepts/概念_渐进式披露`：补齐 `aliases`，追加来源并补充企业级 Coding Agent 5 步渐进披露消费协议；
+- **总索引挂载**：`wiki/index.md` 同步挂载新增 Source 摘要页。
+
 ## [2026-11-30] ingest | Clippings/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md -> raw/articles/ -> wiki/sources/ (+ entities/实体_Antigravity, entities/实体_Codex, concepts/概念_多智能体协调, wiki/index.md)
 - **Batch 2 剪藏文献归档与来源摘要创建**：
   - 录入《反重力 /swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂》（翻斗花园二蛋），物理归档至 `raw/articles/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md`，创建 `wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md`（`tags: ["AI-Agent/multi-agent", "AI-Agent/coding"]`），拆解 Antigravity 四种多 Agent 模式、`/swarm` 三文件共享黑板与 0 Token 休眠机制、与 Agent Team 差异、五条工程护栏及 Codex CLI 薄壳工蜂编排，保留原文 4 幅架构对比外链图示；

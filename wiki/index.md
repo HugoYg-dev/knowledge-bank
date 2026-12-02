@@ -4,6 +4,9 @@
 
 ## Sources
 
+- [[NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent]] — NVIDIA 开源企业元数据自动本体编译与 Agent 暴露工具（Apache 2.0），通过混合 SQL/规则与 LLM 编译至 Postgres+pgvector，经只读 MCP/REST API/Skill 暴露给 Agent，在 BIRD-Interact 与 BEAVER 评测中排名第一（CaseStudy/data-agent, AI-Agent/tool-calling, RAG/retrieval）
+- [[传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍]] — Anthropic 在 claude-quickstarts 开源 knowledge-wiki：基于 Managed Agents 四阶段多 Agent 将文档“写时编译”为带来源、历史封存与冲突标记的 Markdown Wiki，使 Haiku 5.5 查库达 91.9 分（逼近 Sonnet 5.5 搜原文 92.8 分）且单次成本降 15 倍（约 240 问回本）（RAG/retrieval, AI-Agent/memory, AI-Agent/multi-agent, AI-Agent/context-engineering）
+- [[基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践]] — 淘宝直播互动团队（乔羽、青忻、达一）面向 Coding Agent 构建 LiveX Wiki 的工程实践：以“业务域—业务场景—共享知识”三层结构结合 LLM Wiki 编纂、OKF 轻量表达、5 步渐进披露消费协议与 Git 受控发布，在两批端到端生码测评中较无知识库基线平均相对提升约 39.15%，较既有 RAG 基线平均提升约 30.1%（AI-Agent/coding, AI-Agent/context-engineering, RAG/retrieval）
 - [[反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂]] — 翻斗花园二蛋结合 Chasen 社区源码拆解，系统剖析 Google Antigravity 四种多 Agent 模式边界、`/swarm` 底层 3 文件共享黑板与 0 Token 休眠防漏帖机制、与 Agent Team（任务单 + 私信信箱）的架构差异，以及用 `gemini-4-hydrogen` 薄壳将本机 Codex CLI 编入蜂群的实战护栏（AI-Agent/multi-agent, AI-Agent/coding）
 - [[AI应用后训练纯幽默]] — 葬AI 转述大厂前产品经理小泽的一线后训练实战复盘：结合创意模型（RL 缺高质量数据与高阶标注）与设计 Agent（过拟合大众 A/B 却致通用推理退化并逼走高阶用户）两大失败案例，揭示小众微调模型因低调度密度导致的 ~10 倍推理成本陷阱，并界定应用侧后训练成立的唯二条件（LLM/training/post-train, LLM/training/RL, Infra/serving）
 - [[Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯]] — 拆解 Google DeepMind 资深工程师 Philipp Schmid 切换至 Gemini 4 Neon（100 万窗口）后重构上下文工程的 5 项核心减法：全局规则缩至一屏硬底线、约束单次写入 JSON Schema 并移除 Few-shot、精简项目文档并将工作流迁入按需 Skill、UI/图表多模态输入与渲染自检，以及用 Handoff/Fork 替代中途自动压缩（AI-Agent/context-engineering, AI-Agent/coding, AI-Agent/prompt-engineering）
@@ -670,6 +673,9 @@
 - [[概念_Agent内存与状态管理]] — 深度对比 State 与 Memory 两个维度的定义与作用边界，构建在宿主系统（Harness Engineering）中单步 Checkpoint 与 Scope 隔离的协作逻辑。（AI-Agent/harness, AI-Agent/memory, state-management）
 
 ## Entities
+
+- [[entities/实体_Auto_Ontology]] — NVIDIA 开源的企业元数据自动本体编译与 Agent 暴露工具（Apache 2.0），支持 11 种数据源连接器与只读 MCP Server，在 BIRD-Interact 与 BEAVER Text-to-SQL 评测中排名第一（CaseStudy/data-agent, AI-Agent/tool-calling, RAG/retrieval）
+- [[entities/实体_knowledge-wiki]] — Anthropic 在 claude-quickstarts 开源的 Managed Agents 知识库示范项目，以四阶段多 Agent 将文档预编译为 Agent Knowledge 格式 Markdown Wiki，小模型答题成本暴降 15 倍（RAG/retrieval, AI-Agent/memory, AI-Agent/multi-agent, AI-Agent/context-engineering）
 
 - [[entities/实体_Antigravity]] — Google 推出的专业级 AI Coding Agent 与开发环境（CLI 工具 agy），支持深度项目编排、Hooks 扩展机制与长程会话管理（AI-Agent/coding, AI-Agent/context-engineering）
 - [[entities/实体_magpie]] — yetone 发起的开源本地 LLM 网关项目，以全 AI Agent 编写、审查、合并与发版闭环及错题本硬规则晋升机制为核心特征（AI-Agent/coding）

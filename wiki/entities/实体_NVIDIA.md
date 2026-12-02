@@ -11,7 +11,8 @@ sources:
 - wiki/sources/How_a_GPU_Actually_Works.md
 - wiki/sources/2026-11-19_GPU-architecture,-clearly-explained_1a1f126f95e39740.md
 - wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md
-updated: '2026-11-29'
+- wiki/sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent.md
+updated: '2026-12-02'
 ---
 # 实体_NVIDIA
 
@@ -23,6 +24,8 @@ updated: '2026-11-29'
 - **CUDA 编程开发生态**：建立统治级的并行计算架构与 CUDA 库生态，使开发人员能够在 GPU 上高效执行各类深度学习与高性能计算任务。
 - **分布式与加速推理**：研发 Megatron-LM 分布式大模型训练框架（支持 TP/PP/EP 等多维并行）、TensorRT 推理加速引擎、Triton 推理服务架构以及 **NVIDIA Dynamo** 分布式推理服务框架（在 2026-11-25 来源中，NVIDIA Dynamo 被引为生产级 KV Cache 感知路由器的代表，通过专属代价模型将可复用的前缀缓存状态与预测节点工作负载相结合以实现最优副本调度）。
 
+- **企业数据本体与 Agent 工具生态**：开源 [[entities/实体_Auto_Ontology|Auto Ontology]]（Apache 2.0，2026-11），从企业元数据通过混合 SQL/规则与模型步骤自动编译本体至 Postgres + pgvector，并通过只读 MCP Server、CLI 与 REST API 暴露给 Agent，默认集成 NVIDIA NIM（`nemotron-3.5-lightning-30b-a3b`、`embed-1b`、`rerank-8b`），在 BIRD-Interact 与 BEAVER 评测中排名第一。
+
 ## 关联
 
 - [[sources/大模型显存计算公式与优化]]（来源）
@@ -32,3 +35,6 @@ updated: '2026-11-29'
 - [[concepts/概念_AI硬件加速芯片架构|概念_AI硬件加速芯片架构]]
 - [[concepts/概念_Roofline模型与算力强度|概念_Roofline模型与算力强度]]
 - [[concepts/概念_LLM推理两阶段|概念_LLM推理两阶段]]
+
+- [[sources/NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent]]（来源）
+- [[entities/实体_Auto_Ontology|Auto Ontology]]
