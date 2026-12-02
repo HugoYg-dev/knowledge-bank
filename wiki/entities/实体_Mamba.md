@@ -12,7 +12,7 @@ sources:
 - wiki/sources/一文读懂Mamba_知乎.md
 - wiki/sources/从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较.md
 - wiki/sources/腾讯混元TurboS技术报告.md
-updated: '2026-09-07'
+updated: '2026-12-02'
 ---
 # Mamba
 
@@ -23,7 +23,14 @@ Albert Gu 和 Tri Dao 于 2023 年提出的选择性状态空间序列模型，�
 - **论文**：Mamba: Linear-Time Sequence Modeling with Selective State Spaces
 - **arXiv**：2312.00752（2023 年 12 月）
 - **代码**：https://github.com/state-spaces/mamba
-- **作者**：Albert Gu（CMU）、Tri Dao（Princeton）
+- **作者**：Albert Gu（CMU 助理教授）、Tri Dao（Princeton 助理教授）
+
+## 核心研究者背景
+
+两位作者均为斯坦福大学博士（师从 Christopher Ré）：
+
+- **Albert Gu**（SSM 领域主要推动者）：CMU 助理教授、Cartesia AI 联合创始人兼首席科学家（曾在 DeepMind 工作），主导 HiPPO（2020，高阶多项式投影算子）→ S4（2021）→ Mamba（2023）→ Mamba2（2024）主线研究。
+- **Tri Dao**（硬件感知深度学习算法专家）：普林斯顿大学助理教授、Together AI 首席科学家、Cartesia AI 顾问，提出 [[entities/实体_FlashAttention|FlashAttention]]（2022/2023/2024）并与 Albert Gu 联合主导 Mamba 的硬件感知算法与 Mamba2 SSD 系统优化；Mamba 的 kernel fusion 与 SRAM 优化思路直接承接 FlashAttention 减少 SRAM↔HBM 搬运的设计哲学。
 
 ## 核心特性
 
@@ -43,7 +50,7 @@ Albert Gu 和 Tri Dao 于 2023 年提出的选择性状态空间序列模型，�
 
 - 前置：[[实体_S4]]（Structured State Space for Sequences）
 - 后续：[[实体_Mamba2]]（SSD 框架，ICML 2024）
-- 作者：[[实体_Albert_Gu]]、[[实体_Tri_Dao]]
+- 技术同源：[[entities/实体_FlashAttention]]（Tri Dao 硬件感知 I/O 优化主线）
 
 ## 关键概念
 

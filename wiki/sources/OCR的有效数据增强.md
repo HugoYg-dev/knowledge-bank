@@ -6,7 +6,7 @@ summary: 针对 OCR（手写金额识别）的数据增强实战：用 OpenCV + 
   OneOf 随机组合；附完整 augment_img 代码。
 sources:
 - raw/playbooks/OCR的有效数据增强.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # OCR 的有效数据增强
 
@@ -50,7 +50,7 @@ updated: '2026-07-01'
 
 ## 关联实体
 
-- [[实体_Albumentations]]
+- Albumentations（Python 图像增强库，正文已详述）
 
 ---
 > 📎 **物理文献**：[[raw/playbooks/OCR的有效数据增强.md]]

@@ -46,17 +46,28 @@ def scan_sources(workspace):
             continue
         sp = os.path.join(sources_dir, sf)
         content = load_file(sp)
+        tags = []
+        fm_m = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+        if fm_m:
+            try:
+                fm_data = yaml.safe_load(fm_m.group(1)) or {}
+                raw_tags = fm_data.get('tags', [])
+                if isinstance(raw_tags, list):
+                    tags = [str(t) for t in raw_tags]
+            except Exception:
+                pass
         # 提取所有 wikilinks
         links = set(re.findall(r'\[\[([^\]|#]+)', content))
         source_files[sf] = {
             'rel': f'wiki/sources/{sf}',
             'abs': sp,
             'content': content,
-            'links': links
+            'links': links,
+            'tags': tags,
         }
     return source_files
 
-def get_exact_variants(base_name, prefix):
+def get_exact_variants(base_name, prefix, aliases=None):
     clean_name = base_name[len(prefix):] if base_name.startswith(prefix) else base_name
     variants = set()
     variants.add(clean_name)
@@ -69,6 +80,10 @@ def get_exact_variants(base_name, prefix):
         for part in clean_name.split('_'):
             if len(part) >= 2:
                 variants.add(part)
+    if isinstance(aliases, list):
+        for a in aliases:
+            if isinstance(a, str) and a.strip():
+                variants.add(a.strip())
     return {v.strip() for v in variants if len(v.strip()) >= 2}
 
 def audit_directory(workspace, source_files, folder_name, prefix):
@@ -107,25 +122,31 @@ def audit_directory(workspace, source_files, folder_name, prefix):
             current_sources = []
             
         base_name = f[:-3]
-        variants = get_exact_variants(base_name, prefix)
+        variants = get_exact_variants(base_name, prefix, fm_data.get('aliases'))
+        source_by_no_ext = {sf[:-3]: sdata for sf, sdata in source_files.items()}
         
         # 1. 发现正向与反向强关联 sources
         proven_sources = set()
         
-        # A. 正向：Source 正文中明确包含指向本页面的 Wikilink
+        # A. 正向：Source 正文中明确包含指向本页面的 Wikilink（跳过带面试隔离标签的来源）
         for sf, sdata in source_files.items():
+            if '面试' in sdata.get('tags', []):
+                continue
             for link in sdata['links']:
                 link_clean = link.strip().split('|')[0].strip()
                 link_base = os.path.basename(link_clean).replace('.md', '')
-                if link_base == base_name or link_base == base_name[len(prefix):]:
+                if link_base == base_name:
                     proven_sources.add(sdata['rel'])
                     break
                     
-        # B. 反向：本页面正文中明确通过 Wikilink 或标题引用了该 Source
-        for sf, sdata in source_files.items():
-            sf_no_ext = sf[:-3]
-            if f'[[{sf_no_ext}]]' in body or f'[[wiki/sources/{sf_no_ext}]]' in body or f'[[{sf}]]' in body or f'[[wiki/sources/{sf}]]' in body:
-                proven_sources.add(sdata['rel'])
+        # B. 反向：本页面正文中明确通过 Wikilink 引用了该 Source（兼容 sources/ 前缀与 |alias）
+        body_links = set(re.findall(r'\[\[([^\]|#]+)', body))
+        for blink in body_links:
+            blink_base = os.path.basename(blink.strip()).replace('.md', '')
+            if blink_base in source_by_no_ext:
+                sdata = source_by_no_ext[blink_base]
+                if '面试' not in sdata.get('tags', []):
+                    proven_sources.add(sdata['rel'])
                 
         # 2. 校验当前 FM sources
         validated_sources = set()
@@ -146,19 +167,23 @@ def audit_directory(workspace, source_files, folder_name, prefix):
                 continue
                 
             sdata = source_files[base_sf]
+            if '面试' in sdata.get('tags', []):
+                phantom_sources.append(s)
+                continue
             rel_s = sdata['rel']
             
             if rel_s in proven_sources:
                 validated_sources.add(rel_s)
                 continue
                 
-            # 正文文本匹配检查（必须匹配完整专名）
+            # 正文文本匹配检查（兼容中英文混排边界、别名与 2 字母全大写缩写）
             text_matched = False
             for v in variants:
-                if len(v) >= 3:
+                if v.isascii() and (len(v) >= 3 or (len(v) == 2 and v.isupper())):
                     escaped_v = re.escape(v)
-                    pattern = r'(?<![\\])\b' + escaped_v + r'\b'
-                    if re.search(pattern, sdata['content'], re.IGNORECASE):
+                    pattern = r'(?<![A-Za-z0-9])' + escaped_v + r'(?![A-Za-z0-9])'
+                    flags = 0 if (len(v) == 2 and v.isupper()) else re.IGNORECASE
+                    if re.search(pattern, sdata['content'], flags):
                         text_matched = True
                         break
                 elif len(v) >= 2 and not v.isascii():

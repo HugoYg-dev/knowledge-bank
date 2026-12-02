@@ -2,8 +2,7 @@
 type: concept
 tags:
 - AI-Agent/tool-calling
-summary: MCP（Model Context Protocol）是 Anthropic 制定的模型无关可互操作 AI 应用工程协议，标准化工具调用格式，将工具层从
-  Agent 解耦
+summary: MCP（Model Context Protocol）是 Anthropic 制定的模型无关可互操作 AI 应用工程协议，标准化工具调用格式，将工具层从 Agent 解耦
 sources:
 - wiki/sources/AI时代如何做独立开发.md
 - wiki/sources/HumanInTheLoop用MCP实现.md
@@ -11,17 +10,17 @@ sources:
 - wiki/sources/MCP遇上代码执行.md
 - wiki/sources/别再误会MCP了辟谣指南.md
 - wiki/sources/2026-08-31_WebMCP-by-Google,-clearly-explained!_1a0580f9aa7f67f1.md
-updated: '2026-09-09'
+updated: '2026-12-02'
 ---
 
 
 ## 定义
 
-MCP（Model Context Protocol）是一套模型无关的、用于构建可互操作 AI 应用的工程协议，由 Anthropic 制定并开源。其核心目标是通过标准化的工具调用格式，将工具提供方（MCP Server）与 Agent 开发者解耦，让开发者一次开发可对接所有兼容 MCP 的模型。
+MCP（Model Context Protocol）是一套模型无关的、用于构建可互操作 AI 应用的工程协议，由 Anthropic 工程团队（联合创建者包括 **David Soria Parra**）制定并开源。其核心目标是通过标准化的工具调用格式，将工具提供方（MCP Server）与 Agent 开发者解耦，让开发者一次开发可对接所有兼容 MCP 的模型。
 
 MCP 本质是建立在 JSON-RPC 2.0 之上的 RPC 协议，支持双向通信和工具可发现性（capability discovery），而不仅是工具调用。
 
-## 诞生背景
+## 诞生背景与核心作者观点
 
 前 MCP 时代的三大工程痛点：
 
@@ -29,7 +28,7 @@ MCP 本质是建立在 JSON-RPC 2.0 之上的 RPC 协议，支持双向通信和
 2. **工具复用性差** — 同一工具需为不同模型编写不同调用规则
 3. **生态碎片化** — 各模型厂商 Function Calling 格式不统一
 
-MCP 以"前后端分离"类比解决上述问题：MCP Server 类比后端 API，Agent（Host）类比前端，两者通过标准协议通信，互不感知对方内部实现。
+MCP 以"前后端分离"类比解决上述问题：MCP Server 类比后端 API，Agent（Host）类比前端，两者通过标准协议通信，互不感知对方内部实现。联合创建者 **David Soria Parra**（[[entities/实体_Anthropic|Anthropic]] 工程师）在访谈中指出，绝大多数开发者对 MCP 的用法过于初级（仅用到 Tool 原语），协议真正的协同潜力在于协调 Prompt/Resource/Tool 三类触发主体、利用 Sampling 实现 MCP 链式调用（Chain of MCP Servers），以及推动本地 1 万+ MCP Server 通过 Streamable HTTP 与 OAuth 2.1 向 Web 化演进。
 
 ## 架构：CHS 三组件
 
@@ -86,6 +85,6 @@ MCP 不是"更高级的 Function Calling"，两者定位不同：
 ## 参考来源
 
 - [[别再误会MCP了辟谣指南]] — CHS 架构深度解析（SDK 源码法证）
-- [[MCP五大原语与Web化]] — 五大原语权威解读（MCP 联合创建者）
+- [[MCP五大原语与Web化]] — 五大原语权威解读（联合创建者 David Soria Parra）
 - [[MCP遇上代码执行]] — Token 消耗问题与代码执行模式
 - [[wiki/sources/2026-08-31_WebMCP-by-Google,-clearly-explained!_1a0580f9aa7f67f1|WebMCP by Google, clearly explained!]] — 浏览器端原生 WebMCP 标准与六种交互范式对比

@@ -5,7 +5,7 @@ tags:
 summary: 12 个 RAG 痛点及对应解决方案：涵盖内容缺失、排名遗漏、上下文不足、未提取、格式错误、粒度不当、不完整、数据摄取扩展性、结构化数据QA、复杂PDF提取、后备模型、LLM安全
 sources:
 - raw/articles/12 RAG 痛点和拟议解决方案.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # RAG_12痛点与解决方案
 
@@ -98,7 +98,7 @@ updated: '2026-07-01'
 ## 关联
 
 - 相关概念：[[概念_Rerank_重排序]]、[[概念_HyDE_假设文档嵌入]]、[[概念_检索后处理]]、[[概念_Long_Text_Reorder_长文本位置重排序]]、[[概念_Contextual_Compression_上下文压缩]]、[[概念_Query_Translation_查询改写与翻译]]、[[概念_RAG基础流程]]、[[概念_Prompt_Compression_提示词压缩]]、[[概念_LLM重排序]]、[[概念_RAG_Routing_检索智能路由]]
-- 实体：[[实体_LlamaIndex]]、[[实体_LangChain]]、[[实体_Cohere_Rerank]]
+- 实体：[[实体_LlamaIndex]]、[[实体_LangChain]]（另文内方案提及 Cohere Rerank API）
 - 相关来源：[[RAG高级优化_检索后处理]]、[[RAG查询翻译_Query_Translation]]
 
 ---

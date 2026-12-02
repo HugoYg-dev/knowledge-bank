@@ -2,11 +2,10 @@
 type: source
 tags:
 - CaseStudy
-summary: 总结 Obsidian 知识库图谱死链的诊断与分类治理（重定向、去前缀化、容忍待建节点），阐明级联清理的安全边界与行内安全感知（Inline Safety
-  Sensing）纪律，重申单向数据推导管线的维护原则。
+summary: 总结 Obsidian 知识库图谱死链的诊断与分类治理（重定向、去前缀化、容忍待建节点），阐明级联清理的安全边界与行内安全感知（Inline Safety Sensing）纪律，重申单向数据推导管线的维护原则。
 sources:
 - raw/out-blogs/知识库治理（一）Vault 死链治理与单向推导防线.md
-updated: '2026-08-26'
+updated: '2026-12-02'
 ---
 
 # Vault 死链治理与单向推导架构维护复盘
@@ -14,7 +13,7 @@ updated: '2026-08-26'
 ## 来源信息
 
 - **原标题**：Vault 死链治理与单向推导架构维护复盘
-- **作者**：[[entities/实体_Hugo_Yang|Hugo Yang]]
+- **作者**：Hugo Yang
 - **发布日期**：2026-07-08
 - **应用对象**：知识库维护者与 AI Agent 静态治理规范
 
@@ -40,7 +39,7 @@ updated: '2026-08-26'
 ## 关联实体与概念
 
 ### 关键实体
-- [[entities/实体_Hugo_Yang|Hugo Yang]] — 本知识库搭建者与治理复盘作者
+- Hugo Yang — 本知识库搭建者与治理复盘作者
 - [[entities/实体_vault_lint|vault_lint]] — 知识库自动化治理与诊断 Python 工具
 
 ### 关键概念

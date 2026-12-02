@@ -717,7 +717,6 @@
 - [[实体_SSD]] — 多尺度特征图单阶段检测基线
 - [[实体_ResNet]] — 残差学习，检测标准 Backbone
 - [[实体_SENet]] — 通道注意力，ILSVRC 最后一届冠军
-- [[实体_R-FCN]] — 全卷积位置敏感检测
 - [[实体_FPN]] — 特征金字塔网络，检测标配组件
 - [[实体_MobileNet]] — 深度可分离卷积轻量网络，移动端部署
 - [[实体_COCO数据集]] — 80 类像素级实例标注，检测/分割主流基准
@@ -725,13 +724,10 @@
 - [[实体_SAM]] — Meta AI 图像分割基础模型
 - [[实体_ViT]] — Vision Transformer，SAM 图像编码器
 - [[实体_CLIP]] — 视觉-语言对齐模型，为 SAM 提供文本 Prompt
-- [[实体_Albumentations]] — Python 图像增强库，OneOf/Compose 组合
 - [[实体_FlashAttention]] — I/O 感知精确注意力，长上下文行业标准
 - [[实体_Adam优化器]] — 一阶矩+二阶矩自适应优化器，深度学习常用选择
 - [[实体_PyTorch]] — 深度学习框架事实标准，动态计算图/自动微分/Python 优先
 - [[实体_vLLM]] — 开源 LLM 推理框架，KV Cache/连续批处理/PagedAttention
-- [[实体_Mechanize]] — RL 环境平台，复制训练（Replication Training）范式
-- [[实体_Fireworks_AI]] — AI Inference Infra 公司，RFT 产品化
 - [[实体_LangChain]] — LLM/RAG 应用框架，链式串联检索与生成（medium）
 - [[实体_Qdrant]] — Rust 编写的开源向量数据库/向量搜索引擎（medium）
 - [[实体_ColBERT]] — 斯坦福 token 级细粒度检索模型，MaxSim late interaction
@@ -743,17 +739,14 @@
 - [[实体_Faiss]] — Facebook 开源向量检索库，丰富索引算法+GPU 加速
 - [[实体_HNSW]] — 分层可导航小世界图，毫秒级 ANN 业界主流
 - [[实体_Docling]] — IBM 开源 PDF 解析库，RAG 挑战赛最佳解析器
-- [[实体_Cohere_Rerank]] — Cohere 重排序 API，CohereRerank top-k 精排（medium）
 - [[实体_美团搜索]] — 美团App搜索，查询改写全栈实践，覆盖率73%，QPS 6万/秒
 - [[实体_优图实验室]] — 腾讯AI实验室，RAG全栈方案，apd-embedding-2b/MAC-SQL/GraphRAG
 - [[实体_MAC-SQL]] — 多智能体Text2SQL框架，Selector/Decomposer/Refiner（COLING 2025）
 - [[实体_通义千问]] — 阿里大语言模型，RAG生成/判别核心模型（medium）
 - [[实体_RAGAS]] — RAG 系统开源评估框架，多维度指标
-- [[实体_Mamba]] — Mamba 选择性状态空间模型，线性时间序列建模（LLM/arch/Mamba）
+- [[实体_Mamba]] — Mamba 选择性状态空间模型，线性时间序列建模（含 Albert Gu、Tri Dao 研究者背景）（LLM/arch/Mamba）
 - [[实体_Mamba2]] — Mamba2 SSD 框架，SSM 与 Attention 大一统，ICML 2024（LLM/arch/Mamba）
 - [[实体_S4]] — Structured State Space for Sequences，Mamba 前置架构（LLM/arch/Mamba）
-- [[实体_Albert_Gu]] — Mamba/S4/HiPPO 核心作者，CMU 助理教授，Cartesia AI 联创（LLM/arch/Mamba）
-- [[实体_Tri_Dao]] — FlashAttention/Mamba 作者，Princeton 助理教授（LLM/arch/Mamba）
 - [[实体_腾讯混元TurboS]] — 业界首个大规模部署的 560B Hybrid Transformer-Mamba MoE 模型（LLM/arch/Mamba, LLM/arch/MoE）
 - [[实体_DeepSeek-V3]] — DeepSeek 旗舰 MoE 模型，MLA+256专家+共享专家架构（LLM/arch/MoE）
 - [[实体_Kimi_K2]] — 月之暗面 1T 参数开源 MoE 模型，Muon 优化器，基于 DeepSeek-V3 架构（LLM/arch/MoE）
@@ -913,7 +906,6 @@
 - [[概念_Skill误触发与漏触发评价]] — 兼顾评估漏触发（False Negative）与误触发（False Positive），结合 Precision/Recall 权衡（AI-Agent/skill, AI-Agent/eval）
 
 ### AI-Agent/tool-calling MCP系列（Phase 4 Batch 1）
-- [[实体_David_Soria_Parra]] — Anthropic 工程师，MCP 协议联合创建者，五大原语与 Web 化主导者（AI-Agent/tool-calling）
 - [[实体_Anthropic_Research系统]] — Anthropic Claude Research 多智能体研究系统，Opus 4 + Sonnet 4 orchestrator-worker（AI-Agent/multi-agent）
 
 ### AI-Agent/context-engineering（Phase 4 Batch 3）
@@ -967,9 +959,8 @@
 - [[实体_Character_Capital]] — Jake Knapp 与 John Zeratsky 创立的风投，专注 0 阶段超早期项目（创业）
 
 ### 创业（Phase 6 Batch 4）
-- [[实体_Superhuman]] — AI 邮件客户端，PMF 引擎标杆，ARR 3500 万美元，被 Grammarly 收购（创业）
+- [[实体_Superhuman]] — 原 Grammarly（年收超 7 亿美金、50 万应用分发护城河）收购 Coda+Superhuman（ARR 3500 万美金、PMF 引擎标杆）后整体更名合并的开放式 AI 工作台集团（创业）
 - [[实体_Rahul_Vohra]] — Superhuman 创始人兼 CEO，PMF 引擎方法论提出者（创业）
-- [[实体_Grammarly]] — 嵌入式 AI 写作工具，年收入超 7 亿美金，收购 Coda+Superhuman 后改名（创业）
 - [[实体_Shishir_Mehrotra]] — Coda 创始人，新 Superhuman 集团 CEO，Bundle 理论实践者（创业）
 
 ### 创业（Phase 6 Batch 5：AI 独立开发）
@@ -986,7 +977,6 @@
 - [[实体_Weaviate]] — 开源一体化向量搜索引擎，基于 HNSW 索引与 GraphQL 查询（RAG/retrieval, Infra/storage）
 - [[实体_Vannevar_Bush]] — 美国工程师，1945 年提出 Memex 个人知识设备构想，关联性路径鼻祖（Skill/knowledge-bank, DeepLearning）
 - [[实体_Niklas_Luhmann]] — 德国社会学家，卡片盒笔记法 (Zettelkasten) 集大成者，9万张索引卡（Skill/knowledge-bank）
-- [[实体_Hugo_Yang]] — 本知识库搭建者与架构维护者（Skill/knowledge-bank）
 - [[实体_vault_lint]] — 知识库自动化治理与诊断 Python 工具（`scripts/vault_lint.py`）（Skill/knowledge-bank）
 - [[实体_Codex]] — OpenAI 编码智能体系统（声明式插件架构）：从 2025 Codex Cloud 折戟、本地 Rust 重写底层 Agent、桌面 App 取消代码编辑器，到 2026-07 桌面 App 反转为新 ChatGPT 底座（AI-Agent/coding）
 - [[实体_XGBoost]] — 基于梯度提升决策树（GBDT）的高性能开源算法框架（Skill/python, Skill/data-analysis）

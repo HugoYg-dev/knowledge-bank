@@ -6,7 +6,7 @@ summary: '`matplotlib` 是 Python 生态中最流行的数据可视化框架，�
   dufte 库——通过简短代码自动改造默认 matplotlib 图表样式。`pip install dufte` 安装后，将'
 sources:
 - raw/playbooks/一行代码让 matplotlib 图表变高大上.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 cubox_url: https://cubox.pro/web/card/7128377660480160628
 date_collected: 2023-11-26
 ---
@@ -45,7 +45,7 @@ dufte 自带一套图例风格化策略，只需在绘图过程中用 `dufte.leg
 
 ## 关联
 - 概念：matplotlib样式美化
-- 实体：dufte、[[实体_Pandas]]（同属 data-analysis 可视化工具链）
+- 实体：[[entities/实体_Matplotlib|Matplotlib]]、dufte、[[实体_Pandas]]（同属 data-analysis 可视化工具链）
 - 相关来源：[[Pandas一行代码绘制25种美图]]
 
 ---

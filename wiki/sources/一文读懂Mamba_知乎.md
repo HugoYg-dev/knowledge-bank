@@ -5,7 +5,7 @@ tags:
 summary: 知乎中文解析 Mamba 论文：选择机制动机、硬件感知算法、选择性复制与归纳头任务，作者背景（Albert Gu / Tri Dao）
 sources:
 - raw/articles/一文读懂Mamba：具有选择状态空间的线性时间序列建模 - 知乎.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 ## 来源信息
 
@@ -30,9 +30,8 @@ updated: '2026-07-01'
 - [[概念_Mamba选择机制]] — 选择机制原理
 - [[概念_SSM_状态空间模型]] — SSM 基础
 - [[概念_LTI_线性时不变]] — LTI 局限，motivates 选择机制
-- [[实体_Mamba]] — Mamba 模型
-- [[实体_Albert_Gu]] — Mamba 第一作者
-- [[实体_Tri_Dao]] — Mamba 第二作者，FlashAttention 作者
+- [[实体_Mamba]] — Mamba 模型（含 Albert Gu、Tri Dao 作者背景）
+- [[entities/实体_FlashAttention|实体_FlashAttention]] — Tri Dao 硬件感知注意力主线
 
 ---
 > 📎 **物理文献**：[[raw/articles/一文读懂Mamba：具有选择状态空间的线性时间序列建模 - 知乎.md]]

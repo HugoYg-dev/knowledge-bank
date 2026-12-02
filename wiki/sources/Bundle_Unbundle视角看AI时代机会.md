@@ -5,7 +5,7 @@ tags:
 summary: '**Grammarly 逆袭案例**："有护城河，但没有城堡"的产品'
 sources:
 - raw/articles/把世界拆成最小单元，然后重新拼装 _ 42章经 AI Newsletter.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # Bundle/Unbundle 视角看 AI 时代机会
 
@@ -51,8 +51,7 @@ updated: '2026-07-01'
 - [[概念_Bundle理论]]
 - [[概念_Unbundle_Rebundle规律]]
 - [[实体_Shishir_Mehrotra]]
-- [[实体_Grammarly]]
-- [[实体_Superhuman]]
+- [[实体_Superhuman]] — 原 Grammarly 收购 Coda + Superhuman 后改名合并的统一主体
 
 ---
 > 📎 **物理文献**：[[raw/articles/把世界拆成最小单元，然后重新拼装 _ 42章经 AI Newsletter.md]]

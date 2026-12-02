@@ -8,7 +8,7 @@ summary: 海外独角兽 Cage 梳理 RL Infra 行业全景：RL 环境（应用�
   Training）范式。
 sources:
 - raw/insights/RL Infra 行业全景：环境和 RLaaS 如何加速 RL 的 GPT-3 ....md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 # RL Infra 行业全景：环境和 RLaaS 如何加速 RL 的 GPT-3 时刻
 
@@ -90,8 +90,8 @@ updated: '2026-07-01'
 
 ## 关联实体
 
-- [[实体_Mechanize]]
-- [[实体_Fireworks_AI]]
+- Mechanize（复制训练平台，正文已详述）
+- Fireworks AI（Inference Infra + RFT 代表公司，正文已详述）
 
 ---
 > 📎 **物理文献**：[[raw/insights/RL Infra 行业全景：环境和 RLaaS 如何加速 RL 的 GPT-3 ....md]]

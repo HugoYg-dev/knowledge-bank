@@ -5,7 +5,8 @@ tags:
 summary: HuggingFace 开源的参数高效微调库，集成多种 PEFT 方法。
 sources:
 - wiki/sources/LoRA微调实战_Qwen2.5全流程.md
-updated: '2026-07-06'
+- wiki/sources/LLM后训练技术全景解读.md
+updated: '2026-12-02'
 ---
 
 # 实体：PEFT 库（HuggingFace Parameter-Efficient Fine-Tuning）
@@ -37,5 +38,6 @@ model = model.merge_and_unload()
 ## 相关资源
 
 - [[LoRA微调实战_Qwen2.5全流程]] — 完整实战代码
+- [[LLM后训练技术全景解读]] — 后训练工具链实践推荐
 - [[概念_LoRA_低秩适应微调]] — LoRA 原理
 - [[概念_LoRA与QLoRA显存]] — 显存估算

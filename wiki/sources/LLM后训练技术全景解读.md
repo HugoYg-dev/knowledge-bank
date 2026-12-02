@@ -5,7 +5,7 @@ tags:
 summary: 以 arxiv 2502.21321 为蓝本，全景解读 LLM 后训练：微调（全参/PEFT/LoRA系列/Prompt Tuning）、RL（奖励建模/PPO/DPO/GRPO/过程奖励vs结果奖励）、测试时扩展（CoT/ToT/MCTS/验证器）及挑战与实践
 sources:
 - raw/articles/LLM 后训练技术 - 知乎.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 ## 来源信息
 
@@ -62,7 +62,7 @@ updated: '2026-07-01'
 
 | 工具类型 | 推荐选项 | 核心功能 |
 |------|------|------|
-| 微调框架 | HuggingFace PEFT | LoRA/QLoRA |
+| 微调框架 | [[entities/实体_PEFT库|HuggingFace PEFT]] | LoRA/QLoRA |
 | RLHF 平台 | TRL | PPO/DPO |
 | 推理加速 | vLLM | 分页注意力 |
 | 监控评估 | Weights & Biases | 训练可视化 |
@@ -70,6 +70,7 @@ updated: '2026-07-01'
 ## 关联
 
 - PEFT参数高效微调
+- [[entities/实体_PEFT库|PEFT库]] — 微调实战工具库
 - [[概念_LoRA_低秩适应微调]]
 - [[概念_LoRA与QLoRA显存]]
 - Prefix_Tuning

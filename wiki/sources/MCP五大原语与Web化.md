@@ -2,11 +2,10 @@
 type: source
 tags:
 - AI-Agent/tool-calling
-summary: MCP 联合创建者 David 解构五大原语（Prompt/Resource/Tool/Sampling/Roots），并阐述 MCP Web 化（OAuth
-  2.1 + Streamable HTTP）的未来方向
+summary: MCP 联合创建者 David 解构五大原语（Prompt/Resource/Tool/Sampling/Roots），并阐述 MCP Web 化（OAuth 2.1 + Streamable HTTP）的未来方向
 sources:
 - raw/articles/MCP不止工具调用！MCP联合创建者：绝大多数人用法都太初级！曝MCP五大原语、....md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 ## 来源信息
 
@@ -30,11 +29,10 @@ updated: '2026-07-01'
 ## 关联
 
 - [[概念_MCP六大原语]] — 本文核心：Prompt/Resource/Tool/Sampling/Roots
-- [[概念_MCP协议]] — MCP 基础
+- [[概念_MCP协议]] — MCP 基础（含联合创建者 David Soria Parra 观点沉淀）
 - [[概念_MCP传输方式]] — Streamable HTTP
 - MCP链式调用 — Sampling 实现的链式调用
 - [[实体_Anthropic_Research系统]] — MCP 协议制定方
-- [[实体_David_Soria_Parra]] — MCP 联合创建者
 
 ---
 > 📎 **物理文献**：[[raw/articles/MCP不止工具调用！MCP联合创建者：绝大多数人用法都太初级！曝MCP五大原语、....md]]

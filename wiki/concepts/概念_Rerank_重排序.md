@@ -15,7 +15,7 @@ sources:
 - wiki/sources/优图RAG技术详解.md
 - wiki/sources/向量数据库原理与应用全解析.md
 - wiki/sources/提升RAG问答质量的技术路线.md
-updated: '2026-09-21'
+updated: '2026-12-02'
 aliases:
 - Rerank
 - Reranking
@@ -63,5 +63,5 @@ aliases:
 ## 关联
 
 - 相关概念：[[概念_检索后处理]]、[[概念_Instruct_Embedding_指令增强向量嵌入]]、[[概念_LLM重排序]]、[[概念_分层知识蒸馏]]、[[概念_RAG_Fusion_多查询融合生成]]
-- 实体：[[实体_Qwen3_Embedding]]、[[实体_Cohere_Rerank]]
+- 实体：[[实体_Qwen3_Embedding]]（另工业重排 API 如 Cohere Rerank）
 - 来源：[[为什么用Qwen3_embedding和rerank]]、[[RAG_12痛点与解决方案]]、[[RAG挑战赛冠军方案]]、[[提升RAG问答质量的技术路线]]、[[优图RAG技术详解]]、[[RAG检索_Retrieval入门到精通]]

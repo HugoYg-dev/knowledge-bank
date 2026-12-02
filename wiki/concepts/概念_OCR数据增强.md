@@ -5,7 +5,7 @@ tags:
 summary: OCR 任务数据增强：形态学（腐蚀/膨胀模拟笔画粗细）、噪声（黑/白像素 drop）、变换（旋转/缩放/模糊），用 OneOf 随机组合避免过度叠加。
 sources:
 - wiki/sources/OCR的有效数据增强.md
-updated: '2026-06-26'
+updated: '2026-12-02'
 ---
 
 
@@ -29,5 +29,5 @@ OCR 任务中，通过每次训练时对图像引入小变化来防止过拟合�
 ## 关联
 
 - [[OCR的有效数据增强]]（来源）
-- [[实体_Albumentations]]
+- Albumentations（Python 图像增强库，支持 `OneOf` / `Compose` 组合）
 - [[概念_数据增强_检测]]（检测任务的数据增强对比）

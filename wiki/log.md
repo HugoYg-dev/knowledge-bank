@@ -1,3 +1,16 @@
+## [2026-12-02] merge & prune | 执行低频实体治理（保留 GLM系列，删除 Hugo_Yang，落地 23 边界实体：14 保留+5 补链、4 并入、5 降级清理，同步 wiki/index.md）
+- **核心实体裁定执行**：
+  - `实体_GLM系列`：依用户指示**保留**（不向无关文章强加泛化双链）；
+  - `实体_Hugo_Yang`：依用户指示**删除**，在 `wiki/sources/Vault死链治理与单向推导架构维护复盘` 中无损降级为纯文本作者信息（同步消除文末越级 `[[raw/out-blogs/...]]` 链接隐患）；
+- **23 个 `--threshold 2` 边界实体按建议落地**：
+  - **4 项并入核心锚点**：
+    - `实体_David_Soria_Parra` → 并入 `概念_MCP协议`（更新 `MCP五大原语与Web化`，并移除 `从第一性原理深度拆解_Claude_Agent_Skill_宝玉` 中未在原文提及的误挂载链接）；
+    - `实体_Albert_Gu` + `实体_Tri_Dao` → 并入 `实体_Mamba`（保留学者履历与 `实体_FlashAttention` 硬件感知联动，替换 `一文读懂Mamba_知乎` 引用）；
+    - `实体_Grammarly` → 并入 `实体_Superhuman`（合并 Grammarly 7 亿美元营收/50 万应用分发护城河与 Coda+Superhuman 收购更名主线，更新 `Bundle_Unbundle视角看AI时代机会` 引用）；
+  - **5 项纯单篇工具/机构降级清理**：将 `实体_Albumentations`（`OCR的有效数据增强` / `概念_OCR数据增强`）、`实体_Cohere_Rerank`（`RAG_12痛点与解决方案` / `概念_Rerank_重排序`）、`实体_Fireworks_AI`（`RL_Infra行业全景` / `概念_RLaaS_强化学习即服务`）、`实体_Mechanize`（`RL_Infra行业全景` / `概念_复制训练`）、`实体_R-FCN`（`目标检测入门_基础网络与分类定位权衡` / `概念_位置敏感检测`）无损降级还原为普通纯文本后物理删除实体页；
+  - **14 项保留并补齐 5 个锚点既有来源漏链**：保留 10 个核心技术实体（`Gemma系列`、`Qwen3`、`Qwen2.5-Coder`、`SmolLM3`、`PEFT库`、`Matplotlib`、`COCO数据集`、`Mask_R-CNN`、`MobileNet`、`FPN`）与 4 个高价值机构/产品实体（`Today`、`Jina_AI`、`Dropbox`、`优图实验室`），并为已在 `sources:` 列明但正文遗漏关联双链的 `Gemma系列` / `Qwen3` / `SmolLM3`（`从DeepSeek-V3到Kimi_K2_八种现代LLM架构大比较`、`2025年七大顶流大模型架构`）、`Matplotlib`（`一行代码让matplotlib图表变高大上`）、`PEFT库`（`LLM后训练技术全景解读`）补齐双链；
+- **总索引同步**：自 `wiki/index.md` 精确移除已删/已并的 10 行实体条目，同步更新 `实体_Superhuman` 与 `实体_Mamba` 条目描述。
+
 ## [2026-12-02] merge & prune | 执行低频概念治理与 5 组同义/碎片概念合并（合并 8 篇、降级清理 6 篇、基石补链 3 篇，同步 wiki/index.md）
 - **5 组同义/碎片概念合并与 1 组低频概念并入（共并入并清理 8 篇）**：
   - `概念_LLM幻觉消除技术分类` → `概念_抗幻觉方法`（无损并入 32 种消除技术树、RAG 按时机分类与解码/微调方法，同步更新 `概念_LLM外在幻觉与上下文内幻觉`、`LLM_32种消除幻觉技术综述`、`大模型幻觉陷阱_AGI之路04期` 引用并补齐 `aliases`）；

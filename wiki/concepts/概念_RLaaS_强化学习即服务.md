@@ -7,7 +7,7 @@ summary: RLaaS（Reinforcement Learning as a Service）是为缺乏 RL 人才的
   Palantir 式方案：奖励建模→自动化评分→模型定制与 RFT，通过专有数据飞轮形成行业护城河。
 sources:
 - wiki/sources/RL_Infra行业全景.md
-updated: '2026-09-21'
+updated: '2026-12-02'
 aliases:
 - RLaaS
 - Reinforcement Learning as a Service
@@ -39,4 +39,4 @@ RLaaS（RL-as-a-Service）提供商为企业提供托管的 RL 训练平台和�
 - [[RL_Infra行业全景]]（来源）
 - [[概念_RL环境]]
 - [[概念_RLVR_可验证奖励强化学习]]
-- [[实体_Fireworks_AI]]
+- 代表案例：Fireworks AI（从 Inference Infra 切入 RFT 产品化，与 Vercel 合作代码修复）、Applied Compute、RunRL

@@ -6,7 +6,7 @@ tags:
 summary: Sebastian Raschka 对比 8 种 2024-2025 年现代 LLM 架构的创新点：MLA/MoE/滑动窗口/Post-Norm/NoPE/Muon
 sources:
 - raw/articles/从DeepSeek-V3到Kimi K2：八种现代 LLM 架构大比较.md
-updated: '2026-07-01'
+updated: '2026-12-02'
 ---
 ## 来源信息
 
@@ -63,6 +63,9 @@ updated: '2026-07-01'
 - [[概念_Muon优化器]] — Kimi K2 训练创新
 - [[实体_DeepSeek-V3]] — DeepSeek 模型实体
 - [[实体_Kimi_K2]] — Kimi K2 模型实体
+- [[entities/实体_Gemma系列|Gemma系列]] — Gemma 3 与端侧 Gemma 3n 架构细节
+- [[entities/实体_Qwen3|Qwen3]] — Qwen3 Dense 与 MoE 架构对比
+- [[entities/实体_SmolLM3|SmolLM3]] — SmolLM3 NoPE 位置编码实验
 - Llama4 — Meta Llama 4 模型实体
 - [[2025年七大顶流大模型架构]] — 同主题互补文章
 - [[腾讯混元TurboS技术报告]] — Mamba+MoE 混合架构
