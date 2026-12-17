@@ -1,3 +1,8 @@
+## [2026-12-17] ingest | Clippings 顶层 Batch 3（1 篇）入库并归档
+
+- `Clippings/Skill 路由优化实战：基于真实业务请求的 description 自进化.md` → `raw/articles/Skill 路由优化实战：基于真实业务请求的 description 自进化.md` → `wiki/sources/Skill 路由优化实战：基于真实业务请求的 description 自进化.md`（联动增量更新 `概念_Agent_Skills元工具架构`、`实体_通义千问`）
+- 同步在 `wiki/index.md` 挂载新建的 1 篇 Source。
+
 ## [2026-12-17] ingest | Clippings 顶层 Batch 2（2 篇）入库并归档
 
 - `Clippings/百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利.md` → `raw/articles/百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利.md` → `wiki/sources/百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利.md`（新建 `概念_PACE_渐进式自适应认知扩展`、`实体_InfiX`，联动 `概念_MoE混合专家`）

@@ -4,6 +4,8 @@
 
 ## Sources
 
+- [[Skill 路由优化实战：基于真实业务请求的 description 自进化]] — 鸣翰（千问AI平台）系统阐述针对 Agent 选错 Skill 的 description 自进化闭环：首路由本地即停回放评测、以交付目的解耦相邻入口、三类证据链约束与解耦经验沉淀，将开发集首路由准确率提升至 91.18%（AI-Agent/skill, AI-Agent/tool-calling, AI-Agent/prompt-engineering）
+
 - [[百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利]] — 量子位报道 InfiX 团队发布 InfiX-V1（209B-A14B），提出 PACE 渐进式认知扩展成长范式、InfiGrow 动态平滑生长机制与 InfiEPFlow 通信优化，以百万美元成本从零训练出一线基座模型（LLM/training/pre-train, LLM/arch/MoE, Infra/training）
 - [[终于！我们把DeepSeek超级Agent用明白了]] — Datawhale 王大鹏实战复盘 DeepSeek Super-agent 原型（dsh-superagent-prototype）在飞书群与 GitHub 答疑协作中的落地实践，深度解构讨论串工单化、两级准入、双层会话订阅直通与状态外置四大机制（AI-Agent/coding, AI-Agent/multi-agent, AI-Agent/context-engineering）
 
