@@ -24,7 +24,8 @@ sources:
 - "wiki/sources/2026-09-12_4-speculative-decoding-variants_1a09737e364224e2.md"
 - "wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md"
 - "wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md"
-updated: '2026-11-20'
+- "wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md"
+updated: '2026-12-17'
 ---
 
 # 实体：vLLM
@@ -54,6 +55,10 @@ vLLM 是一个开源 LLM 推理框架（UC Berkeley），以高吞吐量和低�
   1. 2023 年 6 月由 UC Berkeley Sky Computing Lab 首次公开提出 PagedAttention，2025 年 5 月正式成为 PyTorch 基金会托管项目，GitHub 星标约 9.4 万；
   2. 架构上推出硬件插件机制，芯片厂商可在主项目外独立维护后端（如华为昇腾 vllm-ascend、昆仑芯 vLLM-Kunlun、沐曦等），成为国产芯片异构部署的关键适配基座；
   3. 建立“发布即部署”的模型厂商协同机制（如 DeepSeek V3.2-Exp、阿里 Qwen3-Next 均在发布当日或次日即由社区提供原生支持）。
+- [原文陈述] 在 2026-12-05 的低比特浮点量化来源中，vLLM v0.32.0 展现了完善的 FP8 与 FP4 服务化支持：
+  1. **在线 FP8 粒度方案**：支持 `fp8_per_tensor`（张量级）、`fp8_per_channel`（输出通道级，动态 Per-token 激活）与 `fp8_per_block`（128×128 权重块 + 1×128 激活块）；
+  2. **微块 FP4 与模型格式**：支持在线 `--quantization mxfp4`（权重 E2M1 + 每 1×32 E8M0 Scale）、`--quantization mxfp8`（W8A8 需 SM100+）以及离线 ModelOpt 检查点 `modelopt_fp4`（原生 FP4 或 Marlin W4A16 回退）；
+  3. **后端算子统一解耦**：通过 `--linear-backend` 显式指定线性层 Kernel（`cutlass`、`flashinfer_cutlass`、`flashinfer_trtllm`、`marlin`），取代旧版环境变量。
 
 ## 关联
 
@@ -62,10 +67,12 @@ vLLM 是一个开源 LLM 推理框架（UC Berkeley），以高吞吐量和低�
 - [[sources/KV_Cache_Engineering_for_LLM_Serving]]（来源）
 - [[wiki/sources/大模型推理引擎 vLLM 是什么？.md]]（来源）
 - [[wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md]]（来源）
+- [[wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md]]（来源）
 - [[concepts/概念_PagedAttention_分页注意力]]
 - [[concepts/概念_PD_预填充解码分离]]
 - [[概念_KV_Cache_键值缓存]]
 - [[概念_连续批处理]]
 - [[concepts/概念_FlashAttention_快速注意力]]
+- [[concepts/概念_量化|概念_量化]]
 
 

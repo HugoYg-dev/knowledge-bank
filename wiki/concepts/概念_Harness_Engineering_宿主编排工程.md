@@ -31,7 +31,8 @@ sources:
 - "wiki/sources/腾讯开源 LoopForge.md"
 - "wiki/sources/这是一篇把RSI讲明白的科普级综述.md"
 - "wiki/sources/Google悄悄大改了多智能体架构！.md"
-updated: '2026-12-04'
+- "wiki/sources/MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读.md"
+updated: '2026-12-17'
 aliases:
 - Harness Engineering
 - 宿主系统工程
@@ -148,6 +149,11 @@ Beren Millidge 将其进行了精确的硬件系统类比：
    - **两层解耦实现存算分离与 Bring Your Own Machine（BYOM）**：第一层将推进 Agent Loop 的计算（云端无状态弹性容器）与会话状态（持久化数据库）解耦，摆脱单机生命周期限制；第二层将云端 Agent Loop 与用户重状态物理执行环境（未提交修改、内网凭据、本地工具链）解耦，端侧仅需部署轻量无状态 daemon（手）负责执行命令与回传结果，支持日常个人电脑接入及间歇在线设备任务自动唤醒；
    - **双层架构与 Thread 订阅直通**：常驻 Router 层负责跨信道全局交互与分派（支持 Prefill 并行批处理），独立 Worker 层专注单任务高质量执行；同一 Thread 连续事件由程序建立**直接直通（Fast Path）**发往 Worker，避免 Router 中心节点性能拥堵（实证减少 30% 路由决策并节约 37% 读缓存 Token）；
    - **全双工异步 ReAct 与外部 Watchdog Control Loop**：以异步 `start()` / `stop()` 消除前台对话阻塞；在主系统外配置独立的 **Watchdog Session** 作为外部控制回路，兼顾基础设施状态与任务语义进展监控，并支持自然语言在线热修提示词与规则。
+10. **端到端效率函数与三层优化范式（MiniMax Code 实践）**：
+    - MiniMax Code 确立了以 $\text{Efficiency} = \frac{\text{交付的有效工作}}{\text{付出的稀缺成本}}$ 为核心的 Harness 优化目标函数，在与 Claude Code 跑分打平的前提下将 Token 消耗降低 57%：
+      - **Token Efficiency**：首创 **Window Freeze**（字节级冻结系统提示词与工具目录，变更仅后置追加，保住前缀缓存，未命中减少 95%）、**Tool Search**（高频常驻、低频按需动态查询，开销降 23 倍）、**PTC 沙盒过滤**（QuickJS 沙盒就地消化复杂多步调用结果）、**60% 水位提前历史压缩**（保留走通的命令与试错教训）及**网页/桌面语义差异（Semantic Diff）批处理**；
+      - **Attention Efficiency**：**Bunny 主管**（Coordinator + Worker 模式），拆解多任务并跟盯进度，支持 `/btw` 终端旁路插问，建立外置 500-token 规矩账本防漂移，并发现多智能体“大带小”（M4 总管 + Flash 工蜂）省 55%~77% 成本；
+      - **Leverage Efficiency**：开放 `mcode-stack` 研发技能库，首创 **Mini Apps** 人机双轨模式（人看可视化界面，AI 走底层工具接口）。
 
 ## MEA 循环与审计驱动状态转换（LongHorizon-Harness 范式）
 
@@ -173,6 +179,7 @@ Beren Millidge 将其进行了精确的硬件系统类比：
 - [[entities/实体_Piccolo|Piccolo]]：专为 Harness 六类子场景与游戏/数据流提供快速确定性判断的专用决策模型。
 
 - [[entities/实体_Antigravity|Google Antigravity Harness]]：在 `SWE-sweep` 基准上，保持 Gemini 4 Neon 权重不变，仅将 `Mini-SWE harness`（12.8%）替换为原生 `Provider harness`，得分跃升至 **39.0%**（3 倍以上）；单会话 `Orchestrator` 模式通过规划模型（Neon）与轻量执行模型（Hydrogen）按失败/未决条件自动交接，在 `Terminal-Bench 4.0/4.1` 上平均配额降 **24%**、速度提 **19%**。
+- [[entities/实体_MiniMax_Code|MiniMax Code]]：MiniMax 开源的编程智能体系统，首创 Window Freeze 字节级前缀保活、QuickJS 沙盒 PTC 程序化工具调用与 Bunny 协调者架构，在任务评测与 Claude Code 持平的同时降低 57% Token 开销。
 
 ## 来源与参考
 
@@ -195,3 +202,4 @@ Beren Millidge 将其进行了精确的硬件系统类比：
 - [[wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md|Loop engineering, clearly explained!]]
 
 - [[wiki/sources/Google悄悄大改了多智能体架构！.md]]
+- [[wiki/sources/MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读.md]]

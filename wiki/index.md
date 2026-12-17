@@ -4,6 +4,9 @@
 
 ## Sources
 
+- [[AIInfra推理优化(12)：FP8 与 NVFP4MXFP4]] — 草帽路飞（AI Infra Guide）深入解析从 INT 到低比特浮点（FP8、FP4、NVFP4、MXFP4）的量化演进机制、微块缩放（Micro-block Scaling）设计以及在 vLLM 与 GPU 硬件中的落地收益与条件（Infra/serving, Infra/gpu, LLM/inference）
+- [[MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读]] — 赛博禅心解读 MiniMax Code 开源系统与 53 页技术报告：围绕 Token/Attention/Leverage 三层效率，详解 Tool Search、PTC 程序化工具调用、Window Freeze 与 Bunny 协调者等工程落地机制（AI-Agent/coding, AI-Agent/context-engineering, AI-Agent/tool-calling）
+
 - [[Google悄悄大改了多智能体架构！]] — Datawhale 结合官方技术文档与本地客户端/CLI（`2.35.2` / `agy 1.5.6`）静态分析，系统拆解 Google Antigravity 原生 `/swarm` 五层集群架构、单会话 `Orchestrator` 双模型自动交接（Gemini 4 Neon + Hydrogen）、`SWE-sweep` 从 12.8% 跃升至 39.0% 的 Harness 增益，以及 4–5 倍配额消耗下的适用边界（AI-Agent/multi-agent, AI-Agent/coding, AI-Agent/context-engineering）
 - [[为什么AI只会说正确的废话，以及怎么把它逼出舒适区]] — 鸭哥（grapeot）通过控制变量实验阐明：当模型智能跨过门槛后，决定 AI 输出平庸“共识”还是深刻洞察的关键在于个人认知上下文密度；提出基于稳定性筛选的“L1 Observer → L2 Reflector → L3 Axiom”三层蒸馏与渐进式按需加载闭环（AI-Agent/context-engineering, AI-Agent/memory）
 - [[Uber 跑出单月超 100 万次 AI 技能后，发现 Markdown 技能也会腐烂和折旧]] — 鸭哥解读 Uber 5300+ 内部 AI 技能、单月超 100 万次调用复盘：揭示 Markdown 技能的环境腐烂、并发踩踏、上下文膨胀与随底座模型迭代的“技能折旧”现象，以及远端隔离评测、log-papercut、禁用 .mcp.json 改用代码模式与 spec.md 编译实践（AI-Agent/skill, AI-Agent/context-engineering）
@@ -381,6 +384,7 @@
 - [[2026-08-10_Cross-model-KV-cache-transfer-in-LLM-families_19febef2c6003814]] — 介绍同一模型家族内的 KV Cache 跨模型转换：通过跨层线性映射复用既有 Prefill 计算，并明确其跨家族与异构 KV 配置尚未验证。（LLM/inference, Infra/serving）
 
 ## Concepts
+- [[concepts/概念_PTC_程序化工具调用]] — 模型编写并在轻量沙盒（如 QuickJS）中执行代码以聚合过滤多工具调用的中间结果，仅向主上下文回传提炼结论的工具调用范式（AI-Agent/tool-calling, AI-Agent/coding）
 - [[concepts/概念_PD_预填充解码分离]] — 将计算密集的 Prefill 预填充阶段与显存带宽密集的 Decode 解码阶段物理解耦至不同硬件节点运行的分布式大模型推理架构，消除资源争抢并优化端到端吞吐与时延（LLM/inference, Infra/serving）
 - [[concepts/概念_Self_Verification_模型自验证]] — 大模型在不依赖外部标准答案时自主检验产物正误并驱动多轮纠错改进（Verification Loop）的能力与强化学习训练范式，涵盖生成与验证分离规律及 ReVeal、SCoRe、RepExp 三类奖励机制（LLM/training/RL, RSI）
 - [[concepts/概念_Post_Compact_Rehydration_压缩后状态回水]] — 智能体长会话上下文压缩后，通过外挂 Hook 或系统附件将真实历史请求、源码切片与活跃技能等关键 Ground Truth 自动回填至上下文的工程机制（AI-Agent/context-engineering）
@@ -668,6 +672,9 @@
 - [[概念_Agent内存与状态管理]] — 深度对比 State 与 Memory 两个维度的定义与作用边界，构建在宿主系统（Harness Engineering）中单步 Checkpoint 与 Scope 隔离的协作逻辑。（AI-Agent/harness, AI-Agent/memory, state-management）
 
 ## Entities
+
+- [[entities/实体_MiniMax_Code]] — MiniMax 开源的编程智能体系统，首创 PTC 沙盒过滤、Window Freeze 与 Bunny 协调者架构，在保证高任务完成率的同时降低 57% Token 消耗（AI-Agent/coding）
+- [[entities/实体_MiniMax]] — 中国头部大模型与通用人工智能初创企业，推出 MiniMax M2/M4 系列旗舰模型与 MiniMax Code 开源智能体系统（LLM/arch, AI-Agent/coding）
 
 - [[entities/实体_Auto_Ontology]] — NVIDIA 开源的企业元数据自动本体编译与 Agent 暴露工具（Apache 2.0），支持 11 种数据源连接器与只读 MCP Server，在 BIRD-Interact 与 BEAVER Text-to-SQL 评测中排名第一（CaseStudy/data-agent, AI-Agent/tool-calling, RAG/retrieval）
 - [[entities/实体_knowledge-wiki]] — Anthropic 在 claude-quickstarts 开源的 Managed Agents 知识库示范项目，以四阶段多 Agent 将文档预编译为 Agent Knowledge 格式 Markdown Wiki，小模型答题成本暴降 15 倍（RAG/retrieval, AI-Agent/memory, AI-Agent/multi-agent, AI-Agent/context-engineering）

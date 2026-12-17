@@ -1,3 +1,9 @@
+## [2026-12-17] ingest | Clippings 顶层 Batch 1（2 篇）入库并归档
+
+- `Clippings/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md` → `raw/articles/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md` → `wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md`（联动增量更新 `概念_量化`、`实体_NVIDIA`、`实体_vLLM`）
+- `Clippings/MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读.md` → `raw/articles/MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读.md` → `wiki/sources/MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读.md`（新建 `概念_PTC_程序化工具调用`、`实体_MiniMax_Code`、`实体_MiniMax`，联动增量更新 `概念_Harness_Engineering_宿主编排工程`、`概念_上下文工程`）
+- 同步在 `wiki/index.md` 挂载新建的 2 篇 Sources、1 篇 Concept 与 2 篇 Entities。
+
 ## [2026-12-04] ingest | raw/articles/Google悄悄大改了多智能体架构！.md -> wiki/sources/Google悄悄大改了多智能体架构！.md (+ affected pages)
 
 - 归档 `Clippings/Google悄悄大改了多智能体架构！.md` 至 `raw/articles/Google悄悄大改了多智能体架构！.md`，生成 `wiki/sources/Google悄悄大改了多智能体架构！.md`（`tags: ["AI-Agent/multi-agent", "AI-Agent/coding", "AI-Agent/context-engineering"]`），保留 2 幅原文外链架构/基准对比图并追加文末物理链接；
