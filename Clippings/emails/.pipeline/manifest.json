@@ -2749,7 +2749,7 @@
           "reason": null,
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-09_How-HNSW-works,-clearly-explained_1a25d342948c502c.md",
-          "status": "review",
+          "status": "ingested",
           "title": " How HNSW works, clearly explained "
         },
         {
@@ -2773,7 +2773,7 @@
       "id": "1a25d342948c502c",
       "last_error": null,
       "last_seen_at": "2026-12-16T13:00:04+00:00",
-      "lifecycle": "review",
+      "lifecycle": "ingested",
       "reason": null,
       "remote_starred": true,
       "routing": "parsed",
@@ -2808,7 +2808,7 @@
           "reason": null,
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9.md",
-          "status": "review",
+          "status": "ingested",
           "title": " The life of one request inside vLLM "
         },
         {
@@ -2832,7 +2832,7 @@
       "id": "1a261df674a13ca9",
       "last_error": null,
       "last_seen_at": "2026-12-16T13:00:04+00:00",
-      "lifecycle": "review",
+      "lifecycle": "ingested",
       "reason": null,
       "remote_starred": true,
       "routing": "parsed",
@@ -2843,5 +2843,5 @@
   },
   "last_sync_at": "2026-12-16T13:00:04+00:00",
   "schema_version": 2,
-  "updated_at": "2026-12-17T07:50:13+00:00"
+  "updated_at": "2026-12-17T07:57:47+00:00"
 }

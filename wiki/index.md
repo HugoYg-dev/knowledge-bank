@@ -4,6 +4,9 @@
 
 ## Sources
 
+- [[2026-12-09_How-HNSW-works,-clearly-explained_1a25d342948c502c]] — Daily Dose of DS 详细解析 HNSW 分层图检索机制与生产工程考量：跳跃式逐层探查、超参数权衡（k/ef_search/M/ef_construction）、内存预算规划、元数据过滤策略与软删除重建运维（RAG/retrieval, RAG/embedding, Infra/storage）
+- [[2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9]] — Daily Dose of DS 完整追踪一个请求在 vLLM 内部的流转全景：API Server 前置分词与 ZeroMQ 通信、Engine Core 调度与分块预填充（Chunked Prefill）、GPU 连续批处理自回归解码、抢占自愈与 /metrics 首字及流式时延解耦度量（LLM/inference, Infra/serving）
+
 - [[2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb]] — Daily Dose of DS 详细拆解大模型命名字段的各层含义：模型家族/版本/总参数、MoE 激活参数（如 Qwen3.8-2.4T-A95B）、Unsloth Dynamic 量化（UD）、k-quants 分块比例与 GGUF 打包格式（LLM/arch, LLM/inference, Infra/serving）
 - [[2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d]] — Daily Dose of DS 系统解析受限解码（Constrained Decoding）底层原理：基于 Grammar State 动态更新 Token Mask、Logits 置负无穷过滤、XGrammar 编译语法缓存复用及 CPU/GPU 重叠掩码生成机制（LLM/inference, Infra/serving）
 
@@ -392,6 +395,7 @@
 - [[2026-08-10_Cross-model-KV-cache-transfer-in-LLM-families_19febef2c6003814]] — 介绍同一模型家族内的 KV Cache 跨模型转换：通过跨层线性映射复用既有 Prefill 计算，并明确其跨家族与异构 KV 配置尚未验证。（LLM/inference, Infra/serving）
 
 ## Concepts
+- [[concepts/概念_HNSW_分层可导航小世界图]] — 基于多层跳表思想的高维向量近似最近邻搜索（ANNS）图索引算法，通过顶层稀疏长边粗筛与底层密集细查实现亚线性检索加速（RAG/retrieval, RAG/embedding, Infra/storage）
 - [[concepts/概念_PACE_渐进式自适应认知扩展]] — 打破固定规模训练范式，让模型从小体量起步、在训练中横向扩宽专家与纵向加深层数的动态平滑生长预训练范式（LLM/training/pre-train, LLM/arch/MoE, Infra/training）
 - [[concepts/概念_PTC_程序化工具调用]] — 模型编写并在轻量沙盒（如 QuickJS）中执行代码以聚合过滤多工具调用的中间结果，仅向主上下文回传提炼结论的工具调用范式（AI-Agent/tool-calling, AI-Agent/coding）
 - [[concepts/概念_PD_预填充解码分离]] — 将计算密集的 Prefill 预填充阶段与显存带宽密集的 Decode 解码阶段物理解耦至不同硬件节点运行的分布式大模型推理架构，消除资源争抢并优化端到端吞吐与时延（LLM/inference, Infra/serving）

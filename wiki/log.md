@@ -1,3 +1,9 @@
+## [2026-12-17] ingest | 邮件订阅 Batch 5（2 篇）入库并归档
+
+- `Clippings/emails/dailydoseofds/2026-12-09_How-HNSW-works,-clearly-explained_1a25d342948c502c.md` → `raw/articles/2026-12-09_How-HNSW-works,-clearly-explained_1a25d342948c502c.md` → `wiki/sources/2026-12-09_How-HNSW-works,-clearly-explained_1a25d342948c502c.md`（新建 `概念_HNSW_分层可导航小世界图`，联动增量更新 `概念_向量索引方法`）
+- `Clippings/emails/dailydoseofds/2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9.md` → `raw/articles/2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9.md` → `wiki/sources/2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9.md`（联动增量更新 `实体_vLLM`、`概念_连续批处理`）
+- 执行 `mail_pipeline.py reconcile` 完成账本对账（reconciled=2, ingested=101, review=0）；同步在 `wiki/index.md` 挂载新建的 2 篇 Sources 与 1 篇 Concept。
+
 ## [2026-12-17] ingest | 邮件订阅 Batch 4（2 篇）入库并归档
 
 - `Clippings/emails/dailydoseofds/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md` → `raw/articles/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md` → `wiki/sources/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md`（联动增量更新 `概念_量化`、`实体_Unsloth`）

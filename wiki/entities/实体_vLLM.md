@@ -26,6 +26,7 @@ sources:
 - "wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md"
 - "wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md"
 - "wiki/sources/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md"
+- "wiki/sources/2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9.md"
 updated: '2026-12-17'
 ---
 
@@ -61,6 +62,11 @@ vLLM 是一个开源 LLM 推理框架（UC Berkeley），以高吞吐量和低�
   2. **微块 FP4 与模型格式**：支持在线 `--quantization mxfp4`（权重 E2M1 + 每 1×32 E8M0 Scale）、`--quantization mxfp8`（W8A8 需 SM100+）以及离线 ModelOpt 检查点 `modelopt_fp4`（原生 FP4 或 Marlin W4A16 回退）；
   3. **后端算子统一解耦**：通过 `--linear-backend` 显式指定线性层 Kernel（`cutlass`、`flashinfer_cutlass`、`flashinfer_trtllm`、`marlin`），取代旧版环境变量。
 - [原文陈述] 在 2026-12-07 的受限解码来源中，vLLM 被作为工业级推理服务中原生支持受限解码（Constrained Decoding / Guided Decoding）的标准实现，支持传入 Schema 与形式文法，利用后端语法编译器（如 XGrammar）在 Logits 采样阶段进行动态掩码过滤（Token Masking），保证高并发服务中的 100% 结构化输出合规。
+- [原文陈述] 在 2026-12-10 的端到端请求流转解析来源中，vLLM 内部执行流被完整细化：
+  1. **三层组件与 IPC**：API Server（格式化 Chat Template、分词、ZeroMQ 消息队列通信、SSE 流式回传）、Engine Core（Token Budget 与 KV 调度）、GPU Worker（常驻权重前向计算）；
+  2. **分块预填充与动态混部**：超长 Prompt 拆为 Chunked Prefill 分块，跨步与解码中的请求共享同一个 GPU 批次，消除长文本对流式输出的阻塞；
+  3. **显存抢占与 V1 自愈恢复**：高并发显存紧张时主动触发 Preemption 暂停请求退回队列并释放其显存块，V1 架构中通过重算保存的 Token 快速重建 KV Cache；
+  4. **指标驱动优化**：通过 `/metrics` 将首字时延（TTFT，包含队列等待与 Prefill）与流式间隔（ITL / TPOT，受批次混部与抢占影响）严格解耦度量。
 
 ## 关联
 
@@ -71,6 +77,7 @@ vLLM 是一个开源 LLM 推理框架（UC Berkeley），以高吞吐量和低�
 - [[wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md]]（来源）
 - [[wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md]]（来源）
 - [[wiki/sources/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md]]（来源）
+- [[wiki/sources/2026-12-10_The-life-of-one-request-inside-vLLM_1a261df674a13ca9.md]]（来源）
 - [[concepts/概念_PagedAttention_分页注意力]]
 - [[concepts/概念_PD_预填充解码分离]]
 - [[概念_KV_Cache_键值缓存]]
