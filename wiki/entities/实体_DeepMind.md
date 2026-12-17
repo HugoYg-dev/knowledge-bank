@@ -11,7 +11,8 @@ sources:
 - wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md
 - "wiki/sources/RSI，先会verify的模型先享受.md"
 - "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
-updated: '2026-11-30'
+- "wiki/sources/Google悄悄大改了多智能体架构！.md"
+updated: '2026-12-04'
 ---
 # 实体_DeepMind
 
@@ -25,3 +26,5 @@ Google 旗下最顶尖的人工智能研究团队（Google DeepMind），致力�
 ## 关联来源
 - [[sources/GPT5通用验证器与RL探索]]
 - [[wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md|Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯]]
+
+- [[sources/Google悄悄大改了多智能体架构！|Google悄悄大改了多智能体架构！]]

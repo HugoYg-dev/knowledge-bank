@@ -16,7 +16,8 @@ sources:
 - "wiki/sources/A_guide_to_the_anatomy_of_effective_commerce_agents.md"
 - "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
 - "wiki/sources/强烈推荐mattpocock(grill-me)系列skill，分享下我的使用心得.md"
-updated: '2026-11-16'
+- "wiki/sources/Uber 跑出单月超 100 万次 AI 技能后，发现 Markdown 技能也会腐烂和折旧.md"
+updated: '2026-12-03'
 ---
 # 概念：Agent Skills 元工具架构
 

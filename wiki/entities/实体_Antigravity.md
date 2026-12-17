@@ -9,7 +9,8 @@ sources:
 - wiki/sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案.md
 - wiki/sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂.md
 - "wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md"
-updated: '2026-11-30'
+- "wiki/sources/Google悄悄大改了多智能体架构！.md"
+updated: '2026-12-04'
 ---
 
 # 实体：Antigravity
@@ -45,6 +46,12 @@ Antigravity 提供了强大的零侵入扩展机制（配置文件为 `~/.gemini
 - **0 Token 休眠与防漏帖三层机制**：`swarm_wait{since: N}` 触发 `wait-check hook` 终结当前回合实现待机 0 Token，仅被 `@name`、`@all` 或 `@#channel` 唤醒；Stop Hook 竞态闸机拦截“刚闭眼来新帖”并更新 `last_park_blocked_seq`；侧边栏 `statusOf()` 直接检查各成员 `transcript.jsonl` 尾部判活。
 - **工程护栏与权限边界**：支持 `workspace: "share"` 独立工作副本（`kill` 会连带删除副本，需先合并）、`fork` 克隆会话、`swarm{action:"model"}` 保留记忆原地热切模型、`monitor` 巡检员（每 3 分钟依 `last_post_seq` 判卡死，连续约 15 分钟静默则自休眠）、以及用静态 `plan.json` + 确定性前端 `hive.js` 替代旧版常驻 LLM 解说员 `narrator`。Swarm Worker 默认**无 `<subagents>` 权限**，浏览器或生图子代理需留给 Coordinator 代调。
 
+- **单会话双模型协作模式 `Orchestrator`（2026-11-12）**：同一轮任务内由规划模型（默认 Gemini 4 Neon，可选 Carbon 或 Claude Opus 5.5）先只读查看代码并制定方案与重规划条件，再交由轻量执行模型（默认 Gemini 4 Hydrogen）改代码与跑测试；若同一测试连续两次失败、接口返回不符或遇到未决设计选择，控制权自动交回规划模型（`Terminal-Bench 4.0/4.1` 平均配额降 24%、速度提 19%）。
+- **五层集群架构与工程细节（2026-12-02 对 `2.35.2` 桌面端与 `agy 1.5.6` CLI 静态分析）**：
+  - **指挥与通信**：Coordinator 仅调用 `swarm`、`post_message`、`read_board`、`swarm_wait` 四个工具；`board_cache.mjs` 核对 `inode` 与首尾校验字节后按 `since: lastSeq` 增量读取 `board.jsonl`；前端提供带权重有向箭头的 `Graph` 视图回放。
+  - **执行、验收与保障**：Go 运行时提供 `inherit`（默认共享）、`share`（独立工作树）与 `branch`（完整克隆）三种 `workspace` 模式；每 2–4 个执行成员配 1 名只读 `@verifier` 跨模型交叉验收；`@monitor` 针对 5 类停滞每 3 分钟巡检（同停滞约 10 分钟内仅提醒 1 次，连续 3 次无响应或约 15 分钟无新消息休眠）。
+  - **实证与成本边界**：相同 Gemini 4 Neon 权重下，从 `Mini-SWE harness`（12.8%）切换至 Antigravity 原生 `Provider harness` 后，`SWE-sweep` 得分升至 **39.0%**；实际项目中 5 成员集群配额消耗约为单智能体的 **4–5 倍**，仅适合可按目录/模块无冲突拆分且有自动化测试与 `@verifier` 兜底的任务。
+
 ## 关联
 
 - [[entities/实体_Claude_Code|实体_Claude_Code]]
@@ -54,3 +61,5 @@ Antigravity 提供了强大的零侵入扩展机制（配置文件为 `~/.gemini
 - [[concepts/概念_上下文工程|概念_上下文工程]]
 - [[sources/Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案|Antigravity CLI 压缩后无损回水（Post-Compact Rehydration）与跨 fork 溯源方案]]
 - [[sources/反重力 swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂|反重力 /swarm 怎么用？和 Agent Team 差在哪，还能把 Codex 编成工蜂]]
+
+- [[sources/Google悄悄大改了多智能体架构！|Google悄悄大改了多智能体架构！]]

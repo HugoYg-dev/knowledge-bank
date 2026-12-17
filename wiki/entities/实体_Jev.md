@@ -9,7 +9,8 @@ sources:
   - "wiki/sources/一文拆解Jev架构_一个判断模型是怎么被拼出来的.md"
   - "wiki/sources/ms-swift倾情奉献_决策模型从原理到上手定制.md"
   - "wiki/sources/Piccolo：递归自我进化的决策模型.md"
-updated: "2026-11-06"
+  - "wiki/sources/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md"
+updated: "2026-12-03"
 ---
 
 # 实体：Jev
@@ -75,7 +76,7 @@ updated: "2026-11-06"
 - **开源对标实体**：[[entities/实体_Laya|实体_Laya]]（421M 开源端到端非自回归决策模型）、[[entities/实体_Piccolo|实体_Piccolo]]（基于 RSI 框架的自进化决策模型）
 - **商业竞争实体**：[[entities/实体_OpenAI|实体_OpenAI]]（Decisions 接口）
 - **核心概念**：[[concepts/概念_Decision_Model_专用判断模型|Decision Model (专用判断模型)]]、[[concepts/概念_RLCD校准决策强化学习|RLCD校准决策强化学习]]、[[concepts/概念_分类模型校准|分类模型校准]]、[[concepts/概念_LLM模型路由|LLM 模型路由]]、[[concepts/概念_连续批处理|概念_连续批处理]]、[[concepts/概念_KV_Cache_键值缓存|概念_KV_Cache]]
-- **应用场景**：[[entities/实体_Claude_Code|Claude Code]] 与 [[entities/实体_Codex|Codex]] 工具执行前置拦截、[[entities/实体_LangChain|LangChain]] 路由中间件
+- **应用场景**：[[entities/实体_Claude_Code|Claude Code]] 与 [[entities/实体_Codex|Codex]] 工具执行前置拦截、[[entities/实体_LangChain|LangChain]] 路由中间件、[[concepts/概念_SAG_动态超边结构化检索增强生成|SAG2]] 查询时多跳证据相关性判断
 
 ## 来源与参考
 
@@ -85,3 +86,4 @@ updated: "2026-11-06"
 - [[wiki/sources/一文拆解Jev架构_一个判断模型是怎么被拼出来的.md|一文拆解Jev架构：一个判断模型是怎么被拼出来的]]
 - [[wiki/sources/ms-swift倾情奉献_决策模型从原理到上手定制.md|ms-swift倾情奉献：决策模型的从原理到上手定制]]
 - [[wiki/sources/Piccolo：递归自我进化的决策模型.md|Piccolo：递归自我进化的决策模型]]
+- [[wiki/sources/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md|SAG2发布：新SOTA，提速7000倍，零向量，纯文件]]

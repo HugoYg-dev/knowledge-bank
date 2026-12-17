@@ -14,7 +14,8 @@ sources:
 - wiki/sources/Google DeepMind 资深工程师建议：换用 Gemini 4 Neon 后，改掉这 5 个旧习惯.md
 - "wiki/sources/RSI，先会verify的模型先享受.md"
 - "wiki/sources/万字复盘Codex_模型公司如何做产品的典型故事.md"
-updated: '2026-11-30'
+- "wiki/sources/Google悄悄大改了多智能体架构！.md"
+updated: '2026-12-04'
 ---
 
 # 实体：Gemini
@@ -33,6 +34,8 @@ updated: '2026-11-30'
 - **Gemini 4 Neon（2026-11）**：具备 100 万 Token 上下文窗口与强推理/编码能力，能够自适应匹配周边代码库风格并遵循单次写入 JSON Schema 的工具约束；配合按需加载 Skill、视觉自检与 Handoff/Fork 会话工作流可显著减少旧规则冲突带来的思考损耗。
 
 ---
+
+- **Gemini 4 Neon & Gemini 4 Hydrogen（2026-11 双模型协同）**：Gemini 4 Neon 为 [[entities/实体_Antigravity|Antigravity]] `Orchestrator` 默认规划模型，Artificial Analysis Coding Agent Index 达 58.6 分居首，默认 `high` 推理下单项成本比 Gemini 4 Carbon 低 32%；同一权重从 `Mini-SWE harness`（12.8%）切至 Antigravity 原生 `Provider harness` 后 `SWE-sweep` 跃升至 **39.0%**。轻量执行模型 Gemini 4 Hydrogen（2026-11-12 发布）在 `Terminal-Bench 4.1` 达 **57%** 通过率（为 Gemini 3.8 Flash 18.2% 的三倍以上）。
 
 ## 相关概念与链接
 

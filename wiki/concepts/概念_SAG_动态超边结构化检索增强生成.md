@@ -7,7 +7,8 @@ summary: 基于查询时动态超边的 SQL 检索增强生成架构（SAG），
   RAG 多跳断链与 GraphRAG 离线建图成本高昂的痛点。
 sources:
 - wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md
-updated: '2026-09-21'
+- wiki/sources/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md
+updated: '2026-12-03'
 aliases:
 - SAG
 - Structured Augmented Generation
@@ -105,6 +106,15 @@ graph TD
 
 ---
 
+## 演进：SAG2（无 LLM 建库与零向量纯文件架构）
+
+2026 年 10 月，智跃深空（Zleap）发布 **SAG2**（[arXiv:2610.22588](https://arxiv.org/abs/2610.22588)）及开源桌面应用 SAG Wiki，将“查询时动态超边”进一步轻量化：
+- **零向量、免 LLM 建库**：取消入库阶段的 LLM 事项/实体抽取与 Embedding 向量化，直接基于 [[concepts/概念_BM25_最佳匹配25算法|BM25]] 建立原文关键词倒排索引并存入单文件 SQLite；在 MuSiQue（11,656 段落）上建库耗时从 SAG 的 4.57 小时降至 2.36 秒（提速约 7,000 倍），在 511,962 份文档（约 24.65 亿字符）上建库耗时 8 分 32 秒（约每百万字符 200 毫秒）。
+- **“关键词—段落”动态超边 + JEV 查询时判断**：将一代的“事项 → 实体 → 事项”改为直接来自原文的“段落 → 关键词 → 段落”动态超边，由 BM25 初筛后交由专用判断模型 [[entities/实体_Jev|Jev]] 评估相关性并提取关键词多跳扩展（本地部署亦可用 Rerank 模型替代）。
+- **SOTA 表现与 Agent 集成**：在 MuSiQue Recall@5 达 80.68%（Recall@10 达 86.62%）、2WikiMultiHopQA 97.35%、HotpotQA 98.45%；在 511,962 份企业文档 EnterpriseRAG-Bench 上文档 Recall@10 达 81.10%；与 Bash Agent 结合在 MuSiQue 上 Recall@10 升至 95.39%，替代 `grep` 时 Token 消耗减少约三分之二。
+
+---
+
 ## 关联概念与实体
 
 - **关联概念**：
@@ -120,3 +130,4 @@ graph TD
 
 > 📎 **来源摘要**：
 > - [[wiki/sources/再见RAG！AI知识库还得是SAG，又快又准～.md]]
+> - [[wiki/sources/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md]]

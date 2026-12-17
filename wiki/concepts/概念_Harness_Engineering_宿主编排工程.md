@@ -30,7 +30,8 @@ sources:
 - "wiki/sources/新模型Jev_爆红一周_不生成文字只输出概率却被玩出了花.md"
 - "wiki/sources/腾讯开源 LoopForge.md"
 - "wiki/sources/这是一篇把RSI讲明白的科普级综述.md"
-updated: '2026-12-02'
+- "wiki/sources/Google悄悄大改了多智能体架构！.md"
+updated: '2026-12-04'
 aliases:
 - Harness Engineering
 - 宿主系统工程
@@ -171,6 +172,8 @@ Beren Millidge 将其进行了精确的硬件系统类比：
 - [[entities/实体_方舟AI会场_Harness|淘天方舟 AI 会场 Harness]]：支持 C 端投放与真实货品运营的业务 Harness，通过会场域三维认知、OSS 虚拟工作区与确定性质检自迭代环境，突破 AI 生成仅停留在静态 Demo 页面的局限。
 - [[entities/实体_Piccolo|Piccolo]]：专为 Harness 六类子场景与游戏/数据流提供快速确定性判断的专用决策模型。
 
+- [[entities/实体_Antigravity|Google Antigravity Harness]]：在 `SWE-sweep` 基准上，保持 Gemini 4 Neon 权重不变，仅将 `Mini-SWE harness`（12.8%）替换为原生 `Provider harness`，得分跃升至 **39.0%**（3 倍以上）；单会话 `Orchestrator` 模式通过规划模型（Neon）与轻量执行模型（Hydrogen）按失败/未决条件自动交接，在 `Terminal-Bench 4.0/4.1` 上平均配额降 **24%**、速度提 **19%**。
+
 ## 来源与参考
 
 - [[sources/刚刚，DeepSeek Harness震撼开源：一切皆插件|刚刚，DeepSeek Harness震撼开源：一切皆插件]]
@@ -190,3 +193,5 @@ Beren Millidge 将其进行了精确的硬件系统类比：
 - [[wiki/sources/Brownfield_Agentic_Engineering.md|Brownfield Agentic Engineering]]
 - [[wiki/sources/阿里高德 LongHorizon-Harness 框架：使用审计状态机重构Agent执行流程.md]]
 - [[wiki/sources/2026-06-24_Loop-engineering,-clearly-explained!_19ef72.md|Loop engineering, clearly explained!]]
+
+- [[wiki/sources/Google悄悄大改了多智能体架构！.md]]

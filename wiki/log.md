@@ -1,3 +1,19 @@
+## [2026-12-04] ingest | raw/articles/Google悄悄大改了多智能体架构！.md -> wiki/sources/Google悄悄大改了多智能体架构！.md (+ affected pages)
+
+- 归档 `Clippings/Google悄悄大改了多智能体架构！.md` 至 `raw/articles/Google悄悄大改了多智能体架构！.md`，生成 `wiki/sources/Google悄悄大改了多智能体架构！.md`（`tags: ["AI-Agent/multi-agent", "AI-Agent/coding", "AI-Agent/context-engineering"]`），保留 2 幅原文外链架构/基准对比图并追加文末物理链接；
+- 增量更新 3 个实体页（`实体_Antigravity`、`实体_Gemini`、`实体_DeepMind`）与 2 个概念页（`概念_多智能体协调`、`概念_Harness_Engineering_宿主编排工程`），0 新建实体/概念；
+- 同步挂载 `wiki/index.md` 并即用即清删除 `tmp/sanitized/` 对应临时视图。
+
+## [2026-12-03] ingest | Clippings 顶层 Batch 2（2 篇）入库并归档
+
+- `Clippings/为什么AI只会说正确的废话，以及怎么把它逼出舒适区.md` → `raw/articles/为什么AI只会说正确的废话，以及怎么把它逼出舒适区.md` → `wiki/sources/为什么AI只会说正确的废话，以及怎么把它逼出舒适区.md`（联动更新 `实体_鸭哥`、`概念_上下文工程`）
+- `Clippings/Uber 跑出单月超 100 万次 AI 技能后，发现 Markdown 技能也会腐烂和折旧.md` → `raw/articles/Uber 跑出单月超 100 万次 AI 技能后，发现 Markdown 技能也会腐烂和折旧.md` → `wiki/sources/Uber 跑出单月超 100 万次 AI 技能后，发现 Markdown 技能也会腐烂和折旧.md`（联动更新 `实体_鸭哥`、`概念_上下文工程`、`概念_Agent_Skills元工具架构`）
+
+## [2026-12-03] ingest | Clippings 顶层 Batch 1（2 篇）入库并归档
+
+- `Clippings/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md` → `raw/articles/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md` → `wiki/sources/SAG2发布：新SOTA，提速7000倍，零向量，纯文件.md`（联动更新 `概念_SAG_动态超边结构化检索增强生成`、`实体_Jev`）
+- `Clippings/团队中共享 AI skills 的原则与方法.md` → `raw/articles/团队中共享 AI skills 的原则与方法.md` → `wiki/sources/团队中共享 AI skills 的原则与方法.md`（联动更新 `实体_鸭哥`）
+
 ## [2026-12-02] reconcile | 完成模块 2 §3 四项跨源主张对账（上下文压缩、LLM 模型路由、扩散 LLM 延迟、单模型+Skills vs 多智能体）
 
 - **上下文压缩与 Prefix Cache 成本**（`wiki/concepts/概念_上下文工程.md`）：补齐 `100K → 10K`（Read 0.1x vs Write 1.25x，单次 +25% 且周期性重触重置缓存）算术前提，并新增跨源权衡与时间演进小节，并列呈现质量预算（Loop Engineering）、TTL/LMCache（方舟/Daily Dose）、100 万窗口 Handoff+Fork（DeepMind）与 Codex Token Budget / Antigravity Rehydration 演进。

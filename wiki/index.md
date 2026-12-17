@@ -4,6 +4,11 @@
 
 ## Sources
 
+- [[Google悄悄大改了多智能体架构！]] — Datawhale 结合官方技术文档与本地客户端/CLI（`2.35.2` / `agy 1.5.6`）静态分析，系统拆解 Google Antigravity 原生 `/swarm` 五层集群架构、单会话 `Orchestrator` 双模型自动交接（Gemini 4 Neon + Hydrogen）、`SWE-sweep` 从 12.8% 跃升至 39.0% 的 Harness 增益，以及 4–5 倍配额消耗下的适用边界（AI-Agent/multi-agent, AI-Agent/coding, AI-Agent/context-engineering）
+- [[为什么AI只会说正确的废话，以及怎么把它逼出舒适区]] — 鸭哥（grapeot）通过控制变量实验阐明：当模型智能跨过门槛后，决定 AI 输出平庸“共识”还是深刻洞察的关键在于个人认知上下文密度；提出基于稳定性筛选的“L1 Observer → L2 Reflector → L3 Axiom”三层蒸馏与渐进式按需加载闭环（AI-Agent/context-engineering, AI-Agent/memory）
+- [[Uber 跑出单月超 100 万次 AI 技能后，发现 Markdown 技能也会腐烂和折旧]] — 鸭哥解读 Uber 5300+ 内部 AI 技能、单月超 100 万次调用复盘：揭示 Markdown 技能的环境腐烂、并发踩踏、上下文膨胀与随底座模型迭代的“技能折旧”现象，以及远端隔离评测、log-papercut、禁用 .mcp.json 改用代码模式与 spec.md 编译实践（AI-Agent/skill, AI-Agent/context-engineering）
+- [[SAG2发布：新SOTA，提速7000倍，零向量，纯文件]] — 智跃 Zleap 发布无 LLM 建库、零向量索引的纯文件多跳检索框架 SAG2 及桌面应用 SAG Wiki：以 BM25 + 关键词—段落动态超边 + JEV 查询时判断实现建库提速约 7000 倍（MuSiQue 从 4.57 小时降至 2.36 秒），并在 MuSiQue（80.68% R@5）、2WikiMultiHopQA、HotpotQA 及 51 万企业文档 EnterpriseRAG-Bench（81.10% R@10）刷新 SOTA（RAG/retrieval, RAG/query）
+- [[团队中共享 AI skills 的原则与方法]] — 鸭哥探讨将 Context Infrastructure 从个人扩展至团队：提出“共享池 + 个人 INDEX + baseline INDEX + Heartbeat 定期扫描 + 跨人引用变更 Review”四部件机制，放弃唯一权威版本，以空间维度稳定性让团队共识自然浮现（AI-Agent/skill, AI-Agent/context-engineering）
 - [[NVIDIA 开源 Auto Ontology：自动生成实体暴露给Agent]] — NVIDIA 开源企业元数据自动本体编译与 Agent 暴露工具（Apache 2.0），通过混合 SQL/规则与 LLM 编译至 Postgres+pgvector，经只读 MCP/REST API/Skill 暴露给 Agent，在 BIRD-Interact 与 BEAVER 评测中排名第一（CaseStudy/data-agent, AI-Agent/tool-calling, RAG/retrieval）
 - [[传统 RAG 要变天了？Anthropic 开源新范式：小模型答题逼近大模型，成本暴降 15 倍]] — Anthropic 在 claude-quickstarts 开源 knowledge-wiki：基于 Managed Agents 四阶段多 Agent 将文档“写时编译”为带来源、历史封存与冲突标记的 Markdown Wiki，使 Haiku 5.5 查库达 91.9 分（逼近 Sonnet 5.5 搜原文 92.8 分）且单次成本降 15 倍（约 240 问回本）（RAG/retrieval, AI-Agent/memory, AI-Agent/multi-agent, AI-Agent/context-engineering）
 - [[基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队的AI Coding实践]] — 淘宝直播互动团队（乔羽、青忻、达一）面向 Coding Agent 构建 LiveX Wiki 的工程实践：以“业务域—业务场景—共享知识”三层结构结合 LLM Wiki 编纂、OKF 轻量表达、5 步渐进披露消费协议与 Git 受控发布，在两批端到端生码测评中较无知识库基线平均相对提升约 39.15%，较既有 RAG 基线平均提升约 30.1%（AI-Agent/coding, AI-Agent/context-engineering, RAG/retrieval）
