@@ -27,6 +27,8 @@ ehthumbs.db
 .mcp.json
 .codex/config.toml
 .agents/mcp_config.json
+opencode.json
+.opencode/
 
 # Python 缓存
 __pycache__/
