@@ -4,6 +4,9 @@
 
 ## Sources
 
+- [[2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb]] — Daily Dose of DS 详细拆解大模型命名字段的各层含义：模型家族/版本/总参数、MoE 激活参数（如 Qwen3.8-2.4T-A95B）、Unsloth Dynamic 量化（UD）、k-quants 分块比例与 GGUF 打包格式（LLM/arch, LLM/inference, Infra/serving）
+- [[2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d]] — Daily Dose of DS 系统解析受限解码（Constrained Decoding）底层原理：基于 Grammar State 动态更新 Token Mask、Logits 置负无穷过滤、XGrammar 编译语法缓存复用及 CPU/GPU 重叠掩码生成机制（LLM/inference, Infra/serving）
+
 - [[Skill 路由优化实战：基于真实业务请求的 description 自进化]] — 鸣翰（千问AI平台）系统阐述针对 Agent 选错 Skill 的 description 自进化闭环：首路由本地即停回放评测、以交付目的解耦相邻入口、三类证据链约束与解耦经验沉淀，将开发集首路由准确率提升至 91.18%（AI-Agent/skill, AI-Agent/tool-calling, AI-Agent/prompt-engineering）
 
 - [[百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利]] — 量子位报道 InfiX 团队发布 InfiX-V1（209B-A14B），提出 PACE 渐进式认知扩展成长范式、InfiGrow 动态平滑生长机制与 InfiEPFlow 通信优化，以百万美元成本从零训练出一线基座模型（LLM/training/pre-train, LLM/arch/MoE, Infra/training）

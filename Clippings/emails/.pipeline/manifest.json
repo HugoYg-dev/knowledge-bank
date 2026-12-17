@@ -2645,7 +2645,7 @@
           "reason": null,
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md",
-          "status": "review",
+          "status": "ingested",
           "title": " How to actually read an LLM's name "
         },
         {
@@ -2669,7 +2669,7 @@
       "id": "1a23401715494bfb",
       "last_error": null,
       "last_seen_at": "2026-12-16T13:00:04+00:00",
-      "lifecycle": "review",
+      "lifecycle": "ingested",
       "reason": null,
       "remote_starred": true,
       "routing": "parsed",
@@ -2687,10 +2687,10 @@
           },
           "file": "2026-12-07_A-tricky-AI-engineering-interview-question_1a252bc45c676f4d.md",
           "id": "1a252bc45c676f4d:1",
-          "reason": null,
+          "reason": "manual_delete",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-07_A-tricky-AI-engineering-interview-question_1a252bc45c676f4d.md",
-          "status": "review",
+          "status": "rejected",
           "title": " A tricky AI engineering interview question: "
         },
         {
@@ -2704,7 +2704,7 @@
           "reason": null,
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md",
-          "status": "review",
+          "status": "ingested",
           "title": " How constrained decoding works "
         }
       ],
@@ -2714,7 +2714,7 @@
       "id": "1a252bc45c676f4d",
       "last_error": null,
       "last_seen_at": "2026-12-16T13:00:04+00:00",
-      "lifecycle": "review",
+      "lifecycle": "ingested",
       "reason": null,
       "remote_starred": true,
       "routing": "parsed",
@@ -2732,10 +2732,10 @@
           },
           "file": "2026-12-09_Run-LLM,-speech,-vision,-imagevideo-generation,-and-more-on-any-device-(100%-local)_1a25d342948c502c.md",
           "id": "1a25d342948c502c:1",
-          "reason": null,
+          "reason": "manual_delete",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-09_Run-LLM,-speech,-vision,-imagevideo-generation,-and-more-on-any-device-(100%-local)_1a25d342948c502c.md",
-          "status": "review",
+          "status": "rejected",
           "title": " Run LLM, speech, vision, image/video generation, and more on any device (100% local): "
         },
         {
@@ -2760,10 +2760,10 @@
           },
           "file": "2026-12-09_Anatomy-of-an-AI-Software-Factory!_1a25d342948c502c.md",
           "id": "1a25d342948c502c:3",
-          "reason": null,
+          "reason": "manual_delete",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-09_Anatomy-of-an-AI-Software-Factory!_1a25d342948c502c.md",
-          "status": "review",
+          "status": "rejected",
           "title": " Anatomy of an AI Software Factory! "
         }
       ],
@@ -2791,10 +2791,10 @@
           },
           "file": "2026-12-10_Big-win-for-on-device-AI!_1a261df674a13ca9.md",
           "id": "1a261df674a13ca9:1",
-          "reason": null,
+          "reason": "manual_delete",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-10_Big-win-for-on-device-AI!_1a261df674a13ca9.md",
-          "status": "review",
+          "status": "rejected",
           "title": " Big win for on-device AI! "
         },
         {
@@ -2819,10 +2819,10 @@
           },
           "file": "2026-12-10_A-10-week-Roadmap-to-Run-LLMs-in-Production_1a261df674a13ca9.md",
           "id": "1a261df674a13ca9:3",
-          "reason": null,
+          "reason": "manual_delete",
           "source_key": "dailydoseofds",
           "staging_file": "dailydoseofds/2026-12-10_A-10-week-Roadmap-to-Run-LLMs-in-Production_1a261df674a13ca9.md",
-          "status": "review",
+          "status": "rejected",
           "title": " A 10-week Roadmap to Run LLMs in Production "
         }
       ],
@@ -2843,5 +2843,5 @@
   },
   "last_sync_at": "2026-12-16T13:00:04+00:00",
   "schema_version": 2,
-  "updated_at": "2026-12-17T07:03:36+00:00"
+  "updated_at": "2026-12-17T07:50:13+00:00"
 }

@@ -1,3 +1,9 @@
+## [2026-12-17] ingest | 邮件订阅 Batch 4（2 篇）入库并归档
+
+- `Clippings/emails/dailydoseofds/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md` → `raw/articles/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md` → `wiki/sources/2026-12-01_How-to-actually-read-an-LLM's-name_1a23401715494bfb.md`（联动增量更新 `概念_量化`、`实体_Unsloth`）
+- `Clippings/emails/dailydoseofds/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md` → `raw/articles/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md` → `wiki/sources/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md`（联动增量更新 `概念_结构化输出`、`实体_vLLM`）
+- 执行 `mail_pipeline.py reconcile` 完成账本对账（reconciled=2, ingested=99）；同步在 `wiki/index.md` 挂载新建的 2 篇 Sources。
+
 ## [2026-12-17] ingest | Clippings 顶层 Batch 3（1 篇）入库并归档
 
 - `Clippings/Skill 路由优化实战：基于真实业务请求的 description 自进化.md` → `raw/articles/Skill 路由优化实战：基于真实业务请求的 description 自进化.md` → `wiki/sources/Skill 路由优化实战：基于真实业务请求的 description 自进化.md`（联动增量更新 `概念_Agent_Skills元工具架构`、`实体_通义千问`）

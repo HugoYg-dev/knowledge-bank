@@ -25,6 +25,7 @@ sources:
 - "wiki/sources/2026-11-25_KV-cache-aware-load-balancing,-clearly-explained_1a21037236520600.md"
 - "wiki/sources/腾讯15年资深后台工程师_转战大模型推理的抉择.md"
 - "wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md"
+- "wiki/sources/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md"
 updated: '2026-12-17'
 ---
 
@@ -59,6 +60,7 @@ vLLM 是一个开源 LLM 推理框架（UC Berkeley），以高吞吐量和低�
   1. **在线 FP8 粒度方案**：支持 `fp8_per_tensor`（张量级）、`fp8_per_channel`（输出通道级，动态 Per-token 激活）与 `fp8_per_block`（128×128 权重块 + 1×128 激活块）；
   2. **微块 FP4 与模型格式**：支持在线 `--quantization mxfp4`（权重 E2M1 + 每 1×32 E8M0 Scale）、`--quantization mxfp8`（W8A8 需 SM100+）以及离线 ModelOpt 检查点 `modelopt_fp4`（原生 FP4 或 Marlin W4A16 回退）；
   3. **后端算子统一解耦**：通过 `--linear-backend` 显式指定线性层 Kernel（`cutlass`、`flashinfer_cutlass`、`flashinfer_trtllm`、`marlin`），取代旧版环境变量。
+- [原文陈述] 在 2026-12-07 的受限解码来源中，vLLM 被作为工业级推理服务中原生支持受限解码（Constrained Decoding / Guided Decoding）的标准实现，支持传入 Schema 与形式文法，利用后端语法编译器（如 XGrammar）在 Logits 采样阶段进行动态掩码过滤（Token Masking），保证高并发服务中的 100% 结构化输出合规。
 
 ## 关联
 
@@ -68,11 +70,13 @@ vLLM 是一个开源 LLM 推理框架（UC Berkeley），以高吞吐量和低�
 - [[wiki/sources/大模型推理引擎 vLLM 是什么？.md]]（来源）
 - [[wiki/sources/非算法工程师也能看懂_推理框架的来龙去脉.md]]（来源）
 - [[wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md]]（来源）
+- [[wiki/sources/2026-12-07_How-constrained-decoding-works_1a252bc45c676f4d.md]]（来源）
 - [[concepts/概念_PagedAttention_分页注意力]]
 - [[concepts/概念_PD_预填充解码分离]]
 - [[概念_KV_Cache_键值缓存]]
 - [[概念_连续批处理]]
 - [[concepts/概念_FlashAttention_快速注意力]]
 - [[concepts/概念_量化|概念_量化]]
+- [[concepts/概念_结构化输出|概念_结构化输出]]
 
 
