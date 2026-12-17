@@ -11,7 +11,8 @@ sources:
   - "wiki/sources/便宜的模型越来越多，怎么判断它能不能胜任我的 Agent 工作.md"
   - "wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md"
   - "wiki/sources/腾讯开源 LoopForge.md"
-updated: "2026-11-24"
+  - "wiki/sources/终于！我们把DeepSeek超级Agent用明白了.md"
+updated: "2026-12-17"
 ---
 
 # 概念：Super Agent（超级智能体）
@@ -53,12 +54,18 @@ Super Agent 在系统工程上打破了“单会话大包大揽”的传统模�
   - 各个 Worker 上下文彼此物理隔离，挂载完整执行工具链与主力模型，在独立上下文中专注单一任务，彻底消除多任务交叉污染与上下文腐化（Context Rot）；
   - **状态聚合回复**：Worker 不直接向外部信道输出推理与工具细节，其状态向 Router 汇报并由 Router 统一对外部输出，消除多会话争抢回复的混乱。
 
-### 2.2 事件驱动与 Thread 订阅直通（Fast Path / Slow Path）
-- **Trigger 与两级过滤**：
-  - 针对环境事件“高噪音、低触发率”特征，先通过程序层白名单与规则进行快速准入检查（Fast Path），仅将候选事件交由语义层 LLM 提示词判断（Slow Path）；
+### 2.2 事件驱动、两级准入过滤与 Thread 订阅直通（Fast Path / Slow Path）
+- **六步闭环流转（`Source → Trigger → Thread → Eval → Ticket → Channel`）**：
+  - 最外层读写分离：读入口（`Source`）采集外部事件（飞书/GitHub 等）保存为不可变触发事件（`Trigger`）并按平台原生结构归入讨论串（`Thread`），回信地址（`Channel`）仅保存路由坐标；
+  - 严禁靠向量语义猜测强行合并跨讨论串；同一讨论串单并发评估，排队防抢跑。
+- **两级准入过滤（Gate + Assessment）**：
+  - **第一道 `Gate`（确定性代码准入）**：不读文本正文，纯依据平台验证身份、群范围与是否点名机器人分流，白名单显式点名直通，无关消息直接过滤，推断候选流入第二道；
+  - **第二道 `Assessment`（模型语义研判）**：先经候选卡片快筛排除日常寒暄（如天气/聚餐），剩余候选核验三项事实（行动诉求明确、目标状态确立、无需新增未决设计决策），立项后写入绑定策略版本的不可变授权（`Mandate`）。
 - **Thread 订阅与直通（Direct-pass Routing）**：
-  - 同一话题或 Pull Request 的连续事件构成 **Thread**。Router 分派任务后 Worker 直接订阅该 Thread；
-  - 同一 Thread 的后续事件由程序**直接直通（Fast Path）**发往已订阅的 Worker，无需 Router 中转；消融实证直通机制减少了 Router 30% 决策负担并节省 37% 读缓存 Token。多 Worker 订阅同 Thread 时可自动感知彼此操作并协同。
+  - 工单一经立项自动订阅该 Thread；后续讨论串消息**绕过 Router 直接直通（Fast Path）送达 Worker**，消融实验实证减少 30% 路由判断并节省 37% 读缓存 Token；超出原工单范围时触发越界交回（Handback）。
+- **状态外置事务与休眠唤醒（Dormant）**：
+  - 数据库事务内“先落盘、后派工发信”，计算资源随毁随建防进程重启丢单；
+  - 分级完结边界：答疑交付即闭环，代码修改须等关联 PR 合入/关闭；完结后讨论串转入**休眠（dormant）状态**，真人再次跟帖直接唤醒原工单派工，免重新立项。
 
 ### 2.3 上下文组织：Inline & Spill 与链式召回（Chain of Recall）
 - **上下文 Cache 化管理**：
@@ -89,7 +96,7 @@ Super Agent 在系统工程上打破了“单会话大包大揽”的传统模�
 
 | 系统 / 方案 | 架构角色与落地实现 | 关键工程特性 |
 | :--- | :--- | :--- |
-| **DeepSeek Super-agent 原型 (`dsh-superagent-prototype`)** | DeepSeek Harness 团队官方研究原型与落地实践：双层架构（常驻 Router + 隔离 Worker）与事件驱动系统 | 基于 [[entities/实体_DeepSeek_Harness|DeepSeek Harness]] 微内核；支持 IM 与 GitHub 跨信道连续推进、群聊无人 @ 主动识别缺陷提 PR、Thread 订阅直通（节省 37% 读缓存 Token）、异步 ReAct Loop 全双工交互、BYOM 存算分离与外部 Watchdog 自愈 |
+| **DeepSeek Super-agent 原型 (`dsh-superagent-prototype`)** | DeepSeek Harness 团队官方研究原型与 Datawhale 团队实战落地：双层架构（常驻 Router + 隔离 Worker）与事件驱动系统 | 基于 [[entities/实体_DeepSeek_Harness|DeepSeek Harness]] 微内核；支持飞书群与 GitHub 跨信道连续推进、无人 @ 主动识别意图立项并在 65 秒内答疑、讨论串休眠唤醒（Dormant）、Thread 订阅直通（任务完成时间 p95 从 29.5 分钟降至 15.7 分钟，节省 37% 读缓存 Token）、异步 ReAct Loop 全双工交互、BYOM 存算分离与外部 Watchdog 自愈 |
 | **[[entities/实体_HiRoute|HiRoute]] + Hermes/OpenCode** | 阿里云开源本地任务路由（Task Routing）与动态调度工程实践 | 通过 `hiroute worker exec` 绑定预设场景计划（如 Pi、Qoder CLI、Codex CLI），实现非阻塞并行执行、单轮锁定 90% 前缀缓存保护与后台唤醒回传 |
 | **WorkBuddy / OpenClaw 演化** | 腾讯内部 iMate 平台与微信生态连接实践 | Working Agent 接入移动端与企业微信群，实现“群聊提出 → 唤起 Agent 补充背景 → 异步执行 → 交付结果”闭环 |
 | **[[entities/实体_LoopForge\|LoopForge]]** | 腾讯轻量云团队开源的团队级云端自进化研发平台 | 单一 Main Bot + 多角色共享会话绑定云端工作区、无工具独立审查模型三挡权限代批、五层解耦 SOP 与主副驾随时接管、Issue 无人值守自动化及工程级 RSI 外环自进化 |
@@ -131,3 +138,4 @@ Super Agent 在系统工程上打破了“单会话大包大揽”的传统模�
 - [[wiki/sources/从OpenClaw，怎么走到了Super Agent？.md]]
 - [[wiki/sources/便宜的模型越来越多，怎么判断它能不能胜任我的 Agent 工作.md]]
 - [[wiki/sources/腾讯开源 LoopForge.md]]
+- [[wiki/sources/终于！我们把DeepSeek超级Agent用明白了.md]]

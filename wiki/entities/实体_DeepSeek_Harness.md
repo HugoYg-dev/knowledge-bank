@@ -11,7 +11,8 @@ sources:
 - wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md
 - "wiki/sources/从OpenClaw，怎么走到了Super Agent？.md"
 - "wiki/sources/腾讯开源 LoopForge.md"
-updated: '2026-11-09'
+- "wiki/sources/终于！我们把DeepSeek超级Agent用明白了.md"
+updated: '2026-12-17'
 ---
 
 # 实体：DeepSeek Harness
@@ -59,9 +60,9 @@ updated: '2026-11-09'
    - **生态演化态势**：全网超过 4,300 个插件仓库，Memory 与 Docs & Rendering 占据近半关注度，主流 Agent 工具链（WeKnora、BrowserSkill 等）普遍将 dsh 作为分发渠道；
    - **二级总线与协同趋势**：右侧边栏（`dsh-client-ui-sidebar-right`）演进为插件挂载的工作台总线，社区开始形成插件间横向依赖，并衍生出移动端远程审批卡片等长任务运维基础设施。
 12. **Super-agent 架构探索与开源原型 (`dsh-superagent-prototype`)**：
-   - 基于 DSH 微内核运行 Super-agent 原型，打破单会话绑定，实现跨 IM（群聊）与 GitHub 连续推进开发任务；
-   - 支持持续监听公共群聊事件（Trigger），在无人 @ 的情况下主动在后台静默复现缺陷并提交修复 PR；
-   - 系统级集成双层架构（常驻 Router 批处理 + 隔离 Worker）、Thread 订阅直通（节约 37% 读缓存 Token）、全双工异步 ReAct（`start()` / `stop()`）、存算分离与端侧 daemon 执行环境（BYOM），以及独立的外部 Watchdog Session 自愈回路。
+   - 基于 DSH 微内核运行 Super-agent 原型，打破单会话绑定，实现跨 IM（飞书/企业微信等）与 GitHub 连续推进开发任务；
+   - 支持持续监听公共群聊事件（Trigger），在无人 @ 的情况下主动识别明确需求并在后台静默建单作答或修复缺陷；
+   - 系统级集成双层架构（常驻 Router 批处理 + 隔离 Worker）、Thread 订阅直通（任务完成时间 p95 从 29.5 分钟降至 15.7 分钟，节约 37% 读缓存 Token）、两级准入过滤（确定性 Gate 代码准入 + 模型卡片快筛/三项事实研判）、全双工异步 ReAct（`start()` / `stop()`）、存算分离与端侧 daemon 执行环境（BYOM），以及独立的外部 Watchdog Session 自愈回路。
 
 ## 关联页面
 - **微内核底座**：[[entities/实体_Cordis|Cordis]]
@@ -73,3 +74,4 @@ updated: '2026-11-09'
   - [[sources/深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子|深度剖析 DeepSeek 最新的 Harness DSH：为了自进化这盘醋包了一整盘饺子]]
   - [[sources/DeepSeek_Harness_插件生态解析|DeepSeek Harness 插件生态解析]]
   - [[wiki/sources/Super-agent 设计探索：迈向更自主的 Agent 系统.md|Super-agent 设计探索：迈向更自主的 Agent 系统]]
+  - [[wiki/sources/终于！我们把DeepSeek超级Agent用明白了.md|终于！我们把DeepSeek超级Agent用明白了]]

@@ -4,6 +4,9 @@
 
 ## Sources
 
+- [[百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利]] — 量子位报道 InfiX 团队发布 InfiX-V1（209B-A14B），提出 PACE 渐进式认知扩展成长范式、InfiGrow 动态平滑生长机制与 InfiEPFlow 通信优化，以百万美元成本从零训练出一线基座模型（LLM/training/pre-train, LLM/arch/MoE, Infra/training）
+- [[终于！我们把DeepSeek超级Agent用明白了]] — Datawhale 王大鹏实战复盘 DeepSeek Super-agent 原型（dsh-superagent-prototype）在飞书群与 GitHub 答疑协作中的落地实践，深度解构讨论串工单化、两级准入、双层会话订阅直通与状态外置四大机制（AI-Agent/coding, AI-Agent/multi-agent, AI-Agent/context-engineering）
+
 - [[AIInfra推理优化(12)：FP8 与 NVFP4MXFP4]] — 草帽路飞（AI Infra Guide）深入解析从 INT 到低比特浮点（FP8、FP4、NVFP4、MXFP4）的量化演进机制、微块缩放（Micro-block Scaling）设计以及在 vLLM 与 GPU 硬件中的落地收益与条件（Infra/serving, Infra/gpu, LLM/inference）
 - [[MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读]] — 赛博禅心解读 MiniMax Code 开源系统与 53 页技术报告：围绕 Token/Attention/Leverage 三层效率，详解 Tool Search、PTC 程序化工具调用、Window Freeze 与 Bunny 协调者等工程落地机制（AI-Agent/coding, AI-Agent/context-engineering, AI-Agent/tool-calling）
 
@@ -384,6 +387,7 @@
 - [[2026-08-10_Cross-model-KV-cache-transfer-in-LLM-families_19febef2c6003814]] — 介绍同一模型家族内的 KV Cache 跨模型转换：通过跨层线性映射复用既有 Prefill 计算，并明确其跨家族与异构 KV 配置尚未验证。（LLM/inference, Infra/serving）
 
 ## Concepts
+- [[concepts/概念_PACE_渐进式自适应认知扩展]] — 打破固定规模训练范式，让模型从小体量起步、在训练中横向扩宽专家与纵向加深层数的动态平滑生长预训练范式（LLM/training/pre-train, LLM/arch/MoE, Infra/training）
 - [[concepts/概念_PTC_程序化工具调用]] — 模型编写并在轻量沙盒（如 QuickJS）中执行代码以聚合过滤多工具调用的中间结果，仅向主上下文回传提炼结论的工具调用范式（AI-Agent/tool-calling, AI-Agent/coding）
 - [[concepts/概念_PD_预填充解码分离]] — 将计算密集的 Prefill 预填充阶段与显存带宽密集的 Decode 解码阶段物理解耦至不同硬件节点运行的分布式大模型推理架构，消除资源争抢并优化端到端吞吐与时延（LLM/inference, Infra/serving）
 - [[concepts/概念_Self_Verification_模型自验证]] — 大模型在不依赖外部标准答案时自主检验产物正误并驱动多轮纠错改进（Verification Loop）的能力与强化学习训练范式，涵盖生成与验证分离规律及 ReVeal、SCoRe、RepExp 三类奖励机制（LLM/training/RL, RSI）
@@ -672,6 +676,8 @@
 - [[概念_Agent内存与状态管理]] — 深度对比 State 与 Memory 两个维度的定义与作用边界，构建在宿主系统（Harness Engineering）中单步 Checkpoint 与 Scope 隔离的协作逻辑。（AI-Agent/harness, AI-Agent/memory, state-management）
 
 ## Entities
+
+- [[entities/实体_InfiX]] — 杨红霞创立的 AI 初创公司，提出 PACE 渐进式认知扩展成长范式与 InfiGrow 机制，以百万美元成本完成 209B-A14B 基座大模型预训练（LLM/training/pre-train, LLM/arch/MoE）
 
 - [[entities/实体_MiniMax_Code]] — MiniMax 开源的编程智能体系统，首创 PTC 沙盒过滤、Window Freeze 与 Bunny 协调者架构，在保证高任务完成率的同时降低 57% Token 消耗（AI-Agent/coding）
 - [[entities/实体_MiniMax]] — 中国头部大模型与通用人工智能初创企业，推出 MiniMax M2/M4 系列旗舰模型与 MiniMax Code 开源智能体系统（LLM/arch, AI-Agent/coding）

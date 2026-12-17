@@ -1,3 +1,9 @@
+## [2026-12-17] ingest | Clippings 顶层 Batch 2（2 篇）入库并归档
+
+- `Clippings/百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利.md` → `raw/articles/百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利.md` → `wiki/sources/百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利.md`（新建 `概念_PACE_渐进式自适应认知扩展`、`实体_InfiX`，联动 `概念_MoE混合专家`）
+- `Clippings/终于！我们把DeepSeek超级Agent用明白了.md` → `raw/articles/终于！我们把DeepSeek超级Agent用明白了.md` → `wiki/sources/终于！我们把DeepSeek超级Agent用明白了.md`（联动增量更新 `概念_Super_Agent_超级智能体`、`实体_DeepSeek_Harness`）
+- 同步在 `wiki/index.md` 挂载新建的 2 篇 Sources、1 篇 Concept 与 1 篇 Entity。
+
 ## [2026-12-17] ingest | Clippings 顶层 Batch 1（2 篇）入库并归档
 
 - `Clippings/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md` → `raw/articles/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md` → `wiki/sources/AIInfra推理优化(12)：FP8 与 NVFP4MXFP4.md`（联动增量更新 `概念_量化`、`实体_NVIDIA`、`实体_vLLM`）
